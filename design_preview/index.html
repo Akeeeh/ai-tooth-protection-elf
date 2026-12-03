@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 护牙精灵 · Stage 0 预览工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div><strong>AI 护牙精灵</strong><span>Stage 0 预览工作台 · Demo / 演示数据</span></div>
+    <nav aria-label="预览尺寸">
+      <button type="button" data-view="desktop" aria-pressed="false">电脑预览</button>
+      <button type="button" data-view="mobile" aria-pressed="false">手机预览</button>
+      <button type="button" data-view="both" aria-pressed="true">并排展示</button>
+    </nav>
+  </header>
+  <main class="preview-grid" data-mode="both">
+    <section class="preview-panel desktop-panel" aria-labelledby="desktop-title">
+      <h2 id="desktop-title">电脑网页 · 1440 × 900</h2>
+      <div class="viewport-wrap"><div class="viewport desktop-viewport"><div class="placeholder"><span>Demo / 演示数据</span><h3>电脑预览占位</h3><p>Stage 1A 在此制作并确认 HTML 页面。</p></div></div></div>
+    </section>
+    <section class="preview-panel mobile-panel" aria-labelledby="mobile-title">
+      <h2 id="mobile-title">手机 App · 390 × 844</h2>
+      <div class="viewport-wrap"><div class="viewport mobile-viewport"><div class="placeholder"><span>Demo / 演示数据</span><h3>手机预览占位</h3><p>适配 360–430 px 的设计将在后续阶段完成。</p></div></div></div>
+    </section>
+  </main>
+</body>
+</html>

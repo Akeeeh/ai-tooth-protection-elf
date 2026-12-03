@@ -1,0 +1,23 @@
+:root { font-family: system-ui, sans-serif; color: #24423c; background: #eef5f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; background: white; }
+.toolbar div { display: grid; gap: 3px; }
+.toolbar span { color: #5f7771; font-size: 13px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+button { border: 1px solid #bfd8d0; border-radius: 999px; background: white; padding: 9px 15px; cursor: pointer; color: inherit; }
+button[aria-pressed="true"] { background: #d9f2e9; border-color: #7ebcad; }
+.preview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 390px); gap: 20px; padding: 20px; }
+.preview-panel { min-width: 0; }
+.preview-panel h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.viewport-wrap { overflow: auto; border-radius: 18px; box-shadow: 0 12px 28px #315b4d1a; }
+.viewport { background: #f9fcfb; border: 1px solid #d5e5df; display: grid; place-items: center; }
+.desktop-viewport { width: 1440px; height: 900px; }
+.mobile-viewport { width: 390px; height: 844px; }
+.placeholder { text-align: center; padding: 24px; }
+.placeholder span { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #e3f4ed; font-size: 12px; }
+.placeholder h3 { font-size: 28px; margin-bottom: 6px; }
+.placeholder p { color: #6d817a; }
+.preview-grid[data-mode="desktop"] .mobile-panel, .preview-grid[data-mode="mobile"] .desktop-panel { display: none; }
+.preview-grid[data-mode="desktop"], .preview-grid[data-mode="mobile"] { display: block; }
+@media (max-width: 720px) { .toolbar { align-items: flex-start; flex-direction: column; } .preview-grid { display: block; padding: 14px; } .preview-panel + .preview-panel { margin-top: 20px; } .preview-grid[data-mode="both"] .desktop-panel { display: none; } .preview-grid[data-mode="both"] .mobile-panel { display: block; } .mobile-viewport { width: min(390px, calc(100vw - 28px)); } }

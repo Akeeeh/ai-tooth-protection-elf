@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "AI Tooth Protection Elf",
+  "stageZeroTitle": "Project scaffold is ready",
+  "stageZeroNote": "Review the HTML prototype before page design moves to Flutter.",
+  "demoLabel": "Demo / Sample data"
+}
