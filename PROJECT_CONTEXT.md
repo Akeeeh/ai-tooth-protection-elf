@@ -1,3 +1,28 @@
+# 当前交接 · project_v1.11 · GitHub私有备份
+
+更新时间：2026-12-14 14:26:54 +08:00。用户明确要求上传项目，并选择新建ai-tooth-protection-elf私有仓库。本轮完成GitHub备份；网页仍stage6_v1.1，Flutter仍stage5_v2.3 / App0.5.3+19，不是业务升级或Stage6原生迁移。
+
+## GitHub结果与本机Git
+
+- 私有源码仓库：https://github.com/Akeeeh/ai-tooth-protection-elf，账号Akeeeh、默认分支main。保持私有，未公开分发模型。
+- Stage7 Demo预发布Release：https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0。五份附件（APK/源码证据ZIP/两份SHA256/PACKAGE_VERIFICATION.json）全部uploaded，GitHub返回SHA256与本机逐项一致。APK121992308 bytes，ZIP198457238 bytes；冻结文件未改。
+- 首次源码导入commit：6d7390b281fa34a3acf272cb5d3af840c223d8aa，保留原Stage0历史；该导入共357文件，Git blob与本机文件字节逐项一致。main随后加入本轮交接文档。远程origin=https://github.com/Akeeeh/ai-tooth-protection-elf.git；本地master保留并跟踪origin/main，未强制推送或覆盖已有远程内容。
+- 完整上传证据：docs/verification/github-project_v1.11.json；额外操作日志仅在output/github/project_v1.11/本机保留，不入Git。
+
+## 存档与修改
+
+修改前archive/stage7_v1.0/完整冻结541份源代码/必要配置/模型许可/正式文档/APK/Stage7证据及工作区上下文、修改前Git配置/索引，逐项SHA256回读一致；从已核验的Stage7交付ZIP恢复完整版本，保留相对结构。旧archive和deliveries只读保留。下一轮修改前先冻结含本节的当前project_v1.11，不能复用stage7_v1.0存档。
+
+本轮仅配置.gitignore/.gitattributes、增加GitHub入口/验证证据并更新README/AGENTS/CHANGELOG/两份PROJECT_CONTEXT。忽略archive/output/SDK与依赖构建缓存、机器local.properties、交付APK/ZIP、环境/签名凭据；.gitattributes禁用自动换行转换，保持源文件/内联模型哈希。源码清单检查无超100MiB文件、无高置信度密钥匹配。原牙刷GLB约77MiB触发GitHub大文件建议提示，但上传成功，未擅自删减模型或改用外部资源。
+
+## 当前实现与测试边界
+
+本轮业务/模型/依赖字节未改，没有重跑产品测试。Stage7的46 Flutter、560 HTML、14 Flutter Web和75页Dart PDF属于之前同一基线的新测试，详见docs/STAGE7.md与docs/verification/stage7_v1.0/。ZIP保留完整原始证据，源码Git中保留精简JSON。GitHub中历史文档的deliveries/output本地链接不作为远程附件入口，统一用Release下载；127.0.0.1只用于本机运行。
+
+Stage6原生新助手/全站中英/当前字体仍未迁移，最新HTML与Design System仍待确认，真机WebView/性能/升级/打印分享未验收。全部登录/连接/检测/助手为Demo，儿童教学规则不代表真实牙列，未知不等于0；牙刷公开分发许可仍待核实。当前备份完成后停止，不自动开源、发布生产版或推进新功能。
+
+---
+
 # 当前交接 · stage7_v1.0 · 现有版本回归与本地最终交付
 
 更新时间：2026-12-14 13:26:30 +08:00。工程根F:/GPTworkplace/re_develop_app/ai_tooth_protection_elf。当前交付stage7_v1.0；HTML仍stage6_v1.1；Flutter业务仍stage5_v2.3 / App0.5.3+19。用户本轮明确指定Stage7回归、设计检查、工程检查及最终交付，不要求大规模重写。

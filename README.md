@@ -1,3 +1,19 @@
+# AI 护牙精灵 · GitHub私有备份
+
+Flutter演示应用、HTML原型与本地3D教学模型。所有连接、检测与助手回复均为 **Demo / 演示数据**。
+
+- [下载APK与完整源码/证据包](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0)
+- [运行说明](docs/STAGE7_RUN.md) · [功能完成情况](docs/STAGE7_FUNCTIONS.md) · [测试报告](docs/STAGE7.md)
+- [GitHub备份说明](docs/GITHUB.md) · [远程附件校验记录](docs/verification/github-project_v1.11.json)
+
+当前网页stage6_v1.1；Flutter业务stage5_v2.3 / App0.5.3+19；本轮备份文档project_v1.11。Stage6原生新助手、全站中英与字体尚未迁移，目标手机验收待完成。Release标注为Demo预发布，不是生产版。
+
+源码含必要模型与许可；SDK/依赖/构建缓存、历史存档、环境/签名凭据不入Git。APK和完整ZIP在上方私有Release下载。下方历史deliveries/output和127.0.0.1链接指原本机工作区。
+
+---
+
+以下为历史交付记录：
+
 # 当前整合交付 · stage7_v1.0
 
 网页stage6_v1.1；Flutter业务stage5_v2.3 / App0.5.3+19。现有版本工程回归与本地打包完成；Stage6原生新助手/全站中英/字体尚未迁移，真机验收待完成。

@@ -1,0 +1,63 @@
+{
+  "executedAt": "2026-12-14T06:26:54.627Z",
+  "documentVersion": "project_v1.11",
+  "repository": "https://github.com/Akeeeh/ai-tooth-protection-elf",
+  "visibility": "private",
+  "sourceImportCommit": "6d7390b281fa34a3acf272cb5d3af840c223d8aa",
+  "release": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0",
+  "tag": "stage7_v1.0",
+  "prerelease": true,
+  "assets": [
+    {
+      "name": "AI-Tooth-Elf-stage7_v1.0-debug.apk",
+      "bytes": 121992308,
+      "sha256": "9f73e53ffce050fa1e86ee557aef437ba05bfe85ba0f9247830e8b01b1084c1b",
+      "remoteDigest": "sha256:9f73e53ffce050fa1e86ee557aef437ba05bfe85ba0f9247830e8b01b1084c1b",
+      "id": 878139096,
+      "url": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk",
+      "verified": true
+    },
+    {
+      "name": "AI-Tooth-Elf-stage7_v1.0-debug.apk.sha256",
+      "bytes": 102,
+      "sha256": "d76095bfd4c4e876006e9bdca3d227c0dc137b95b58e3283b045fc11358b6c4f",
+      "remoteDigest": "sha256:d76095bfd4c4e876006e9bdca3d227c0dc137b95b58e3283b045fc11358b6c4f",
+      "id": 878142136,
+      "url": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk.sha256",
+      "verified": true
+    },
+    {
+      "name": "AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip",
+      "bytes": 198457238,
+      "sha256": "cdced289d88ce50c449439c789a3fa021dac2acd15acd8a28a95bbd64b20d250",
+      "remoteDigest": "sha256:cdced289d88ce50c449439c789a3fa021dac2acd15acd8a28a95bbd64b20d250",
+      "id": 878175688,
+      "url": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip",
+      "verified": true
+    },
+    {
+      "name": "AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip.sha256",
+      "bytes": 116,
+      "sha256": "0c4b0678b400925c367f75b7df576587f6795da923749e9746e4effd6e57854a",
+      "remoteDigest": "sha256:0c4b0678b400925c367f75b7df576587f6795da923749e9746e4effd6e57854a",
+      "id": 878183521,
+      "url": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip.sha256",
+      "verified": true
+    },
+    {
+      "name": "PACKAGE_VERIFICATION.json",
+      "bytes": 544,
+      "sha256": "b7f579b64900d0642ba5c5fd362dd08a009a73eaf0d4021ada8146ab8401803e",
+      "remoteDigest": "sha256:b7f579b64900d0642ba5c5fd362dd08a009a73eaf0d4021ada8146ab8401803e",
+      "id": 878183571,
+      "url": "https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/PACKAGE_VERIFICATION.json",
+      "verified": true
+    }
+  ],
+  "allRemoteDigestsMatched": true,
+  "archive": "archive/stage7_v1.0",
+  "archiveFiles": 541,
+  "gitFilesBeforeFinalHandoff": 357,
+  "productTestsRerun": false,
+  "productSourceChanged": false
+}

@@ -1,3 +1,9 @@
+# project_v1.11 · 2026-12-14 · GitHub私有备份
+
+用户选择Akeeeh/ai-tooth-protection-elf私有仓库。改前archive/stage7_v1.0/541文件完整快照SHA回读一致。新增.gitignore缓存/凭据边界、.gitattributes字节保留、docs/GITHUB.md与精简验证JSON；更新README/AGENTS/两份上下文。源码357文件已推送main，保留原Stage0提交和本地master；五份Stage7 Release附件远端SHA256均匹配。本轮业务/模型/依赖未改，未重跑产品测试；原生Stage6及真机验收仍待完成。完整记录docs/verification/github-project_v1.11.json。
+
+---
+
 # stage7_v1.0 · 2026-12-14
 
 修改前archive/project_v1.10/450文件SHA核验。3份测试仅隔离证据输出；新增tools/stage7与docs/STAGE7*.md，更新README/AGENTS/资产清单/两份上下文。产品138份字节未改；HTML560、Node26、Flutter46+浏览器14、PDF75页通过，JDK17离线Debug和Web构建成功，16项APK资产签名核验通过。全站原生英文/Stage6助手/当前字体未迁移，真机/打印分享未验收。交付deliveries/stage7_v1.0/；详见docs/STAGE7.md。

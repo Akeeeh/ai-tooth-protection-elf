@@ -1,3 +1,9 @@
+# 当前规则 · project_v1.11 · GitHub私有备份完成
+
+先读PROJECT_CONTEXT.md和docs/GITHUB.md。用户明确授权本轮GitHub上传，已建Akeeeh/ai-tooth-protection-elf私有仓库、main源码及Stage7 Demo Release；此前“不自动提交/推送”不限制此次明确请求。后续不得据此自动公开或发布新业务。local master跟踪origin/main；不要强制推送、改写历史或上传archive/output/SDK/密钥。模型/源码按.gitattributes保留字节，旧Stage7交付和存档只读。下一轮改前冻结当前project_v1.11。业务与未验收状态仍见Stage7交接；本轮未重跑产品测试。交接后停止。
+
+---
+
 # 当前规则 · stage7_v1.0 · 回归交付后停止
 
 先读PROJECT_CONTEXT.md及docs/STAGE7.md。本轮用户指定Stage7整合回归已完成；HTMLstage6_v1.1，Flutter业务stage5_v2.3/App0.5.3+19，Stage6原生/全站英文/当前字体仍未迁移，最新HTML/Design System待确认，真机未验收。下方旧“禁止进入Stage7”只适用于历史轮次，不覆盖用户本轮明确授权。下一轮改前完整冻结当前stage7_v1.0并核验；禁止复用archive/project_v1.10/或覆盖deliveries/stage7_v1.0/。测试用TEST_ARTIFACT_DIR隔离输出，勿写回历史版本证据。不得把560/46/14/75页等开发结果扩张成真机、全功能或医学验收。交接后停止，不自动迁移或发布。
