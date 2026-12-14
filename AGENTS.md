@@ -1,0 +1,112 @@
+# 当前规则 · stage7_v1.0 · 回归交付后停止
+
+先读PROJECT_CONTEXT.md及docs/STAGE7.md。本轮用户指定Stage7整合回归已完成；HTMLstage6_v1.1，Flutter业务stage5_v2.3/App0.5.3+19，Stage6原生/全站英文/当前字体仍未迁移，最新HTML/Design System待确认，真机未验收。下方旧“禁止进入Stage7”只适用于历史轮次，不覆盖用户本轮明确授权。下一轮改前完整冻结当前stage7_v1.0并核验；禁止复用archive/project_v1.10/或覆盖deliveries/stage7_v1.0/。测试用TEST_ARTIFACT_DIR隔离输出，勿写回历史版本证据。不得把560/46/14/75页等开发结果扩张成真机、全功能或医学验收。交接后停止，不自动迁移或发布。
+
+---
+
+# 当前规则 · stage6_v1.1 · 字体统一
+
+先读PROJECT_CONTEXT.md。本轮仅HTML字体/图标样式统一，文案/结构/业务不改；唯一令牌design_preview/typography.css最后加载。字体与大小映射见docs/TYPOGRAPHY.md，禁止新加独立字号/字体族/行高/字重值；8组件CSS共403声明已引用令牌。改前archive/stage6_v1.0/374文件SHA核验，后续先冻结stage6_v1.1。296检查通过，最新视觉待用户复核；Flutter/APK仍stage5_v2.3/0.5.3+19，不自动迁移或下一阶段。交接后停止。
+
+---
+
+# 当前规则 · stage6_v1.0 · HTML待确认
+
+先读PROJECT_CONTEXT.md。本轮用户授权Stage6 HTML助手与双语；当前网页stage6_v1.0，Flutter/APK仍stage5_v2.3/0.5.3+19。HTML/Design System待本轮确认，确认后再迁移Dart AssistantService/gen-l10n；550项ARB仅在独立验证目录实际生成，非原生全站接入。改前archive/project_v1.9/363文件SHA核验；历史不可覆盖，下轮先冻结stage6_v1.0。服务12/主Chrome197/补充14/报告12通过，真机未测。交接后停止，不自动迁移或进入Stage7。下方旧规则保留，当前以本节和用户新指令为准。
+
+---
+
+# 当前规则 · stage5_v2.3 / 0.5.3+19
+
+先读PROJECT_CONTEXT.md。五按钮同排/阴影/按压已按用户要求网页/APK同步；网页截图为12项会话缓存，APK仍原私有仓库，禁止混称。改前archive/stage5_v2.2/337文件SHA核验，最终APK只读；下轮先冻结stage5_v2.3。45Flutter/17浏览器通过，真机验收待完成，交接后停止。
+
+---
+
+以下为此前交接原文（完整保留）：
+
+# 当前规则 · stage5_v2.2 / App0.5.2+18
+
+先读PROJECT_CONTEXT.md。本轮只修订适应尺寸图标和查看截图文案，数据/模型不变；改前archive/stage5_v2.1/336文件SHA核验。最终APK在deliveries/stage5_v2.2/只读，下轮改前冻结stage5_v2.2，不覆盖历史。44回归通过，真机验收仍待完成，交接后停止。
+
+---
+
+以下为此前版本原文（完整保留）：
+
+# 当前执行规则 · stage5_v2.1 / App0.5.1+17
+
+先读PROJECT_CONTEXT.md。用户2026-12-11确认stage5_v1.3网页/Design System并授权迁移，最终原生Stage5与必要Stage4闭环已交付；补丁全局清草稿/报告跟随成员/未知牙列保留原数值，44测试通过。修改前stage5_v2.0已冻结441文件，最终APK在deliveries/stage5_v2.1/只读；下轮先冻结stage5_v2.1，不覆写旧包。手机验收待完成，交接后停止，不自动进入Stage6/7。
+
+---
+
+以下为此前版本原文，完整保留；当前状态以上文为准：
+
+# 当前执行规则 · stage5_v2.0 原生迁移交付
+
+先读PROJECT_CONTEXT.md。用户已于2026-12-11确认当前stage5_v1.3网页及其Design System并明确要求迁移APK，本轮完成stage5_v2.0 / App0.5.0+16，包含Stage4必要数据闭环与Stage5原生档案/趋势/pdf+printing及三图。旧“仅允许按钮同步/HTML未确认”只适用于其历史轮次，不限制已获新授权工作。
+
+修改前archive/project_v1.8/320文件SHA核验；新APKdeliveries/stage5_v2.0/只读，下一轮改前冻结新标签stage5_v2.0，禁止复用旧存档。schema3兼容1/2；未知不补零、历史日期不挪到今天、12/24分档与HTML一致、网页/原生仓储仍独立。原模型与牙刷查看器只读，报告脚本仅局部适配。最新41测试/11模型采集/75页PDF与签名资产校验见当前交接；adb无设备，手机系统对话框/性能未验收。交接后停止，不自动进入Stage6/7。
+
+---
+
+以下为此前交接原文，完整保留供版本追溯；当前状态以上文为准：
+
+# 当前执行规则 · stage5_v1.3 · 网页/APK按钮同步
+
+先读PROJECT_CONTEXT.md。用户明确要求新截图SVG、三图缩小居中，并同步网页/可下载APK，已实现。当前HTML与UI补丁stage5_v1.3，App0.4.2+15；同步范围为模型三操作按钮，其余Flutter业务仍原stage3D_v1.1基线，不称Stage4/5整体迁移完成。用户本次授权支持这三个按钮的Flutter更新与APK构建，不代替其他功能的HTML视觉验收。
+
+改前archive/stage5_v1.2/281文件SHA核验。交付deliveries/stage5_v1.3/只读，禁止覆写APK；后续修改先冻结当前stage5_v1.3。SDK已恢复于output/toolchain/flutter-sdk-3.24.5/flutter，PUB_CACHE为output/pub-cache，使用--no-version-check避免旧SDK远程更新；工具/构建缓存不纳入源码快照。交接后停止，目标手机验收待用户。
+
+---
+
+以下为历史记录；当前状态以上文为准。
+
+# 当前执行规则 · stage5_v1.2 图标修订
+
+先读PROJECT_CONTEXT.md。当前HTMLstage5_v1.2，仅将牙齿模型下方截图/清除/恢复三个文字按钮替换为SVG。按钮事件与可访问名称保留；相机按用户PNG重绘，其余两份来自用户SVG。报告内容仍v1.1，Flutter仍stage3D_v1.1/0.4.1+14。
+
+改前完整快照archive/stage5_v1.1/316文件SHA核验；下一轮改前冻结stage5_v1.2，不覆盖历史。用户本轮只要求网页原型，不据此迁移Flutter或修改模型/报告。交接后停止。
+
+---
+
+以下为历史记录；当前状态以上文为准。
+
+# 当前执行规则 · stage5_v1.1 HTML报告
+
+每轮先读PROJECT_CONTEXT.md。用户本轮要求先存档当前网页/模型/报告，再新增正前/左前60°/右前60°三张报告模型截图，已在HTML实现并验证。当前HTMLstage5_v1.1；Flutter仍stage3D_v1.1/0.4.1+14。基线archive/stage5_v1.0/共305份SHA核验文件，含PDF/模型/验证证据，只读保留。
+
+报告截图用所选范围最新记录自身的牙列和数据；空记录不造图，未知/0不可从默认牙色混同；等待模型ready与PNG解码，成功后打印。正/左/右按模型自身方向0/+60/-60度。原模型及现有交互不改，截图只是报告插图，不用于替代可操作3D。后续改前先冻结当前stage5_v1.1（不得覆盖旧档），更新交接后停止。未经HTML/Design System确认不迁移Flutter。
+
+---
+
+以下为历史记录；当前状态以上文为准。
+
+# 当前执行规则 · stage5_v1.0 HTML
+
+每轮先读PROJECT_CONTEXT.md。用户本轮已明确授权Stage5，按最新用户规则先实现HTML；Stage5 HTML档案、趋势与客观报告完成开发验证，待视觉确认。Flutter保持stage3D_v1.1/0.4.1+14，fl_chart/pdf/printing均待HTML确认后实施，禁止把浏览器PDF说成Flutter成果。
+
+下一轮改前先冻结当前stage5_v1.0新标签，禁止覆盖既有archive。恢复旧基线用archive/project_v1.7/，其为原project_v1.6快照补全（307文件），细节见docs/STAGE5.md。只做已授权阶段，更新交接后停止。历史Stage4禁止进入Stage5的记录由本轮明确Stage5任务替代，不代表用户已确认HTML或允许Flutter迁移。
+
+---
+
+以下为历史记录；当前状态以上文为准。
+
+# 当前执行规则补充 · stage4_v1.0 HTML
+
+每轮先读PROJECT_CONTEXT.md。当前Stage4仅HTML闭环已实现/验证，待用户视觉确认；Flutter仍stage3D_v1.1/0.4.1+14。用户本轮明确要求确认新HTML后才迁移Flutter，优先于下方历史“同功能同时改Flutter”规则。先存档后修改；下轮先冻结当前stage4_v1.0完整成果，禁止覆盖archive/project_v1.5。未获确认不得进入Stage4 Flutter或Stage5。
+
+---
+以下为历史记录，当前状态以上文为准。
+
+# 当前执行规则 · stage3D_v1.1
+
+每轮先读PROJECT_CONTEXT.md。该文件是独立完整交接，无需重读历史聊天；最新版本stage3D_v1.1/0.4.1+14，当前Stage3D开发侧实现与验证见docs/STAGE3D_v1.1.md，Mate70真机复验/最新视觉待确认。交接后停止，不自动开发下一阶段。
+
+- 每次修改前先完整冻结当前可用版本到archive/<当前标签>/，保留源文件、配置、关联资源、许可和正式交接；建立ARCHIVE_MANIFEST与SHA清单并实际读取核验，失败即停改。历史存档/交付禁止覆盖、重命名或删除。新工作在工作副本增量编号，完成后更新CHANGELOG、PROJECT_CONTEXT和资产清单。下一轮基线为stage3D_v1.1。
+- 同功能/同数据同时修改HTML电脑、手机与Flutter；必检1440×900、390×844、360–430px、短屏/横屏，iframe内部尺寸标签必须真实，按约束适配布局。当前网页用index.html，旧stage3c.html仅历史专项页。导出分享/离线后须分别实际验证。
+- Flutter负责页面/导航/成员/Repository，只模型区域WebView；不得整HTML包App，不接线上DentalVista或用图片/视频伪装3D。原牙齿单文件本地运行，ready后调用；窗口变化resize、截图同步取回、重载恢复业务状态。儿童为约3岁完整20乳牙局部3D，成人32恒牙；按用户最新规则：年龄<12自动乳牙，>=12自动恒牙，不提供健康页牙列选择；此为教学展示策略，不推断真实牙列，不改历史记录，不支持混合牙列。记录/截图按成员、牙列、记录隔离，历史不明确牙列保留待核实。
+- 外部原资源及工程原GLB只读；运行牙刷使用assembled-runtime.glb。两份牙刷查看器仅fetch相对路径不同，逻辑须同步；共用用户SVG填充路径，勿重新拼接复位圆弧/箭头。代码运行时只用相对资源路径。保留MIT及资源版权说明。
+- Demo/模拟标记、未知/0/不支持牙位分开、0–100业务值仅在边界除100。模型Shader不是实测面积或临床诊断，助手不替代专业检查。
+- 不使用浏览器通过冒充真机性能验收，不虚构帧率/内存/根因。桌面性能对比仅适用该桌面环境；目标Mate70/HarmonyOS4.3.0仍待复验。具体证据与下一步见PROJECT_CONTEXT及docs/ANDROID_PERFORMANCE_ISSUES.md。
+- 原有大量未提交工作保留，不自动提交/推送；不重跑历史apply/prepare/finalize脚本覆盖当前成果。
+
+- Native兼容性探测禁止在实际展示canvas上调用getContext；牙刷异步GLB返回后必须由自身WebGL1渲染器独占初始化，牙齿由自己的WebGL2渲染器初始化。以真实ready/error判定加载，不用类型检测替代模型就绪。

@@ -1,0 +1,72 @@
+async(page)=>{
+ const base='http://127.0.0.1:4183/design_preview/index.html',out='output/web-versions/stage1A-2_v1.10/';
+ const results=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const check=(name,pass,details)=>{results.push({name,pass:!!pass,...(details?{details}:{})});};
+ const settled=()=>page.waitForFunction(()=>document.getAnimations().every(a=>a.playState==='finished'||a.playState==='idle'));
+ const nav=route=>page.locator('[data-route="'+route+'"]:visible').first().click();
+ for(const width of [1440,390]){
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width,height:width===1440?900:844});
+  await page.goto(base+'?app=1&audit=motion'+width+'#home');await page.locator('.model-stage[data-model-state=ready]').waitFor();
+  const details=page.locator('details'),summary=details.locator('summary');
+  await summary.click();
+  check(width+' list expands with a height animation',await details.evaluate(e=>e.open&&e.getAnimations().some(a=>a.effect.getKeyframes()[0].height)));
+  await settled();const expanded=await details.evaluate(e=>e.offsetHeight);
+  await summary.click();await settled();check(width+' list collapses and clears temporary styles',await details.evaluate((e,h)=>!e.open&&!e.dataset.expanding&&e.offsetHeight<h,expanded));
+  await summary.focus();await page.keyboard.press('Enter');await settled();check(width+' list supports keyboard expansion',await details.evaluate(e=>e.open));
+  await summary.click();await summary.click();await settled();check(width+' rapid list reversal finishes expanded',await details.evaluate(e=>e.open&&!e.dataset.expanding));
+  await nav('profile');
+  check(width+' forward navigation slides from right',await page.locator('.page-content').evaluate(e=>e.getAnimations().some(a=>a.effect.getKeyframes()[0].transform==='translateX(24px)')));
+  await settled();await nav('archive');
+  check(width+' backward navigation slides from left',await page.locator('.page-content').evaluate(e=>e.getAnimations().some(a=>a.effect.getKeyframes()[0].transform==='translateX(-24px)')));
+  await settled();
+  check(width+' page settles without horizontal overflow',await page.locator('.content-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1)&&await page.locator('.page-content').evaluate(e=>getComputedStyle(e).transform==='none'));
+  await page.locator('[data-action=member-picker]').click();
+  check(width+' member sheet enters with motion and focus',await page.getByRole('dialog').evaluate(e=>e.contains(document.activeElement)&&e.getAnimations().length>0));
+  await settled();await page.keyboard.press('Escape');
+  check(width+' closing sheet immediately restores focus and hides dialog semantics',await page.getByRole('dialog').count()===0&&await page.locator('[data-action=member-picker]').evaluate(e=>e===document.activeElement));
+  await page.locator('.modal-layer').waitFor({state:'detached'});
+  await page.locator('[data-action=member-picker]').click();await settled();await page.locator('[data-member=you]').click();
+  check(width+' member change has a gentle refresh transition',await page.locator('.page-content').evaluate(e=>e.getAnimations().some(a=>a.effect.getKeyframes()[0].transform==='translateY(8px)')));
+  await settled();check(width+' member data stays isolated after motion',await page.locator('#archive-member').inputValue()==='you'&&await page.locator('.page-content').innerText().then(s=>s.includes('10.2%')&&!s.includes('11.6%')));
+  await page.screenshot({path:out+'motion-archive-'+width+'.png'});
+  await page.emulateMedia({reducedMotion:'reduce'});await nav('profile');
+  check(width+' reduced motion switches pages immediately',await page.locator('.page-content').evaluate(e=>e.getAnimations().length===0));
+  await page.locator('[data-action=about]').click();check(width+' reduced motion opens sheets without animation',await page.getByRole('dialog').evaluate(e=>e.getAnimations().length===0));
+  await page.keyboard.press('Escape');check(width+' reduced motion removes sheets immediately',await page.locator('.modal-layer').count()===0);
+  await page.goto(base+'?app=1#home');await page.locator('.model-stage[data-model-state=ready]').waitFor();await page.locator('details summary').click();
+  check(width+' reduced motion expands native list immediately',await page.locator('details').evaluate(e=>e.open&&!e.dataset.expanding&&e.getAnimations().length===0));
+ }
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:390,height:844});
+ await page.goto(base+'?app=1&audit=swipe#archive');await page.locator('[data-page=archive]').waitFor();
+ const client=await page.context().newCDPSession(page);
+ async function swipe(x1,y1,x2,y2){
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y:y1}]});
+  await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x2,y:y2}]});
+  await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }
+ const y=await page.locator('.page-heading').evaluate(e=>e.getBoundingClientRect().top+25);
+ await swipe(220,y,80,y);await page.locator('[data-page=profile]').waitFor();await settled();check('phone left swipe advances main page',true);
+ await swipe(80,y,220,y);await page.locator('[data-page=archive]').waitFor();await settled();check('phone right swipe returns main page',true);
+ await swipe(200,y+100,210,y);check('vertical scroll gesture does not navigate',await page.locator('[data-page=archive]').count()===1);
+ await page.locator('.content-scroll').evaluate(e=>e.scrollTop=0);
+ const record=await page.locator('.record-mobile .record-item').first().boundingBox();
+ await swipe(record.x+record.width-30,record.y+20,record.x+30,record.y+20);check('record controls do not trigger page swipes',await page.locator('[data-page=archive]').count()===1);
+ await page.goto(base+'?app=1#health');await page.locator('.dental-embed[data-dental-state=ready]').waitFor();
+ const model=await page.locator('.dental-frame').boundingBox();await swipe(model.x+model.width*.8,model.y+80,model.x+model.width*.2,model.y+80);
+ check('dental model touch does not switch page',await page.locator('[data-page=health]').count()===1);
+ await page.goto(base+'?app=1#home');await page.locator('.model-stage[data-model-state=ready]').waitFor();
+ const brush=await page.locator('.model-canvas').boundingBox();await swipe(brush.x+brush.width*.8,brush.y+100,brush.x+brush.width*.2,brush.y+100);
+ check('toothbrush drag does not switch page',await page.locator('[data-page=home]').count()===1);
+ await page.locator('.content-scroll').evaluate(e=>e.scrollTop=450);const beforeScroll=await page.locator('.content-scroll').evaluate(e=>e.scrollTop);
+ await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:190,y:680}]});
+ for(const y of [600,450,330])await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:190,y}]});
+ await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await page.waitForFunction(before=>document.querySelector('.content-scroll').scrollTop>before+20,beforeScroll);
+ check('native vertical scrolling still moves content without changing page',await page.locator('[data-page=home]').count()===1);
+ await page.locator('details summary').click();await page.emulateMedia({reducedMotion:'reduce'});await settled();
+ check('enabling reduced motion completes an in-flight list',await page.locator('details').evaluate(e=>e.open&&!e.dataset.expanding&&e.getAnimations().length===0));
+ await page.screenshot({path:out+'motion-details-phone.png'});
+ await client.detach();await page.emulateMedia({reducedMotion:'no-preference'});
+ check('No uncaught interaction errors',errors.length===0,errors);
+ return{date:'2026-12-05',revision:'stage1A-2_v1.10',passed:results.filter(r=>r.pass).length,failed:results.filter(r=>!r.pass).length,results,errors};
+}

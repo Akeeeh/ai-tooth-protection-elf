@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-12-14T05:28:06.541111+00:00",
+  "stage": "stage7_v1.0",
+  "zip": "F:\\GPTworkplace\\re_develop_app\\ai_tooth_protection_elf\\deliveries\\stage7_v1.0\\AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip",
+  "bytes": 198457238,
+  "sha256": "cdced289d88ce50c449439c789a3fa021dac2acd15acd8a28a95bbd64b20d250",
+  "files": 538,
+  "allEntriesReadBackAndShaVerified": true,
+  "excludes": [
+    "SDK/Pub/Gradle/build caches",
+    "machine local.properties",
+    "historical archives/deliveries"
+  ],
+  "passed": true
+}

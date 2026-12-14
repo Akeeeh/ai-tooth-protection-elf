@@ -1,0 +1,259 @@
+/* stage6_v1.1 — the only source of type values. Keep this stylesheet last. */
+:root {
+  --font-zh: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-serif: Georgia, "Noto Serif", var(--font-zh);
+  --font-title: var(--font-zh);
+  --fs-hero-desktop: 48px;
+  --fs-hero: var(--fs-hero-desktop);
+  --fs-hero-compact: 24px;
+  --fs-data: 36px;
+  --fs-section: 18px;
+  --fs-body: 14px;
+  --fs-nav: var(--fs-body);
+  --fs-button: 12px;
+  --fs-note: 13px;
+  --fs-caption: 12px;
+  --fs-tab: 11px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --lh-hero: 1.15;
+  --lh-data: 1.15;
+  --lh-section: 1.4;
+  --lh-body: 1.6;
+  --lh-control: 1.4;
+  --ls-normal: normal;
+  --ls-title: -0.02em;
+  --ls-data: -0.025em;
+  --text-on-light: #333333;
+  --text-secondary-light: #5f6b63;
+  --text-main: var(--text-on-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-on-dark: #ffffff;
+  --icon-stroke: 1.5px;
+  /* Older component aliases resolve to the same fixed scale. */
+  --font-sans-zh: var(--font-zh);
+  --font-serif-en: var(--font-serif);
+  --type-display-en: var(--fs-hero);
+  --type-title-zh: var(--fs-hero);
+  --type-body: var(--fs-body);
+  --type-caption: var(--fs-caption);
+  --ink: var(--text-main);
+  --muted: var(--text-secondary);
+  font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-zh);
+  color: var(--text-main);
+}
+:root:lang(en) { --font-title: var(--font-serif); }
+[data-glass-theme="dark"] {
+  --text-main: var(--text-on-dark);
+  --text-secondary: #d6e5dc;
+  color: var(--text-on-dark);
+}
+/* Retain the existing layout safeguards from the previous type stylesheet. */
+.report-head > div { min-width: 0; }
+.report-head > img { flex-shrink: 0; }
+.hero-meta, .chart-caption { flex-wrap: wrap; }
+
+body, button, input, select, textarea, option, code, pre, svg text,
+.product, .workbench {
+  font-family: var(--font-zh);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-normal);
+}
+body, .product, .workbench { color: var(--text-main); }
+/* Bold is reserved for key values and an explicitly selected state. */
+strong, b { font-weight: var(--fw-regular); }
+
+/* One display heading per page. Chinese stays sans; English uses serif. */
+h1, .page-heading h1, .auth-form h1,
+.page-content[data-page="assistant"] .page-heading h1 {
+  font-family: var(--font-title);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-title);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h2, h3, .card-head h2, .card > h2, .hero-copy h2,
+.home-hero .hero-copy h2, .auth-art h2, .auth-layout.login .auth-art h2,
+.report-head h2, .s5-report .report-head h2, .s5-report .report-section h3,
+.modal h2, .profile-hero h2, .assistant-context h2, .assistant-intro h2,
+.flow-title, .mode-name {
+  font-family: var(--font-zh);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-normal);
+  color: var(--text-main);
+}
+.brand strong, .sidebar .brand strong, .toolbar .brand strong, .topbar::before {
+  font-family: var(--font-title);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-normal);
+}
+
+/* Key values: cards, detection results, timer and record highlights. */
+.metric, .summary-card .metric, .home-grid .summary-card .metric,
+.result-summary .metric, .stage4-result .metric,
+.stat-block strong, .device-info .stat-block strong, .report-stats strong,
+.s5-record-top b, .record-item > .metric, .timer-ring .clock {
+  font-family: var(--font-zh);
+  font-size: var(--fs-data);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-data);
+  letter-spacing: var(--ls-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+.metric small { font-size: var(--fs-caption); font-weight: var(--fw-regular); }
+.progress-ring > span {
+  font-family: var(--font-zh);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-section);
+}
+
+p, li, dd, .bubble, .assistant-main .bubble, .companion-bubble p,
+.auth-art p, .auth-form > p:not(.auth-note), .profile-hero p,
+.report-section, .report-section > p, .s5-report, .s5-report .report-section p,
+.s5-meta dd, .assistant-context dd, .list-row, .diary-line,
+.s5-rank li, .record-item strong, .s5-record-top strong,
+.metric-line, .metric-line strong, .field input, .field select, .filters select,
+.chat-form textarea, .assistant-main textarea, .tooth-picker-label select,
+.dental-tools select, .control-label select {
+  font-family: var(--font-zh);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--text-main);
+}
+button, .btn, .text-btn, .hero-actions .btn, .page-heading .heading-actions > .btn,
+.profile-hero .btn, .chat-form .btn, .assistant-main .suggestions button,
+.suggestions button, .range-tabs button, .segmented button, .language-quick,
+.language-option, .language-option strong, .map-links button,
+.phone-orientation, .scale-btn, .model-controls button,
+.dental-view-buttons button, .dental-view-buttons button:last-child,
+.dental-embed .dental-capture-row button.dental-view-captures,
+.stage4-result .dental-capture-row .btn, .assistant-context .chat-clear {
+  font-family: var(--font-zh);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-control);
+  letter-spacing: var(--ls-normal);
+}
+.nav-item, .sidebar .nav-item, html[lang="en"] .sidebar .nav-item,
+.quick-link strong, .list-row .grow {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-control);
+  color: var(--text-main);
+}
+.nav-item.active, .sidebar .nav-item.active, html[lang="en"] .sidebar .nav-item.active,
+.language-option.selected strong,
+.segmented button[aria-pressed="true"], .range-tabs button[aria-pressed="true"] {
+  font-weight: var(--fw-bold);
+}
+.bottom-nav button, html[lang="en"] .bottom-nav button {
+  font-family: var(--font-zh);
+  font-size: var(--fs-tab);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-control);
+  color: var(--text-secondary);
+}
+.bottom-nav button.active, html[lang="en"] .bottom-nav button.active {
+  font-weight: var(--fw-bold);
+}
+.list-row:not([data-route]), .list-row:not([data-route]) .grow {
+  font-size: var(--fs-button);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-control);
+}
+
+/* Explanations share one gray and a regular weight. */
+small, .small, .muted, .section-caption, .page-heading p,
+.notice, .notice.warning, .progress-note, .chart-caption, .hero-meta,
+.hero-foot, .hero-bottom p, .hero-copy p, .hero-copy .hero-foot,
+.home-hero .hero-meta, .model-label, .model-status, .page-foot,
+.auth-note, .auth-form .auth-note, .auth-form .terms, .report-watermark,
+.diary-line .time, .stat-block small, .quick-link small, .record-item small,
+.brand small, .sidebar .brand small, .toolbar .brand small,
+.companion-bubble small, .companion-bubble strong, .bubble small,
+.assistant-main .bubble small, .assistant-intro p, .assistant-context dt,
+.assistant-input-meta, .assistant-main .assistant-input-meta,
+.pill, .demo, .tag, .member-card > .pill, .member-btn strong,
+.member-btn .avatar, .field, .filters label, .dental-tools label,
+.dental-jaw, .dental-legend, .jaw-label, .tooth,
+.side-foot, .side-foot strong, .breadcrumb, .breadcrumb strong,
+.bench-note, .control-label, .preview-label, .preview-label strong,
+.workbench-footer, .workbench-map, .mobile-status, .mobile-status span:last-child,
+.record-table, .record-table th, .record-table td, .s5-table, .s5-table th,
+.s5-table td, .s5-counts, .s5-record, .s5-record small, .s5-detail-label,
+.s5-rank small, .s5-meta dt, .s5-report-footer, .s5-model-grid figcaption,
+.s5-model-note, .s5-snapshot-status, .s5-snapshot-placeholder,
+.flow-step, .flow-step b, .step-count, .stage4-result code, .toast,
+.s5-empty, .empty, .dental-status {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-normal);
+  color: var(--text-secondary);
+}
+.pill { white-space: normal; overflow-wrap: anywhere; color: var(--text-secondary-light); }
+.avatar { color: var(--text-on-light); }
+.assistant-disclaimer, .assistant-main .assistant-disclaimer,
+.assistant-error, .assistant-pending, .flow-card > .muted {
+  font-size: var(--fs-note);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+.chart text, .s5-chart text {
+  font-family: var(--font-zh);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  fill: var(--text-secondary);
+}
+.btn.primary, button.primary, button.active:not(.nav-item) {
+  color: var(--text-on-dark);
+}
+.field input, .field select, .filters select, .chat-form textarea,
+.assistant-main textarea, .dental-tools select, .control-label select {
+  color: var(--text-on-light);
+}
+[data-glass-theme="dark"] .text-btn { color: var(--text-on-dark); }
+.bottom-nav button.active { color: var(--deep); }
+
+/* Preserve SVG paths, but outline UI controls with the same pen. */
+.icon, .dental-action-icon, .dental-reset svg,
+.icon path, .dental-action-icon path, .dental-reset svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.icon, .dental-action-icon, .dental-reset svg { vertical-align: -0.125em; }
+
+/* Only the display tier changes on a compact screen. */
+@media screen and (max-width:700px), screen and (max-width:950px) and (max-height:500px) {
+  :root { --fs-hero: var(--fs-hero-compact); }
+}
+/* In print the report's heading is the single display heading. */
+@media print {
+  :root { --fs-hero: var(--fs-hero-desktop); }
+  .s5-report .report-head h2 {
+    font-family: var(--font-zh);
+    font-size: var(--fs-hero);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-hero);
+    letter-spacing: var(--ls-title);
+  }
+  .s5-report:lang(en) .report-head h2 { font-family: var(--font-serif); }
+}

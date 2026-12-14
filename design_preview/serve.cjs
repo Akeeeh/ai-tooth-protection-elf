@@ -1,0 +1,11 @@
+/* Local static preview server. No backend/data collection. Node built-ins only. */
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),port=Number(process.env.PREVIEW_PORT||4173);
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.glb':'model/gltf-binary','.md':'text/plain; charset=utf-8','.png':'image/png','.json':'application/json','.apk':'application/vnd.android.package-archive'};
+http.createServer((req,res)=>{
+ let decoded;try{decoded=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400);res.end();return;}
+ const target=path.resolve(root,'.'+(decoded==='/'?'/design_preview/index.html':decoded));
+ const allowed=((((target===path.join(root,'deliveries','stage5_v2.3','AI-Tooth-Elf-stage5_v2.3-release.apk')||target===path.join(root,'deliveries','stage5_v2.2','AI-Tooth-Elf-stage5_v2.2-release.apk'))||target===path.join(root,'deliveries','stage5_v2.1','AI-Tooth-Elf-stage5_v2.1-release.apk'))||target===path.join(root,'deliveries','stage5_v2.0','AI-Tooth-Elf-stage5_v2.0-release.apk'))||target===path.join(root,'deliveries','stage5_v1.3','AI-Tooth-Elf-stage5_v1.3-release.apk'))||target.startsWith(path.join(root,'design_preview')+path.sep)||target.startsWith(path.join(root,'assets','licenses')+path.sep)||target.startsWith(path.join(root,'assets','models')+path.sep)||target.startsWith(path.join(root,'assets','web','dental')+path.sep);
+ if(!allowed){res.writeHead(403);res.end('Forbidden');return;}
+ fs.stat(target,(err,stat)=>{if(err||!stat.isFile()){res.writeHead(404);res.end('Not found');return;}if(path.extname(target)==='.apk')res.setHeader('Content-Disposition','attachment; filename="'+path.basename(target)+'"');res.writeHead(200,{'Content-Type':types[path.extname(target)]||'application/octet-stream','Content-Length':stat.size,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD'){res.end();return;}const stream=fs.createReadStream(target);stream.on('error',()=>res.destroy());stream.pipe(res);});
+}).listen(port,'127.0.0.1',()=>console.log(`Preview: http://127.0.0.1:${port}/design_preview/index.html`));

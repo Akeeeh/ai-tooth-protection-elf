@@ -1,0 +1,17 @@
+/* Motion changes presentation only; final positions and layout remain unchanged. */
+:root{--interaction-ease:cubic-bezier(.2,.75,.25,1)}
+.product{overscroll-behavior-x:none}
+.content-scroll{overflow-x:hidden;touch-action:pan-y pinch-zoom}
+details[data-expanding]{overflow:hidden}
+summary{cursor:pointer;transition:color 160ms var(--interaction-ease)}
+summary:hover{color:var(--deep)}
+.list-row,.record-item,.quick-link,.member-card .btn,.nav-item,.bottom-nav button{
+ transition:background-color 160ms var(--interaction-ease),border-color 160ms var(--interaction-ease),transform 160ms var(--interaction-ease);
+}
+@media(hover:hover){.list-row:hover,.record-item:hover,.quick-link:hover{transform:translateX(3px)}}
+.list-row:active,.record-item:active,.quick-link:active{transform:scale(.99)}
+.modal-layer[aria-hidden="true"]{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ summary,.list-row,.record-item,.quick-link,.member-card .btn,.nav-item,.bottom-nav button{transition:none!important;transform:none!important}
+}
+@media print{details[data-expanding]{overflow:visible}.page-content{transform:none!important;opacity:1!important}}

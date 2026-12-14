@@ -1,0 +1,117 @@
+{
+  "executedAt": "2026-12-14T05:11:33.318Z",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "name": "Startup shows language choice and Demo",
+      "pass": true
+    },
+    {
+      "name": "English startup text renders",
+      "pass": true
+    },
+    {
+      "name": "HTML locale persists after reload",
+      "pass": true
+    },
+    {
+      "name": "Demo login reaches real brush GLB",
+      "pass": true
+    },
+    {
+      "name": "Home states battery86 and simulated connection",
+      "pass": true
+    },
+    {
+      "name": "Brush-head reminder is shown as demo",
+      "pass": true
+    },
+    {
+      "name": "Brush pointer rotates actual model",
+      "pass": true
+    },
+    {
+      "name": "Device manager toggles simulated connection",
+      "pass": true
+    },
+    {
+      "name": "Adult local __lite ready with32 crowns",
+      "pass": true
+    },
+    {
+      "name": "Saved adult snapshot retains observed zero",
+      "pass": true
+    },
+    {
+      "name": "FDI adult26 and unsupported51",
+      "pass": true
+    },
+    {
+      "name": "Percent is divided by100 exactly once",
+      "pass": true
+    },
+    {
+      "name": "Reload replays identical member and tooth snapshot",
+      "pass": true
+    },
+    {
+      "name": "Child uses independent20 primary model",
+      "pass": true
+    },
+    {
+      "name": "Primary region upper",
+      "pass": true
+    },
+    {
+      "name": "Primary region lower",
+      "pass": true
+    },
+    {
+      "name": "Primary region anterior",
+      "pass": true
+    },
+    {
+      "name": "Primary region posterior",
+      "pass": true
+    },
+    {
+      "name": "Primary region all",
+      "pass": true
+    },
+    {
+      "name": "Selected tooth detail includes FDI51 and metadata",
+      "pass": true
+    },
+    {
+      "name": "No-record member remains fully unobserved",
+      "pass": true
+    },
+    {
+      "name": "Trend range 7",
+      "pass": true
+    },
+    {
+      "name": "Trend range 30",
+      "pass": true
+    },
+    {
+      "name": "Trend range 90",
+      "pass": true
+    },
+    {
+      "name": "permanent single-file model works offline",
+      "pass": true
+    },
+    {
+      "name": "primary single-file model works offline",
+      "pass": true
+    },
+    {
+      "name": "No uncaught runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

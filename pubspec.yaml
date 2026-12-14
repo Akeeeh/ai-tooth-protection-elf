@@ -1,7 +1,7 @@
 name: ai_tooth_protection_elf
-description: AI 护牙精灵 Stage 0 Flutter scaffold.
+description: AI 护牙精灵 Stage 5 native demo records, trends and PDF reports.
 publish_to: none
-version: 0.1.0+1
+version: 0.5.3+19
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -13,7 +13,16 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^2.6.1
   go_router: ^14.2.7
+  webview_flutter: 4.8.0
+  webview_flutter_android: 3.16.4
+  webview_flutter_platform_interface: 2.10.0
+  path_provider: 2.1.3
+  path_provider_android: 2.2.1
 
+  intl: 0.19.0
+  fl_chart: 0.69.2
+  pdf: 3.11.1
+  printing: 5.13.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -22,3 +31,11 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/web/dental/
+    # Includes 牙齿乳牙_精简交互预览.html and the existing permanent entry.
+    - assets/web/toothbrush/
+    - assets/models/toothbrush/assembled-runtime.glb
+    - assets/licenses/
+    - assets/icons/dental/
+    - assets/fonts/

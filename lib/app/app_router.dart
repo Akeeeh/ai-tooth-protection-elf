@@ -1,12 +1,116 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter/material.dart';
+import '../ui/page_transition.dart';
 
-import '../features/stage_zero/stage_zero_page.dart';
+import '../features/auth/auth_pages.dart';
+import '../features/home/home_page.dart';
+import '../features/health/health_page.dart';
+import '../features/archive/archive_pages.dart';
+import '../features/settings/settings_pages.dart';
+import '../features/flows/flow_pages.dart';
+import '../features/assistant/assistant_page.dart';
+import '../ui/app_shell.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  var lastSection = 0;
+  int section(String path) => path == '/home'
+      ? 0
+      : path == '/health'
+          ? 1
+          : (path == '/archive' ||
+                  path == '/trends' ||
+                  path == '/report' ||
+                  path.startsWith('/record/'))
+              ? 2
+              : 3;
+  Page<void> slide(GoRouterState state, Widget child) {
+    final next = section(state.uri.path), backwards = next < lastSection;
+    lastSection = next;
+    return CareSlidePage(
+        key: state.pageKey, backwards: backwards, child: child);
+  }
+
   final router = GoRouter(
+    initialLocation: '/welcome',
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const StageZeroPage()),
+      GoRoute(path: '/', redirect: (context, state) => '/welcome'),
+      GoRoute(
+          path: '/welcome',
+          pageBuilder: (context, state) => slide(state, const AuthPage())),
+      GoRoute(
+          path: '/login',
+          pageBuilder: (context, state) =>
+              slide(state, const AuthPage(login: true))),
+      ShellRoute(
+          pageBuilder: (context, state, child) => CareSlidePage(
+              key: state.pageKey,
+              child: AppShell(location: state.uri.path, child: child)),
+          routes: [
+            GoRoute(
+                path: '/home',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: HomePage()))),
+            GoRoute(
+                path: '/health',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: HealthPage()))),
+            GoRoute(
+                path: '/archive',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: ArchivePage()))),
+            GoRoute(
+                path: '/record/:id',
+                pageBuilder: (context, state) => slide(
+                    state,
+                    CarePage(
+                        child:
+                            HealthPage(recordId: state.pathParameters['id'])))),
+            GoRoute(
+                path: '/trends',
+                pageBuilder: (context, state) => slide(
+                    state, const CarePage(child: ArchivePage(trends: true)))),
+            GoRoute(
+                path: '/devices',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: DevicesPage()))),
+            GoRoute(
+                path: '/device',
+                pageBuilder: (context, state) => slide(
+                    state, const CarePage(child: DevicesPage(detail: true)))),
+            GoRoute(
+                path: '/profile',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: ProfilePage()))),
+            GoRoute(
+                path: '/family',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: FamilyPage()))),
+            GoRoute(
+                path: '/language',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: LanguagePage()))),
+            GoRoute(
+                path: '/brushing',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: BrushingPage()))),
+            GoRoute(
+                path: '/scan',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: ScanPage()))),
+            GoRoute(
+                path: '/result',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: ResultPage()))),
+            GoRoute(
+                path: '/assistant',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: AssistantPage()))),
+            GoRoute(
+                path: '/report',
+                pageBuilder: (context, state) =>
+                    slide(state, const CarePage(child: ReportPage()))),
+          ]),
     ],
   );
   ref.onDispose(router.dispose);

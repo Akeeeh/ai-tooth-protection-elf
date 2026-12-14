@@ -1,0 +1,54 @@
+{
+  "executedAt": "2026-12-14T05:16:18.381Z",
+  "stage": "stage7_v1.0",
+  "html": "stage6_v1.1",
+  "flutter": "stage5_v2.3",
+  "app": "0.5.3+19",
+  "assets": [
+    {
+      "source": "F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/牙齿牙龈_精简交互预览.html",
+      "copy": "assets/web/dental/牙齿牙龈_精简交互预览.html",
+      "bytes": 756034,
+      "sha256": "d3d8b72e3daf714f920b6a0c1e83778bb3e8ad06aa5fc8caab97051bb8a2a4d1",
+      "sourceSha256": "d3d8b72e3daf714f920b6a0c1e83778bb3e8ad06aa5fc8caab97051bb8a2a4d1",
+      "pass": true
+    },
+    {
+      "source": "F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/牙齿乳牙_精简交互预览.html",
+      "copy": "assets/web/dental/牙齿乳牙_精简交互预览.html",
+      "bytes": 756591,
+      "sha256": "37d8ce11b402e1b575bd6cac8c29f923f6c9c9eb1961775d2b48d5dcf03f7644",
+      "sourceSha256": "37d8ce11b402e1b575bd6cac8c29f923f6c9c9eb1961775d2b48d5dcf03f7644",
+      "pass": true
+    },
+    {
+      "source": "F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/DentalVista/LICENSE",
+      "copy": "assets/licenses/DentalVista-LICENSE.txt",
+      "bytes": 1326,
+      "sha256": "41209aa89fa91e0d5189a29534f7a6a41e4d278aa6da36b6c615df68dc26b42a",
+      "sourceSha256": "41209aa89fa91e0d5189a29534f7a6a41e4d278aa6da36b6c615df68dc26b42a",
+      "pass": true
+    },
+    {
+      "source": "F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/DentalVista/LICENSE",
+      "copy": "third_party_licenses/DentalVista_LICENSE.txt",
+      "bytes": 1326,
+      "sha256": "41209aa89fa91e0d5189a29534f7a6a41e4d278aa6da36b6c615df68dc26b42a",
+      "sourceSha256": "41209aa89fa91e0d5189a29534f7a6a41e4d278aa6da36b6c615df68dc26b42a",
+      "pass": true
+    },
+    {
+      "source": "E:/工作 temp/teeth/AI护牙精灵-模型离线网站/AI护牙精灵-V6离线网站/models/assembled.glb",
+      "copy": "assets/models/toothbrush/assembled.glb",
+      "bytes": 80987496,
+      "sha256": "f4685e570c25b961aac0b4a78c13ec81b3f4c29a757eea6d0b3721d6c38b22f5",
+      "sourceSha256": "f4685e570c25b961aac0b4a78c13ec81b3f4c29a757eea6d0b3721d6c38b22f5",
+      "pass": true
+    }
+  ],
+  "sourceDirectoryReadable": true,
+  "productFilesChecked": 138,
+  "changedProductFiles": [],
+  "oldReleaseSha256": "4186b1a041a261d1d7849b15d56112fe8cb717b19ae1b3e342f366e764ad5334",
+  "passed": true
+}

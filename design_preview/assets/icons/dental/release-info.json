@@ -1,0 +1,68 @@
+{
+  "htmlVersion": "stage5_v2.3",
+  "appVersion": "0.5.3+19",
+  "versionCode": 19,
+  "syncScope": "approved-stage4-stage5-demo-workflows-and-reports",
+  "nativeFeatureBaseline": "stage5_v2.3",
+  "iconSize": 22,
+  "touchTarget": 44,
+  "icons": [
+    {
+      "name": "capture",
+      "sha256": "87f9808bd2015346b38a77ef5a96617acd5f27963275973dc40f83ddd6eb4c00",
+      "center": {
+        "x": 512.000030518,
+        "y": 533.341461182
+      },
+      "viewBox": [
+        0.000030518,
+        21.341461182,
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "clear",
+      "sha256": "183661189c0ea82f5dd3d5bdad49a4ea1aa683b85326c0a267e1e69bfe75d0f1",
+      "center": {
+        "x": 512.025009155,
+        "y": 512.024963379
+      },
+      "viewBox": [
+        0.025009155,
+        0.024963379,
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "restore",
+      "sha256": "7f80812cf3c190ff79f738a99daa54411c9e08427b5acc0054740e9bb020f445",
+      "center": {
+        "x": 494.894012451,
+        "y": 517.118614197
+      },
+      "viewBox": [
+        -17.105987549,
+        5.118614197,
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "fit",
+      "sha256": "73e0d882958151ee708fe364286eff9169f50d1ce571907012350bf672a33d46",
+      "center": {
+        "x": 512,
+        "y": 512
+      },
+      "viewBox": [
+        0,
+        0,
+        1024,
+        1024
+      ]
+    }
+  ],
+  "toolbarLayout": "five-actions-one-row"
+}

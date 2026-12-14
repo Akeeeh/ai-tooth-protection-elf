@@ -1,0 +1,112 @@
+{
+  "apk": "F:\\GPTworkplace\\re_develop_app\\ai_tooth_protection_elf\\deliveries\\stage7_v1.0\\AI-Tooth-Elf-stage7_v1.0-debug.apk",
+  "buildMode": "debug",
+  "previousSignatureMatched": true,
+  "certificateSha256": "db698d0309619c257cd95068f4245e00d3b1c5ff483f4f78d0e862341b307263",
+  "versionCode": 19,
+  "stage": "stage7_v1.0",
+  "sha256": "9F73E53FFCE050FA1E86EE557AEF437BA05BFE85BA0F9247830E8B01B1084C1B",
+  "nativeDeviceTested": false,
+  "executedAt": "2026-12-14T05:11:10.6663077Z",
+  "signatureVerified": true,
+  "versionName": "0.5.3",
+  "bytes": 121992308,
+  "assets": [
+    {
+      "sha256": "73E0D882958151EE708FE364286EFF9169F50D1CE571907012350BF672A33D46",
+      "file": "assets/icons/dental/fit.svg",
+      "bytes": 860,
+      "pass": true
+    },
+    {
+      "sha256": "87F9808BD2015346B38A77EF5A96617ACD5F27963275973DC40F83DDD6EB4C00",
+      "file": "assets/icons/dental/capture.svg",
+      "bytes": 1106,
+      "pass": true
+    },
+    {
+      "sha256": "183661189C0EA82F5DD3D5BDAD49A4EA1AA683B85326C0A267E1E69BFE75D0F1",
+      "file": "assets/icons/dental/clear.svg",
+      "bytes": 1152,
+      "pass": true
+    },
+    {
+      "sha256": "7F80812CF3C190FF79F738A99DAA54411C9E08427B5ACC0054740E9BB020F445",
+      "file": "assets/icons/dental/restore.svg",
+      "bytes": 1671,
+      "pass": true
+    },
+    {
+      "sha256": "70A40802B834318CB03756DD6A71FB399C3ECCBB09964CD4779E122999934844",
+      "file": "assets/icons/dental/release-info.json",
+      "bytes": 1450,
+      "pass": true
+    },
+    {
+      "sha256": "37D8CE11B402E1B575BD6CAC8C29F923F6C9C9EB1961775D2B48D5DCF03F7644",
+      "file": "assets/web/dental/牙齿乳牙_精简交互预览.html",
+      "bytes": 756591,
+      "pass": true
+    },
+    {
+      "sha256": "D3D8B72E3DAF714F920B6A0C1E83778BB3E8AD06AA5FC8CAAB97051BB8A2A4D1",
+      "file": "assets/web/dental/牙齿牙龈_精简交互预览.html",
+      "bytes": 756034,
+      "pass": true
+    },
+    {
+      "sha256": "4C8C435F3F0F16DCC0D22BBABE8ED563E823944463D3FC8347833457DE30EF9D",
+      "file": "assets/web/dental/care-bridge.js",
+      "bytes": 4130,
+      "pass": true
+    },
+    {
+      "sha256": "5D6D647E06B0EE2567A55C4A5F85844150C293AC4A98884242293D6F3A1550C0",
+      "file": "assets/web/dental/report-capture.js",
+      "bytes": 1957,
+      "pass": true
+    },
+    {
+      "sha256": "D142C0AC5400BF0A89329C49DC08D3436E20FE3B728BCDCD46C827F9D26F3745",
+      "file": "assets/web/toothbrush/index.html",
+      "bytes": 2749,
+      "pass": true
+    },
+    {
+      "sha256": "9DFA63D3B7FFB2EDD4D48026B0236142DDADDEDB4BEF77BB39AB9E2A45747004",
+      "file": "assets/web/toothbrush/viewer.js",
+      "bytes": 15804,
+      "pass": true
+    },
+    {
+      "sha256": "49506860D11F39094EE5EE0049E5DDDBFF03392AFE8F1828E81D7F83A47CF36E",
+      "file": "assets/models/toothbrush/assembled-runtime.glb",
+      "bytes": 52069388,
+      "pass": true
+    },
+    {
+      "sha256": "41209AA89FA91E0D5189A29534F7A6A41E4D278AA6DA36B6C615DF68DC26B42A",
+      "file": "assets/licenses/DentalVista-LICENSE.txt",
+      "bytes": 1326,
+      "pass": true
+    },
+    {
+      "sha256": "8B378EBE60E2FE500158CB0AC71CB5E8B7D92953C2ABCC63A0EB90499653B5BC",
+      "file": "assets/licenses/Threejs-LICENSE.txt",
+      "bytes": 1081,
+      "pass": true
+    },
+    {
+      "sha256": "1C05C68C34F9708415AADA51F17E1B0092D2CEA709BF4A94CD38114F9E73D7D9",
+      "file": "assets/licenses/NotoSansSC-OFL.txt",
+      "bytes": 4388,
+      "pass": true
+    },
+    {
+      "sha256": "9E26E408DDB2D512929C1D12E6AFCFAD7F6DBFDD075013B47E5824EB5C09901D",
+      "file": "assets/fonts/NotoSansSC-Regular.ttf",
+      "bytes": 10595892,
+      "pass": true
+    }
+  ]
+}

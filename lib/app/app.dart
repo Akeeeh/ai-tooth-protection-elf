@@ -11,7 +11,7 @@ class ToothElfApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ProviderScope(child: _AppView());
+    return const _AppView();
   }
 }
 
@@ -22,6 +22,7 @@ class _AppView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: 'AI 护牙精灵',
       theme: AppTheme.light,
       routerConfig: router,

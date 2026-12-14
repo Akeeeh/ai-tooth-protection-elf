@@ -1,0 +1,120 @@
+{
+  "config": {
+    "memberId": "you",
+    "dentition": "primary",
+    "inventory": [
+      55,
+      54,
+      53,
+      52,
+      51,
+      61,
+      62,
+      63,
+      64,
+      65,
+      85,
+      84,
+      83,
+      82,
+      81,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "id": "native-you-demo",
+    "time": "2026-12-11T09:30:00+08:00",
+    "teeth": {
+      "51": 36,
+      "52": 18,
+      "53": 8,
+      "54": 0,
+      "55": null,
+      "61": 0,
+      "62": 12,
+      "63": 24,
+      "64": null,
+      "65": 0,
+      "71": 24,
+      "72": null,
+      "73": 0,
+      "74": 8,
+      "75": 18,
+      "81": 12,
+      "82": 0,
+      "83": 36,
+      "84": 18,
+      "85": 8
+    }
+  },
+  "views": [
+    {
+      "type": "capture",
+      "snapshotId": "report/you/native-you-demo",
+      "view": "front",
+      "metadata": {
+        "degrees": 0,
+        "width": 960,
+        "height": 720,
+        "camera": [
+          0,
+          22.000000000000014,
+          145
+        ],
+        "target": [
+          0,
+          0,
+          -12
+        ],
+        "distance": 158.5339080449353,
+        "zoom": 1.45
+      }
+    },
+    {
+      "type": "capture",
+      "snapshotId": "report/you/native-you-demo",
+      "view": "left",
+      "metadata": {
+        "degrees": 60,
+        "width": 960,
+        "height": 720,
+        "camera": [
+          135.96598839415685,
+          22.000000000000014,
+          66.50000000000001
+        ],
+        "target": [
+          0,
+          0,
+          -12
+        ],
+        "distance": 158.5339080449353,
+        "zoom": 1.45
+      }
+    },
+    {
+      "type": "capture",
+      "snapshotId": "report/you/native-you-demo",
+      "view": "right",
+      "metadata": {
+        "degrees": -60,
+        "width": 960,
+        "height": 720,
+        "camera": [
+          -135.96598839415685,
+          22.000000000000014,
+          66.50000000000001
+        ],
+        "target": [
+          0,
+          0,
+          -12
+        ],
+        "distance": 158.5339080449353,
+        "zoom": 1.45
+      }
+    }
+  ]
+}

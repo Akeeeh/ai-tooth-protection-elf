@@ -1,0 +1,3 @@
+# Preserve the delivered file bytes, including inline models and their hashes.
+# Avoid implicit Windows line-ending conversion in this imported snapshot.
+* -text

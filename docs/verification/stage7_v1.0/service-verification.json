@@ -1,0 +1,55 @@
+{
+  "executedAt": "2026-12-14T04:57:41.254Z",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "Bilingual intents and unknown priority",
+      "pass": true
+    },
+    {
+      "name": "Adult and child templates differ",
+      "pass": true
+    },
+    {
+      "name": "Empty records never invent a coverage value",
+      "pass": true
+    },
+    {
+      "name": "Personal symptoms use a non-diagnostic template",
+      "pass": true
+    },
+    {
+      "name": "Template follow-up uses only a prior intent",
+      "pass": true
+    },
+    {
+      "name": "Abort ends a pending Mock response",
+      "pass": true
+    },
+    {
+      "name": "Duplicate send suppressed while pending",
+      "pass": true
+    },
+    {
+      "name": "Late response after switching member cannot leak",
+      "pass": true
+    },
+    {
+      "name": "Retry keeps original question without duplicating it",
+      "pass": true
+    },
+    {
+      "name": "Clearing one member keeps other chats and drafts",
+      "pass": true
+    },
+    {
+      "name": "Whitespace cannot start a request",
+      "pass": true
+    },
+    {
+      "name": "Repeated failures and recovery keep bounded history",
+      "pass": true
+    }
+  ]
+}

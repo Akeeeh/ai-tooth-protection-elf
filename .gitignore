@@ -10,3 +10,23 @@ android/.gradle/
 android/local.properties
 *.iml
 .idea/
+.playwright-cli/
+archives/
+deliveries/
+
+# Local version snapshots and reproducible tool/test caches.
+archive/
+output/
+.appdata/
+**/node_modules/
+
+# Machine credentials and signing material stay local.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties

@@ -1,0 +1,23 @@
+/* stage3C_v1.3: one reset button inside the model viewport. */
+.dental-viewport { position: relative; }
+.dental-reset { position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;border:1px solid rgba(141,178,153,.28);background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 3px 10px rgba(44,94,64,.08);cursor:pointer;touch-action:manipulation; }
+.dental-reset svg { display:block;width:28px;height:28px;fill:currentColor;stroke:none; }
+.dental-reset:disabled { opacity:.5;cursor:wait; }
+.dental-reset:focus-visible { outline:2px solid var(--deep);outline-offset:3px; }
+.dental-reset:active { transform:scale(.95); }
+.dental-capture-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);background:#f8fbf8; }
+.dental-capture-row .btn { min-height:44px; }
+.page-content .dental-embed .dental-capture-row { display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px; }
+.dental-embed .dental-capture-row button.dental-action-button { display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--deep); }
+.dental-action-button .dental-action-icon { display:block;width:22px;height:22px;flex:none;pointer-events:none; }
+.dental-embed .dental-capture-row .section-caption { flex:1 1 120px;min-width:0;margin:0; }
+@media(prefers-reduced-motion:reduce) { .dental-reset:active { transform:none; } }
+
+/* Five controls stay on one row; keep touch targets and scroll only for extreme text zoom. */
+.page-content .dental-embed .dental-capture-row { flex-wrap:nowrap;gap:4px;padding:12px 4px 16px;overflow-x:auto;scrollbar-width:none;background:transparent;border-top:0; }
+.dental-embed .dental-capture-row button.btn { box-shadow:0 3px 12px rgba(44,94,64,.08);transition:transform 160ms ease;touch-action:manipulation; }
+.dental-embed .dental-capture-row button.dental-view-captures { flex:none;min-height:44px;padding:10px;font-size:var(--fs-button);line-height:var(--lh-control);white-space:nowrap;border-radius:40px; }
+.dental-embed .dental-capture-row button.btn:active:not(:disabled) { transform:scale(.95); }
+.dental-actions-caption { margin:0 0 8px; }
+@media(min-width:600px) { .page-content .dental-embed .dental-capture-row { gap:8px; } }
+@media(prefers-reduced-motion:reduce) { .dental-embed .dental-capture-row button.btn { transition:none; } .dental-embed .dental-capture-row button.btn:active:not(:disabled) { transform:none; } }

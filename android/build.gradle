@@ -8,6 +8,19 @@ allprojects {
 rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
+    // Use the application's tested AGP for all plugin modules as well.
+    buildscript.configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'com.android.tools.build' && details.requested.name == 'gradle') {
+                details.useVersion '8.2.1'
+            }
+        }
+    }
+    afterEvaluate {
+        if (plugins.hasPlugin('com.android.library')) {
+            android.compileSdkVersion 34
+        }
+    }
 }
 subprojects {
     project.evaluationDependsOn(":app")

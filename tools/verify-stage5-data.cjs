@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const D=require('../design_preview/stage5-data.js');
+const checks=[];
+function test(name,run){run();checks.push({name,pass:true});}
+const now=new Date(2026,11,9,18,0),r=(id,date,values,memberId='lin',dentition='permanent')=>({id,date,time:'12:00',memberId,dentition,inventory:[11,12,13],values,demo:true});
+const records=[r('old','2026-12-02',[8,12,36]),r('first','2026-12-03',[null,0,24]),r('gap','2026-12-05',[null,null,null]),r('last','2026-12-09',[0,0,0]),r('future','2026-12-10',[100,100,100]),r('foreign','2026-12-09',[100,100,100],'you')];
+test('null excluded, zero retained, partial mean correct',()=>{const s=D.summarize(records[1]);assert.equal(s.coverage,12);assert.equal(s.known,2);assert.equal(s.counts.unknown,1);assert.equal(s.counts.none,1);});
+test('all unobserved remains unknown',()=>{assert.equal(D.summarize(records[2]).coverage,null);assert.equal(D.summarize(records[2]).severity,'unknown');});
+test('all observed zero is a valid zero',()=>{assert.equal(D.summarize(records[3]).coverage,0);assert.equal(D.summarize(records[3]).known,3);});
+test('calendar window includes first day, excludes old/future/foreign, newest first',()=>assert.deepEqual(D.select(records,'lin',7,now).map(r=>r.id),['last','gap','first']));
+test('7/30/90 ranges have exactly N calendar days',()=>{for(const n of [7,30,90])assert.equal(D.analyze(records,'lin',n,now).daily.length,n);});
+test('daily missing and all-unobserved days stay gaps; zero remains point',()=>{const a=D.analyze(records,'lin',7,now);assert.equal(a.daily[0].coverage,12);assert.equal(a.daily[1].coverage,null);assert.equal(a.daily[2].count,1);assert.equal(a.daily[2].coverage,null);assert.equal(a.daily.at(-1).coverage,0);assert.equal(a.coverage,6);assert.equal(a.validRecords,2);});
+test('same day repeats average equally at daily level',()=>{const a=D.analyze([r('a','2026-12-09',[0,null,null]),r('b','2026-12-09',[100,100,100])],'lin',7,now);assert.equal(a.daily.at(-1).coverage,50);assert.equal(a.chartReady,false);});
+test('positive frequency uses observed denominator and preserves dentition',()=>{const a=D.analyze([r('a','2026-12-09',[10,null,0]),r('b','2026-12-08',[0,20,null]),r('c','2026-12-07',[5,5,0],'lin','primary')],'lin',7,now);const p=a.ranking.find(p=>p.fdi===12&&p.dentition==='permanent');assert.equal(p.observed,1);assert.equal(p.positive,1);assert.equal(p.frequency,1);assert.equal(a.distribution.length,6);});
+test('nonfinite, negative, over100 and missing values are unobserved',()=>{for(const v of [undefined,NaN,Infinity,-1,101,'0'])assert.equal(D.observed(v),false);});
+test('boundaries match Stage4 demo categories',()=>assert.deepEqual([null,0,.1,12,12.1,24,24.1,100].map(D.band),['unknown','none','mild','mild','moderate','moderate','severe','severe']));
+test('empty member has no numerical coverage or chart',()=>{const a=D.analyze(records,'chen',90,now);assert.equal(a.coverage,null);assert.equal(a.chartReady,false);assert.equal(a.ranking.length,0);});
+test('start of month/year and current instant cutoff',()=>{const n=new Date(2027,0,1,10),a=D.analyze([r('a','2026-12-26',[0,0,0]),{...r('b','2027-01-01',[5,5,5]),time:'11:00'}],'lin',7,n);assert.equal(a.period.startLabel,'2026-12-26');assert.deepEqual(a.rows.map(r=>r.id),['a']);});
+fs.mkdirSync('output/stage5_v1.0',{recursive:true});
+const result={executedAt:new Date().toISOString(),passed:checks.length,total:checks.length,checks};fs.writeFileSync('output/stage5_v1.0/data.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

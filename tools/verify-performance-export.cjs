@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');process.chdir(path.resolve(__dirname,'..'));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),results=[];
+const check=(name,pass)=>results.push({name,pass:!!pass});
+const file='deliveries/AI-Tooth-Elf-stage3C_v1.4-offline.html',html=fs.readFileSync(file,'utf8'),meta=JSON.parse(fs.readFileSync(file+'.json','utf8'));
+check('single file metadata hash',sha(Buffer.from(html))===meta.sha256);
+const raw=html.match(/window\.__offlineDentalHtml=("(?:[^"\\]|\\.)*");window\.__offlineDentalBridge=/);
+check('inline dental HTML byte-identical to app asset',!!raw&&sha(Buffer.from(JSON.parse(raw[1])))===sha(fs.readFileSync('assets/web/dental/牙齿牙龈_精简交互预览.html')));
+const brush=html.match(/window\.__offlineBrush="([A-Za-z0-9+/=]*)";/);
+check('inline toothbrush bytes unchanged',!!brush&&sha(Buffer.from(brush[1],'base64'))===sha(fs.readFileSync('assets/models/toothbrush/assembled-runtime.glb')));
+for(const css of meta.css)check('inline CSS '+css,html.includes('<style>'+fs.readFileSync('design_preview/'+css,'utf8')+'</style>'));
+const license=html.match(/DentalVista MIT license \(base64 UTF-8\): ([A-Za-z0-9+/=]+) -->/);
+check('MIT copyright preserved inline',!!license&&Buffer.from(license[1],'base64').toString('utf8').includes('Copyright (c) 2026 FreedomAI 自由动脉 / FreedomIntelligence'));
+const result={version:'stage3C_v1.4',passed:results.filter(r=>r.pass).length,failed:results.filter(r=>!r.pass).length,results};
+fs.writeFileSync('output/stage3C_v1.4/single-integrity.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));if(result.failed)process.exitCode=1;

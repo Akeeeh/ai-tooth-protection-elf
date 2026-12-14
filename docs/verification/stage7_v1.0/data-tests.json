@@ -1,0 +1,37 @@
+{
+  "executedAt": "2026-12-14T04:57:35.877Z",
+  "results": [
+    {
+      "name": "required fields and adult/child inventories",
+      "pass": true
+    },
+    {
+      "name": "unknown excluded; zero observed; all unknown stays null",
+      "pass": true
+    },
+    {
+      "name": "severity boundaries are explicit",
+      "pass": true
+    },
+    {
+      "name": "save reload and duplicate save idempotent",
+      "pass": true
+    },
+    {
+      "name": "unknown and zero persist separately per tooth",
+      "pass": true
+    },
+    {
+      "name": "invalid values/foreign FDI/aggregate mismatch rejected",
+      "pass": true
+    },
+    {
+      "name": "storage failure preserves previous records and allows retry",
+      "pass": true
+    },
+    {
+      "name": "corrupt storage is reported and never overwritten",
+      "pass": true
+    }
+  ]
+}
