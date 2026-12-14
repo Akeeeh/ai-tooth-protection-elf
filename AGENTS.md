@@ -1,3 +1,9 @@
+# 当前规则 · project_v1.12 · GitHub首页文档
+
+先读PROJECT_CONTEXT.md。README面向协作者重写，旧原文在docs/history/README_before_project_v1.12.md；四张docs/images/readme/截图为Stage7真实页面原件副本，Flutter图仅是Web开发检查，不称真机。改前archive/project_v1.11/369文件SHA核验；下一轮冻结当前project_v1.12。仅文档同步main，业务与Stage7 Release不变，不重跑或冒称新产品测试；原生Stage6/最新视觉/真机限制继续有效。保持GitHub私有；交接后停止。
+
+---
+
 # 当前规则 · project_v1.11 · GitHub私有备份完成
 
 先读PROJECT_CONTEXT.md和docs/GITHUB.md。用户明确授权本轮GitHub上传，已建Akeeeh/ai-tooth-protection-elf私有仓库、main源码及Stage7 Demo Release；此前“不自动提交/推送”不限制此次明确请求。后续不得据此自动公开或发布新业务。local master跟踪origin/main；不要强制推送、改写历史或上传archive/output/SDK/密钥。模型/源码按.gitattributes保留字节，旧Stage7交付和存档只读。下一轮改前冻结当前project_v1.11。业务与未验收状态仍见Stage7交接；本轮未重跑产品测试。交接后停止。

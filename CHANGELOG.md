@@ -1,3 +1,9 @@
+# project_v1.12 · 2026-12-14 · GitHub首页介绍与修改导航
+
+按用户要求重写README：功能矩阵/真实截图/预览运行/架构目录/可点击修改入口/数据模型约定/验证与FAQ/许可。旧README原文完整保存docs/history/README_before_project_v1.12.md，新增docs/images/readme/四张Stage7原始截图副本；更新AGENTS和两份PROJECT_CONTEXT。修改前archive/project_v1.11/369文件SHA核验。只检查文档链接、图像、源码路径及格式，不重跑产品测试；业务/模型/依赖与Stage7交付不变，原生Stage6/最新视觉/真机仍未验收。
+
+---
+
 # project_v1.11 · 2026-12-14 · GitHub私有备份
 
 用户选择Akeeeh/ai-tooth-protection-elf私有仓库。改前archive/stage7_v1.0/541文件完整快照SHA回读一致。新增.gitignore缓存/凭据边界、.gitattributes字节保留、docs/GITHUB.md与精简验证JSON；更新README/AGENTS/两份上下文。源码357文件已推送main，保留原Stage0提交和本地master；五份Stage7 Release附件远端SHA256均匹配。本轮业务/模型/依赖未改，未重跑产品测试；原生Stage6及真机验收仍待完成。完整记录docs/verification/github-project_v1.11.json。

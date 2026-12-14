@@ -1,3 +1,17 @@
+# 当前交接 · project_v1.12 · 面向协作者的GitHub首页
+
+更新时间：2026-12-14 15:16:53 +08:00。用户要求编写便于其他人了解功能、查看与修改平台的GitHub主页README。本轮仅文档/说明图更新；HTML stage6_v1.1、Flutter stage5_v2.3 / App0.5.3+19及Stage7 Release均不变，未推进新业务或原生迁移。
+
+README已重写为平台介绍、功能对照、三张HTML截图/Flutter Web截图链接、私有访问与Release下载、克隆/Node预览/Flutter运行、架构目录、可点击修改入口、数据/模型约定、验证与FAQ、许可说明。默认HTML端口4173来自serve.cjs的实际默认值；旧Stage7运行说明中的4231是可选环境覆盖，均仅供本机。明确区分HTML新版Mock助手/全站双语与尚未迁移的Flutter部分，不以截图冒称真机。旧README完整原文移到docs/history/README_before_project_v1.12.md，历史相对链接按当时仓库根解释。
+
+修改前完整冻结archive/project_v1.11/，369份文件逐项回读SHA256一致：全部358份Git源文件/配置/模型/文档、五份当前交付、三份回归关联脚本、工作区上下文及Git配置/索引。存档清单ARCHIVE_MANIFEST.md/SHA256SUMS.txt只读保留。新增docs/images/readme/四份真实Stage7截图原字节副本；没有修改源截图或产品。
+
+本轮检查README本地链接/图片、目录与源码定位、代码围栏和版本/限制表述；仅文档变更，不重跑Flutter/浏览器业务测试。README引用的46/560/14/75页结果属于Stage7历史同基线，不是本轮新测。GitHub继续使用Akeeeh/ai-tooth-protection-elf私有仓库main；同名Stage7 Release与五份附件冻结不变。
+
+当前原生Stage6新助手/全站中英/字体、最新HTML与Design System确认、目标手机/系统打印分享仍待完成；不因README完善而改变验收结论。README文档版本project_v1.12；同步并核验GitHub main后停止。下一轮编辑前完整冻结当前project_v1.12，不能复用project_v1.11存档。
+
+---
+
 # 当前交接 · project_v1.11 · GitHub私有备份
 
 更新时间：2026-12-14 14:26:54 +08:00。用户明确要求上传项目，并选择新建ai-tooth-protection-elf私有仓库。本轮完成GitHub备份；网页仍stage6_v1.1，Flutter仍stage5_v2.3 / App0.5.3+19，不是业务升级或Stage6原生迁移。
