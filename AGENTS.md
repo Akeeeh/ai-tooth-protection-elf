@@ -1,3 +1,9 @@
+# 当前规则 · project_v1.13 · 两个下载直链
+
+先读PROJECT_CONTEXT.md。用户要求HTML原型ZIP与APK各有明显直链，README已分别指向冻结Stage7附件；ZIP明确含源码/模型/证据，不是新在线站点。127.0.0.1只以代码展示，启动Node后才可用。改前archive/project_v1.12/374文件SHA核验；下轮冻结project_v1.13，不复用旧标签。不改产品/附件/私有权限，不自动部署公网。只做文档校验，不冒称新产品测试；原生Stage6与真机限制仍有效，交接后停止。
+
+---
+
 # 当前规则 · project_v1.12 · GitHub首页文档
 
 先读PROJECT_CONTEXT.md。README面向协作者重写，旧原文在docs/history/README_before_project_v1.12.md；四张docs/images/readme/截图为Stage7真实页面原件副本，Flutter图仅是Web开发检查，不称真机。改前archive/project_v1.11/369文件SHA核验；下一轮冻结当前project_v1.12。仅文档同步main，业务与Stage7 Release不变，不重跑或冒称新产品测试；原生Stage6/最新视觉/真机限制继续有效。保持GitHub私有；交接后停止。

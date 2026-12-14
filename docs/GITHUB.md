@@ -1,3 +1,12 @@
+# 当前下载入口 · project_v1.13
+
+- **[下载HTML原型完整包（ZIP）](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)**：包含HTML、运行模型/资源、Flutter源码和测试证据；解压后本地启动Node。
+- **[下载Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)**：Android开发验收包，App0.5.3+19。
+
+两项均为现有Stage7私有Release附件，需登录有仓库权限的GitHub账号。HTML不是在线演示链接；README的本机地址只有在自己的电脑启动预览服务后才可用。当前未部署公开演示站，仓库及资源权限保持不变。
+
+---
+
 # GitHub 私有备份 · project_v1.11
 
 用户于2026-12-14明确选择新建私有仓库：**Akeeeh/ai-tooth-protection-elf**。

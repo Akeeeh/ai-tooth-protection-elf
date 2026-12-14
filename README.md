@@ -4,7 +4,17 @@
 
 模型交互、本地计时、记录保存和文件导出会实际运行；登录、设备连接、电量、检测数值及助手回复使用 **Demo / 演示数据**，未接入真实硬件、识别模型或 AI 服务。
 
-**[下载 APK / 完整交付包](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0)** · **[功能完成情况](docs/STAGE7_FUNCTIONS.md)** · **[测试报告](docs/STAGE7.md)** · **[开发交接](PROJECT_CONTEXT.md)**
+## 直接下载
+
+### [⬇ 下载 HTML 原型完整包（ZIP）](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)
+
+约198 MB，包含 HTML 原型、3D 模型和必要资源，同时包含 Flutter 源码与测试证据。点击下载 ZIP，解压后按下方“本地运行 HTML 原型”的步骤启动；这不是在线演示网页。
+
+### [⬇ 下载 Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)
+
+约122 MB，Android 开发验收包，App **0.5.3+19**；下载后在 Android 手机上安装。
+
+[全部交付与校验文件](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0) · [功能完成情况](docs/STAGE7_FUNCTIONS.md) · [测试报告](docs/STAGE7.md) · [开发交接](PROJECT_CONTEXT.md)
 
 > 这是私有仓库，查看、克隆和下载需要登录有权限的 GitHub 账号；未登录时可能显示 404。当前为教学与开发演示，不能用于临床诊断，助手仅供参考，不替代专业牙医检查。
 
@@ -48,10 +58,10 @@
 
 ### 1. 只体验应用
 
-在 [Stage7 Release](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0) 下载：
+点击下面的链接可直接下载附件，也可在 [Stage7 Release](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0) 查看全部文件：
 
-- `AI-Tooth-Elf-stage7_v1.0-debug.apk`：Android 开发验收包，App 0.5.3+19。
-- `AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip`：完整源码、HTML、资源和该次测试证据。
+- [**下载 Android APK**](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)：Android 开发验收包，App 0.5.3+19。
+- [**下载 HTML 原型完整包（ZIP）**](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)：包含完整源码、HTML、资源和该次测试证据。
 - 同名 `.sha256` 和 `PACKAGE_VERIFICATION.json`：下载校验信息。
 
 该 Release 标记为 Demo 预发布，附件是 Stage7 的冻结快照；后续说明和修改以仓库 `main` 为准。源码分支不存放 APK、交付 ZIP、历史存档或 SDK 缓存；旧文档中的 `deliveries/`、`output/` 路径通常指作者本机工作区，远程下载请使用 Release。
@@ -67,18 +77,20 @@ cd ai-tooth-protection-elf
 
 下面的命令均在克隆后的仓库根目录执行。
 
-### 3. 查看 HTML 原型
+### 3. 本地运行 HTML 原型
 
-安装 Node.js 后执行：
+先点击上面的“下载 HTML 原型完整包”，解压后进入 `ai_tooth_protection_elf/`，确认里面有 `design_preview/` 和 `assets/`。如果已经通过 Git 克隆，则直接在克隆后的仓库根目录操作。
+
+安装 Node.js 后，在该目录执行：
 
 ```bash
 node design_preview/serve.cjs
 ```
 
-打开本机浏览器：
+**只有启动命令成功运行后，下面地址才可用。** 将地址复制到本机浏览器地址栏；它们是本地预览地址，不是下载链接或 GitHub 在线演示链接：
 
-- [电脑 / 手机 / 并排预览工作台](http://127.0.0.1:4173/design_preview/index.html)
-- [独立自适应页面](http://127.0.0.1:4173/design_preview/index.html?app=1#home)
+- 电脑 / 手机 / 并排预览工作台：`http://127.0.0.1:4173/design_preview/index.html`
+- 独立自适应页面：`http://127.0.0.1:4173/design_preview/index.html?app=1#home`
 
 原型仅使用 HTML、CSS、原生 JavaScript；预览服务使用 Node 内置模块，不需要 `npm install` 或配置 API Key。工作台提供 1440 × 900 电脑视口和 390 × 844 手机视口，并支持其他手机宽度。
 
@@ -196,4 +208,4 @@ DentalVista牙齿资源、Three.js与报告字体的声明分别保留在 [asset
 
 ---
 
-README更新：2026-12-14 · 文档版本 **project_v1.12**。平台业务版本与现有Stage7 Release保持不变。
+README更新：2026-12-14 · 文档版本 **project_v1.13**。平台业务版本与现有Stage7 Release保持不变。

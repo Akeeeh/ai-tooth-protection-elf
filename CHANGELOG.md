@@ -1,3 +1,9 @@
+# project_v1.13 · 2026-12-14 · HTML原型/APK独立下载直链
+
+用户反馈将本机预览链接当作GitHub在线页面。README顶部新增独立HTML ZIP和Android APK下载标题，体验区文件名改为可点直链；本机地址改为代码，补充下载解压/Node启动说明。docs/GITHUB.md同步两个直链，更新两份上下文和AGENTS。改前archive/project_v1.12/374文件SHA核验；远端两个附件均uploaded且SHA/字节与冻结记录一致，ZIP运行资源齐全。仅文档检查，不重跑产品测试；产品和五份Release附件不改，仓库保持私有。
+
+---
+
 # project_v1.12 · 2026-12-14 · GitHub首页介绍与修改导航
 
 按用户要求重写README：功能矩阵/真实截图/预览运行/架构目录/可点击修改入口/数据模型约定/验证与FAQ/许可。旧README原文完整保存docs/history/README_before_project_v1.12.md，新增docs/images/readme/四张Stage7原始截图副本；更新AGENTS和两份PROJECT_CONTEXT。修改前archive/project_v1.11/369文件SHA核验。只检查文档链接、图像、源码路径及格式，不重跑产品测试；业务/模型/依赖与Stage7交付不变，原生Stage6/最新视觉/真机仍未验收。

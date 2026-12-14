@@ -1,3 +1,17 @@
+# 当前交接 · project_v1.13 · 首页两个下载直链
+
+更新时间：2026-12-14 20:45:04 +08:00。用户要求将GitHub首页HTML原型下载与APK下载分成明显入口，并反馈点击README本机地址无法打开。本轮仅调整下载说明/链接，不修改产品、模型、依赖或冻结Release。
+
+README顶部增加两个独立三级标题直链：HTML原型完整ZIP（约198MB，含HTML/必要模型/Flutter源码/测试证据）与Android Debug APK（约122MB，App0.5.3+19）；快速体验区也改为实际可点击附件链接。明确下载ZIP不是在线网页，解压后进入ai_tooth_protection_elf目录再启动Node。本机127.0.0.1地址改为代码文字，注明仅启动本机服务后可复制访问；不再伪装成在线演示入口。未部署网站、未更改私有权限。
+
+修改前完整冻结archive/project_v1.12/，374份Git源文件/配置/资源/文档/截图、当前五份交付、三份回归关联脚本、工作区上下文及Git配置/索引逐项SHA256回读一致。清单ARCHIVE_MANIFEST.md/SHA256SUMS.txt只读。新增本轮诊断与验证记录仅在output/github/project_v1.13/。
+
+实时核对GitHub Release：APK和ZIP均uploaded，字节数/远端SHA与既有冻结记录一致；核对ZIP包含stage6_v1.1 HTML与两份牙列单文件、Bridge、牙刷运行GLB和预览服务，无缺失运行资源。文档检查覆盖两个标题直链/关键本地说明/本地链接/历史保留及产品字节；不重跑Flutter或业务回归。
+
+版本仍HTML stage6_v1.1 / Flutter stage5_v2.3 / App0.5.3+19。Stage6原生/最新视觉/真机验收限制不变；当前为私有仓库，协作者需登录并获授权。源码main同步后停止，不因链接调整自动公开或新增HTML在线部署。下轮修改前完整冻结当前project_v1.13，不复用project_v1.12存档。
+
+---
+
 # 当前交接 · project_v1.12 · 面向协作者的GitHub首页
 
 更新时间：2026-12-14 15:16:53 +08:00。用户要求编写便于其他人了解功能、查看与修改平台的GitHub主页README。本轮仅文档/说明图更新；HTML stage6_v1.1、Flutter stage5_v2.3 / App0.5.3+19及Stage7 Release均不变，未推进新业务或原生迁移。
