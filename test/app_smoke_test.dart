@@ -35,7 +35,7 @@ void main() {
       expect(surface.controller.dentition,
           age < 12 ? Dentition.primary : Dentition.permanent);
       expect(find.text('牙列展示偏好'), findsNothing);
-      expect(find.textContaining('按年龄自动展示'), findsOneWidget);
+      expect(find.textContaining('按年龄自动展示'), age < 12 ? findsOneWidget : findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

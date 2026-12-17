@@ -58,13 +58,13 @@
     languageEnglish:['英文界面与演示回复','English interface and demo replies'],
     languageSaved:['语言已保存；成员、设备与记录已保留','Language saved; member, device, and records kept'],
     languageStorageFailed:['语言已切换，但浏览器未允许保存偏好','Language changed; this browser could not save the preference'],
-    stage6Label:['Stage 6 HTML · 待视觉验收','Stage 6 HTML · Awaiting visual review'],
-    oldApk:['下载上一版 APK · Stage 5 · 0.5.3+19','Download previous APK · Stage 5 · 0.5.3+19'],
+    stage6Label:['Stage 6 HTML · 已确认','Stage 6 HTML · Confirmed'],
+    oldApk:['下载 APK · Stage 6 · 0.6.0+20','Download APK · Stage 6 · 0.6.0+20'],
     cancel:['取消','Cancel'],
     clear:['清空','Clear'],
     languageToggle:['切换到 English','Switch to 简体中文'],
-    reportNote:['HTML 报告原型可通过浏览器打印 / 另存为 PDF；当前 APK 仍为上一版 Stage 5，Stage 6 的 Flutter 国际化待本轮 HTML 确认后迁移。','Print or save this HTML report as PDF in your browser. The current APK remains Stage 5; Stage 6 Flutter localization will follow confirmation of this HTML prototype.'],
-    stage6Note:['Stage 6 HTML 原型。Mock 助手与双语开发检查完成后，等待本轮 HTML / Design System 确认，再迁移 Flutter。','Stage 6 HTML prototype. After Mock assistant and bilingual checks, confirm this HTML / Design System before Flutter migration.']
+    reportNote:['HTML 报告通过浏览器打印 / 另存为 PDF；Stage 6 APK 使用原生 pdf / printing 并支持中英报告。手机系统打印与分享待实机验收。','Print or save the HTML report as PDF in your browser. The Stage 6 APK uses native pdf / printing with Chinese and English reports. Phone print and share dialogs await device testing.'],
+    stage6Note:['Stage 6 HTML / Design System 已获用户确认；Mock 助手、双语及本轮 UI 调整已迁移至 Flutter APK 0.6.0+20，真机验收待完成。','The user confirmed the Stage 6 HTML / Design System. Mock chat, bilingual UI and the approved visual updates are in Flutter APK 0.6.0+20; device acceptance is pending.']
   };
   // Source-language phrases are explicit resource entries, never translations of business values.
   const legacy = `

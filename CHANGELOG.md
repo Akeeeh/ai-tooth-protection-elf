@@ -1,3 +1,46 @@
+# 当前GitHub交付 · project_v1.19 / stage6_v2.0
+
+2026-12-17 22:20:05 +08:00。用户明确要求把最新版文件部署到其GitHub，授权本轮提交/推送main并创建新私有Demo Release stage6_v2.0；历史“不自动推送/未更新远端”仅描述当时状态，不限制本次明确授权。目标Akeeeh/ai-tooth-protection-elf保持private。改前archive/project_v1.18/共601份SHA回读一致，历史档/Stage7附件不覆盖。
+
+本轮发布范围：当前HTMLstage6_v1.4、Flutterstage6_v2.0/App0.6.0+20源码/锁文件/测试/资源/许可/交接，及Release APK、完整源码与证据ZIP、SHA256和PACKAGE_VERIFICATION.json。README提供新版下载入口；新增仓库内打开护牙精灵.cmd及tools/open-preview.ps1，解压可启动本地服务。不是公网网站或商店发布。SDK/依赖缓存、archive/output大目录、机器配置和签名私钥不进入Git。
+
+业务代码与冻结APK不重建，本轮不重跑功能测试；沿用12月15日57 Flutter/3定向/19实际FlutterWeb/75页PDF/18APK资产证据，12月17日路径/依赖/访问核对另见上一节。手机安装/升级/性能/键盘/打印分享仍待验收。远端提交及附件哈希最终核验见output/github/stage6_v2.0/，发布过程成功后以GitHub实际记录为准。完成发布与核验后停止，不开发下一阶段。
+
+---
+
+# stage6_v2.0 · 2026-12-15 · 原生迁移 / 0.6.0+20
+
+用户确认HTML stage6_v1.4后，迁移原生Mock助手、全站中英/独立语言偏好与DartPDF、统一字体、顶部留白、实心图标、圆角选择菜单和指定文案精简。原生页面由Flutter实现，仅3D区域用WebView。完整基线project_v1.17/496份；修正archive/忽略规则漏报告源码问题，保留原不完整快照。新APK 53871664 bytes / SHA256 17FE18830F5B3B4BE274E655BBF552845F5A7208CE2E73E29792D9C30CD80E78，同证书版本码20。57测试、3定向、19实际Web、75页DartPDF、18APK资产校验通过；无真机验收、无远端推送，详见docs/STAGE6_NATIVE.md。
+
+---
+
+# stage6_v1.4 / project_v1.16 · 2026-12-15 · 实心复位图标与三句文案移除
+
+- 修改前archive/project_v1.15/474份完整文件实际复制/回读SHA256一致。
+- typography.css复位SVG/path恢复实心；app.js移除成人模型数量说明、成人按年龄展示标签、首页连接/电量/护理记录说明；相应英文随节点一起移除，儿童说明保留。index.html更新缓存版本；模型、复位事件、业务/资源不改。
+- 更新两份PROJECT_CONTEXT、AGENTS、README、预览/Design System/字体/Stage6说明及验证摘要。当前HTMLstage6_v1.4；8组中英双端定向检查、复位点击/儿童说明通过，未重跑整站回归/Flutter/构建。Flutter/APK仍0.5.3+19；当前视觉待确认，交接后停止。
+
+---
+
+# stage6_v1.3 / project_v1.15 · 2026-12-14 · 顶部间距、实心图标、统一下拉列表
+
+- 修改前archive/project_v1.14/429份完整文件实际复制/回读SHA256一致。
+- 新增design_preview/care-select.js、ui-refinements.css；更新index.html缓存/加载、typography.css实心图标例外、app.js弹窗焦点过滤。固定桌面16px/手机12px顶部间隔，桌面助手成员卡吸顶；统一所有单选展开菜单并保留原select事件/值，补齐键盘/窄屏与自动滚动定位。
+- 新增tools/verify-stage6-ui.js、docs/STAGE6_UI_v1.3.md、用户三图副本及验证摘要；更新README、Design System、字体/预览/Stage6说明、AGENTS和两份上下文。
+- 本轮专项49/49、全站双语/助手197/197，JS语法及diff检查通过；桌面/手机/360–430/短屏/横屏实际浏览器验证。未重跑Flutter/gen-l10n/PDF，未构建或发布APK。
+- 当前HTMLstage6_v1.3；Flutter/APK仍stage5_v2.3/0.5.3+19，最新视觉待确认，真机未验收。交接后停止。
+
+---
+
+# stage6_v1.2 / project_v1.14 · 2026-12-14 · HTML 复核与通知文字修正
+
+- 用户明确先复核 HTML、暂不迁移 Flutter；修改前 archive/project_v1.13/376 文件完整复制与 SHA256 回读核验。
+- design_preview/typography.css 使用既有 --text-on-dark 修复深绿通知条灰字；index.html 仅更新 revision/资源缓存标签。新增本轮验证摘要；更新两份 PROJECT_CONTEXT、AGENTS、README、Stage6/字体/Design System 与预览说明。
+- 新执行服务12、主浏览器197、补充14、报告12项全通过；CSS修正后另查中英双端4组通知/布局并补拍儿童回复。550项 ARB 实际 gen-l10n 缺译0；中英浏览器PDF各5页。完整执行先后与局限见 docs/STAGE6.md。
+- HTML stage6_v1.2；Flutter仍stage5_v2.3/App0.5.3+19。未迁移原生、构建APK、更新冻结Release或推送；HTML/Design System及真机待验收，更新交接后停止。
+
+---
+
 # project_v1.13 · 2026-12-14 · HTML原型/APK独立下载直链
 
 用户反馈将本机预览链接当作GitHub在线页面。README顶部新增独立HTML ZIP和Android APK下载标题，体验区文件名改为可点直链；本机地址改为代码，补充下载解压/Node启动说明。docs/GITHUB.md同步两个直链，更新两份上下文和AGENTS。改前archive/project_v1.12/374文件SHA核验；远端两个附件均uploaded且SHA/字节与冻结记录一致，ZIP运行资源齐全。仅文档检查，不重跑产品测试；产品和五份Release附件不改，仓库保持私有。

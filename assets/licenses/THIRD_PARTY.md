@@ -12,3 +12,9 @@ Model not a patient scan and must not be used for clinical diagnosis or treatmen
 Toothbrush assembled.glb / assembled-runtime.glb is a separate user-supplied V6 concept-model resource; public distribution permission remains unconfirmed. DentalVista's MIT license is not asserted to license the toothbrush. All health data and detection/AI/device behavior remain Demo.
 
 Other Flutter/package licenses remain in Flutter's standard license registry. No external network runtime is required by the two dental single-file models. See docs/STAGE3D.md and docs/3d_asset_inventory.md for verification.
+
+
+## stage6_v2.0 · 2026-12-15 字体补充
+
+- assets/fonts/NotoSerif-Regular.ttf：Google Fonts的NotoSerif变量字体（上游文件名NotoSerif[wdth,wght].ttf；本地仅改名），上游 https://github.com/google/fonts/tree/main/ofl/notoserif ，本轮从该官方目录下载。离线用于英文标题，许可完整保留于NotoSerif-OFL.txt；SHA256 4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713。
+- 原NotoSansSC正文/PDF字体及其OFL、DentalVista/Threejs许可继续打包。模型与SVG原资源未改；自有care-bridge仅透传已有英文牙名。APK已核验两字体登记和18资源哈希，见../../docs/verification/stage6_v2.0/apk-integrity.json。

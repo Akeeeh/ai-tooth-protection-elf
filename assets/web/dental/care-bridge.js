@@ -46,7 +46,7 @@ window.__careInstallDentalBridge = function (post) {
       selected = ev => {
         const e = ev.detail.entry;
         if (e?.type === 'tooth' && allowed.includes(e.fdi)) post({type:'select',fdi:e.fdi,
-          nameZh:e.name.zh,universal:String(e.universal),palmer:String(e.palmer)});
+          nameZh:e.name.zh,nameEn:e.name.en,universal:String(e.universal),palmer:String(e.palmer)});
       };
       m.interact.addEventListener('select',selected);
       observer = new ResizeObserver(()=>{if(!disposed)m.viewer.resize();});

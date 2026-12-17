@@ -4,15 +4,21 @@
 
 模型交互、本地计时、记录保存和文件导出会实际运行；登录、设备连接、电量、检测数值及助手回复使用 **Demo / 演示数据**，未接入真实硬件、识别模型或 AI 服务。
 
-## 直接下载
+## 当前APK · Stage6原生迁移
+
+### [⬇ 下载当前 APK · 0.6.0+20](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk)
+
+约53.9 MB，Stage6开发验收交付，包含已确认网页的Mock助手、中英界面、字体、实心图标、圆角选择菜单及文案调整。使用上一版相同开发证书，版本码20；真机安装/升级与系统打印分享尚未验收。[迁移与验证报告](docs/STAGE6_NATIVE.md) · [校验摘要](docs/verification/stage6_v2.0/summary.json)。[下载最新版HTML完整包（ZIP）](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-source-and-evidence.zip) · [本版全部附件与校验](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage6_v2.0)。解压后双击“打开护牙精灵.cmd”启动本地网页；需要已安装Node.js。仓库保持私有，下载需登录有权限的GitHub账号。
+
+## 历史Stage7远端下载
 
 ### [⬇ 下载 HTML 原型完整包（ZIP）](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)
 
 约198 MB，包含 HTML 原型、3D 模型和必要资源，同时包含 Flutter 源码与测试证据。点击下载 ZIP，解压后按下方“本地运行 HTML 原型”的步骤启动；这不是在线演示网页。
 
-### [⬇ 下载 Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)
+### [⬇ 下载历史 Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)
 
-约122 MB，Android 开发验收包，App **0.5.3+19**；下载后在 Android 手机上安装。
+约122 MB，冻结的旧版Android开发验收包，App **0.5.3+19**，不包含当前Stage6原生迁移。
 
 [全部交付与校验文件](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0) · [功能完成情况](docs/STAGE7_FUNCTIONS.md) · [测试报告](docs/STAGE7.md) · [开发交接](PROJECT_CONTEXT.md)
 
@@ -39,10 +45,10 @@
 | 健康档案 | 按成员查看本地记录、时间范围与单次牙位详情 | 两端已有；HTML、Flutter Web、Android 的本地仓储相互独立 |
 | 趋势分析 | 7 / 30 / 90 天覆盖参数趋势、演示分档和高频残留牙位 | 两端已有；缺测保留空缺，不补成 0 |
 | PDF 报告 | 成员信息、历史数据、牙位分布、三视角模型图及中英报告 | HTML 用浏览器打印；Flutter 用 pdf / printing；手机系统打印与分享待验收 |
-| 口腔助手 | 护理知识与演示记录问答 | HTML 已有异步 Mock、取消/重试、成员隔离及成人/儿童话术；Flutter 仍是旧固定话术 |
-| 中英文与样式 | 语言切换、统一配色和组件规范 | HTML 已有全站中英及新版字体；Flutter 全站语言和最新字体尚未迁移 |
+| 口腔助手 | 护理知识与演示记录问答 | 两端已有异步Mock、取消/重试、成员隔离及成人/儿童话术；未连接真实AI |
+| 中英文与样式 | 语言切换、统一配色和组件规范 | 两端已有中英；Flutter正式gen-l10n、独立语言偏好及新版字体已迁移 |
 
-当前版本：HTML **stage6_v1.1**；Flutter **stage5_v2.3 / App 0.5.3+19**；可下载交付 **stage7_v1.0**。详细的已实现、部分实现、仅演示、未实现清单见[功能状态](docs/STAGE7_FUNCTIONS.md)。
+当前版本：HTML **stage6_v1.4**（已获用户确认）；Flutter **stage6_v2.0 / App0.6.0+20**，本机APK已交付。最新版源码/Release为 **stage6_v2.0**，历史 **stage7_v1.0** 保留；当前能力与验收边界见[原生迁移报告](docs/STAGE6_NATIVE.md)，[Stage7清单](docs/STAGE7_FUNCTIONS.md)仅描述当时冻结快照。
 
 建议按下面的顺序体验：
 
@@ -56,7 +62,7 @@
 
 ## 快速查看与运行
 
-### 1. 只体验应用
+### 1. 只体验应用（历史远端附件）
 
 点击下面的链接可直接下载附件，也可在 [Stage7 Release](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage7_v1.0) 查看全部文件：
 
@@ -64,7 +70,7 @@
 - [**下载 HTML 原型完整包（ZIP）**](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)：包含完整源码、HTML、资源和该次测试证据。
 - 同名 `.sha256` 和 `PACKAGE_VERIFICATION.json`：下载校验信息。
 
-该 Release 标记为 Demo 预发布，附件是 Stage7 的冻结快照；后续说明和修改以仓库 `main` 为准。源码分支不存放 APK、交付 ZIP、历史存档或 SDK 缓存；旧文档中的 `deliveries/`、`output/` 路径通常指作者本机工作区，远程下载请使用 Release。
+该 Release 标记为 Demo 预发布，附件是 Stage7 的冻结快照（其中 HTML 为 stage6_v1.1，不包含工作区 stage6_v1.4 的 UI 调整）；后续说明和修改以仓库 `main` 为准。源码分支不存放 APK、交付 ZIP、历史存档或 SDK 缓存；旧文档中的 `deliveries/`、`output/` 路径通常指作者本机工作区，远程下载请使用 Release。
 
 ### 2. 克隆源码
 

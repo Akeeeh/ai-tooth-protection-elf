@@ -1,3 +1,37 @@
+# 当前GitHub交付 · project_v1.19 / stage6_v2.0
+
+2026-12-17 22:20:05 +08:00。用户明确要求把最新版文件部署到其GitHub，授权本轮提交/推送main并创建新私有Demo Release stage6_v2.0；历史“不自动推送/未更新远端”仅描述当时状态，不限制本次明确授权。目标Akeeeh/ai-tooth-protection-elf保持private。改前archive/project_v1.18/共601份SHA回读一致，历史档/Stage7附件不覆盖。
+
+本轮发布范围：当前HTMLstage6_v1.4、Flutterstage6_v2.0/App0.6.0+20源码/锁文件/测试/资源/许可/交接，及Release APK、完整源码与证据ZIP、SHA256和PACKAGE_VERIFICATION.json。README提供新版下载入口；新增仓库内打开护牙精灵.cmd及tools/open-preview.ps1，解压可启动本地服务。不是公网网站或商店发布。SDK/依赖缓存、archive/output大目录、机器配置和签名私钥不进入Git。
+
+业务代码与冻结APK不重建，本轮不重跑功能测试；沿用12月15日57 Flutter/3定向/19实际FlutterWeb/75页PDF/18APK资产证据，12月17日路径/依赖/访问核对另见上一节。手机安装/升级/性能/键盘/打印分享仍待验收。远端提交及附件哈希最终核验见output/github/stage6_v2.0/，发布过程成功后以GitHub实际记录为准。完成发布与核验后停止，不开发下一阶段。
+
+---
+
+# 当前规则 · stage6_v2.0 / App 0.6.0+20
+
+先读PROJECT_CONTEXT.md及docs/STAGE6_NATIVE.md。用户本轮明确确认stage6_v1.4网页/Design System并授权迁移，原生Stage6/全站gen-l10n/近期UI已迁移并交付；历史“暂不迁移/待HTML确认”不适用于本轮授权。改前完整基线archive/project_v1.17/496份；project_v1.16/492份因旧.gitignore漏报告源码，已保留并在独立新档补全核验，详见恢复证据。下一次编辑前先完整冻结当前stage6_v2.0（包括lib/features/archive/及新字体/许可），不覆盖历史档/包。新包deliveries/stage6_v2.0/只读。57 Flutter/3定向/19实际Web/75页DartPDF/18APK资源与同证书检查通过，不扩张为真机结果。adb无设备，真机升级/键盘/WebView/性能/打印分享仍待验收。只模型用WebView；保留Mock、null/0、成员隔离与原资源路径。未提交/推送/更新远端Release；交接后停止，不自动开发下一阶段。
+
+---
+
+# 当前规则 · project_v1.16 / HTML stage6_v1.4
+
+先读PROJECT_CONTEXT.md。本轮按用户要求复位图标实心、移除三句成人/首页文案；儿童原说明保留。复位SVG与四个模型操作图标均为实心例外，原路径不改；其余图标沿用线性。改前archive/project_v1.15/474份SHA核验，下一轮先冻结project_v1.16。本轮8组中英双端定向复核及复位/儿童检查通过，不冒称重跑旧246项。Flutter/APK仍0.5.3+19，HTML/Design System待确认，不自动迁移/构建/推送/发布；交接后停止。
+
+---
+
+# 当前规则 · project_v1.15 / HTML stage6_v1.3
+
+先读PROJECT_CONTEXT.md。用户本轮三图反馈仅授权HTML UI调整：固定顶部留白/桌面助手卡吸顶、四个模型操作图标恢复原实心SVG、共享care-select列表。原select隐藏但value/input/change保留；新选择交互使用可见combobox，勿用旧原生弹层或强制隐藏控件冒称UI验收。字体仍由typography.css唯一管理，dental-action-icon为用户明确要求的实心例外，其余线性规则保留。修改前archive/project_v1.14/429份SHA一致；下轮先冻结当前project_v1.15。最新专项49+全站197通过，详见docs/STAGE6_UI_v1.3.md；旧550/PDF不算本轮。Flutter仍0.5.3+19；当前HTML/Design System待确认，真机未验收，不自动迁移/推送/发布，交接后停止。
+
+---
+
+# 当前规则 · project_v1.14 / HTML stage6_v1.2
+
+先读 PROJECT_CONTEXT.md。用户明确选择“先复核 HTML，暂不迁移 Flutter”。本轮完成助手/双语 HTML 复核与深绿通知白字修正；Flutter 仍 stage5_v2.3 / 0.5.3+19。HTML / Design System 待明确确认，不得将此轮测试或复核当作 Flutter 迁移授权。改前 archive/project_v1.13/376 文件 SHA 一致；下轮先冻结当前 project_v1.14，不复用历史标签。新证据 output/stage6-review-20261214/，摘要 docs/verification/stage6_v1.2/summary.json；历史测试/交付只读。gen-l10n 550 项仅独立目录生成，未接正式 Flutter。不得声称原生 Stage6 或真机已完成；更新交接后停止，不自动推送/发布。
+
+---
+
 # 当前规则 · project_v1.13 · 两个下载直链
 
 先读PROJECT_CONTEXT.md。用户要求HTML原型ZIP与APK各有明显直链，README已分别指向冻结Stage7附件；ZIP明确含源码/模型/证据，不是新在线站点。127.0.0.1只以代码展示，启动Node后才可用。改前archive/project_v1.12/374文件SHA核验；下轮冻结project_v1.13，不复用旧标签。不改产品/附件/私有权限，不自动部署公网。只做文档校验，不冒称新产品测试；原生Stage6与真机限制仍有效，交接后停止。

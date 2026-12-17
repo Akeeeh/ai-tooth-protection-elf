@@ -1,3 +1,4 @@
+import '../../l10n/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,7 +58,7 @@ class HomePage extends ConsumerWidget {
                             strokeWidth: 6,
                             color: context.care.green,
                             backgroundColor: context.care.mint)),
-                    Text('${m.done * 50}%')
+                    CareText('${m.done * 50}%')
                   ]))
             ])),
         SectionCard('本周刷牙趋势',
@@ -66,7 +67,7 @@ class HomePage extends ConsumerWidget {
               TrendChart(
                   values: m.weekly,
                   labels: const ['一', '二', '三', '四', '五', '六', '日']),
-              Text('每天 2 次 · 空白为无记录',
+              CareText('每天 2 次 · 空白为无记录',
                   style: Theme.of(context).textTheme.bodySmall)
             ])),
         SectionCard('最近菌斑摘要',
@@ -92,9 +93,9 @@ class HomePage extends ConsumerWidget {
       AdaptiveGrid(columns: 3, children: [
         SectionCard('当前刷牙模式',
             child: StackGap(gap: 12, children: [
-              Text(ref.watch(brushModeProvider),
+              CareText(ref.watch(brushModeProvider),
                   style: Theme.of(context).textTheme.titleMedium),
-              const Text('中档强度 · 2 分钟演示计时'),
+              const CareText('中档强度 · 2 分钟演示计时'),
               CareButton('切换模式',
                   onPressed: () => showCareDialog(
                       context,
@@ -109,8 +110,8 @@ class HomePage extends ConsumerWidget {
             ])),
         SectionCard('早晚刷牙日记',
             child: StackGap(gap: 12, children: [
-              Text('☀ 早晨    ${m.done > 0 ? '07:25 · 已完成' : '待完成'}'),
-              const Text('☾ 晚间    尚未记录'),
+              CareText('☀ 早晨    ${m.done > 0 ? '07:25 · 已完成' : '待完成'}'),
+              const CareText('☾ 晚间    尚未记录'),
               CareButton('全部记录', onPressed: () => context.go('/archive'))
             ])),
         SectionCard('刷头更换提醒',
@@ -138,11 +139,11 @@ class _HomeHero extends StatelessWidget {
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Pill('日常护理伙伴'),
           const SizedBox(height: 8),
-          Text('我的 AI 智能牙刷',
+          CareText('我的 AI 智能牙刷',
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
-                  ?.copyWith(fontSize: 22))
+                  ?.copyWith(fontSize: CareTokens.sectionSize))
         ]);
         final meta = Wrap(
             spacing: 12,
@@ -151,17 +152,15 @@ class _HomeHero extends StatelessWidget {
             children: [
               Pill(connected ? '模拟已连接' : '模拟未连接'),
               const BatteryStatus(),
-              Text('V6 · 概念整机', style: Theme.of(context).textTheme.bodySmall)
+              CareText('V6 · 概念整机',
+                  style: Theme.of(context).textTheme.bodySmall)
             ]);
         return StackGap(gap: 12, children: [
           compact
               ? StackGap(gap: 12, children: [copy, meta])
               : Row(children: [Expanded(child: copy), meta]),
           ToothbrushHero3D(height: compact ? 260 : 320),
-          const Center(child: Text('给每一次微笑，多一点照顾。')),
-          Text('连接、电量与护理记录均为 Demo / 演示数据',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall)
+          const Center(child: CareText('给每一次微笑，多一点照顾。'))
         ]);
       }));
 }

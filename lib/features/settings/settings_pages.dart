@@ -1,3 +1,6 @@
+import '../../l10n/localized_text.dart';
+import '../../l10n/care_localizations.dart';
+import '../../ui/care_select.dart';
 import '../../app/build_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,11 +31,11 @@ class ProfilePage extends ConsumerWidget {
                 radius: 32,
                 backgroundColor: context.care.mint,
                 foregroundColor: context.care.green,
-                child: Text(m.name.substring(m.name.length - 1),
-                    style: const TextStyle(fontSize: 28))),
+                child: CareText(m.name.substring(m.name.length - 1),
+                    style: const TextStyle(fontSize: CareTokens.titleCompact))),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(m.name, style: Theme.of(context).textTheme.titleLarge),
-              Text('${m.role} · ${m.age} 岁 · ${m.dentitionLabel}')
+              CareText(m.name, style: Theme.of(context).textTheme.titleLarge),
+              CareText('${m.role} · ${m.age} 岁 · ${m.dentitionLabel}')
             ]),
             CareButton('切换成员', onPressed: () => context.push('/family'))
           ])),
@@ -70,8 +73,7 @@ class ProfilePage extends ConsumerWidget {
                   context,
                   '关于 AI 护牙精灵',
                   StackGap(children: [
-                    const Notice(
-                        '当前为 Stage 3D 演示版 ${BuildInfo.version}（${BuildInfo.stage}），对应网页 ${BuildInfo.htmlBaseline}。登录、设备、记录、检测与助手均为 Demo。牙齿仅在局部 WebView 展示，页面与导航由 Flutter 实现。'),
+                    Notice(CareLocalizations.message(context, 'nativeAbout')),
                     CareButton('模型来源与许可',
                         onPressed: () => showDentalAttribution(context)),
                     CareButton('第三方许可',
@@ -98,9 +100,9 @@ class FamilyPage extends ConsumerWidget {
             GlassCard(
                 child: StackGap(gap: 16, children: [
               Pill(m.id == ref.watch(memberIdProvider) ? '当前成员' : m.role),
-              Text(m.name, style: Theme.of(context).textTheme.titleLarge),
-              Text('${m.age} 岁 · ${m.dentitionLabel}'),
-              Text(m.id == 'chen' ? '暂无演示检测记录' : '独立的预置演示记录'),
+              CareText(m.name, style: Theme.of(context).textTheme.titleLarge),
+              CareText('${m.age} 岁 · ${m.dentitionLabel}'),
+              CareText(m.id == 'chen' ? '暂无演示检测记录' : '独立的预置演示记录'),
               CareButton(
                   m.id == ref.watch(memberIdProvider) ? '正在查看' : '切换到此成员',
                   primary: m.id == ref.watch(memberIdProvider), onPressed: () {
@@ -131,37 +133,46 @@ class _AddMemberFormState extends State<_AddMemberForm> {
         const Notice('本阶段仅预览表单结构，提交不会新增或保存成员。'),
         TextFormField(
             maxLength: 20,
-            decoration: const InputDecoration(labelText: '称呼'),
-            validator: (v) => v == null || v.trim().isEmpty ? '请填写称呼' : null),
-        DropdownButtonFormField<String>(
+            decoration: careInputDecoration(context, labelText: '称呼'),
+            validator: (v) =>
+                v == null || v.trim().isEmpty ? context.tr('请填写称呼') : null),
+        CareSelect<String>(
             value: '恒牙',
             items: [
               for (final s in ['恒牙', '乳牙', '混合牙列'])
-                DropdownMenuItem(value: s, child: Text(s))
+                DropdownMenuItem(value: s, child: CareText(s))
             ],
             onChanged: (_) {},
-            decoration: const InputDecoration(labelText: '牙列模板')),
+            decoration: careInputDecoration(context, labelText: '牙列模板')),
         CareButton('体验提交反馈', primary: true, onPressed: () {
           if (form.currentState!.validate()) {
             Navigator.pop(context);
-            showCareDialog(context, '提交反馈演示', const Text('表单校验完成；未新增真实成员。'));
+            showCareDialog(
+                context, '提交反馈演示', const CareText('表单校验完成；未新增真实成员。'));
           }
         })
       ]));
 }
 
-class LanguagePage extends StatelessWidget {
+class LanguagePage extends ConsumerWidget {
   const LanguagePage({super.key});
   @override
-  Widget build(BuildContext context) => StackGap(children: [
-        const PageHeading('用熟悉的语言，开始护理', '语言选择状态演示'),
-        const GlassCard(child: LanguageOptions()),
-        const Notice('当前仅演示语言选择，本次会话内保留。不提供全站英文翻译；报告预览可独立切换中英文。'),
-        CareButton('保存选择',
-            primary: true,
-            onPressed: () => showCareDialog(
-                context, '语言选择', const Text('已保留本次演示的选中状态，全站翻译尚未实现。')))
-      ]);
+  Widget build(BuildContext context, WidgetRef ref) {
+    t(String key) => CareLocalizations.message(context, key);
+    final warning = ref.watch(languageWarningProvider);
+    return StackGap(children: [
+      PageHeading(t('languageTitle'), t('languageSubtitle')),
+      const GlassCard(child: LanguageOptions()),
+      Notice(t('languageNote')),
+      if (warning != null) Notice(warning),
+      CareButton(context.tr('保存选择'), primary: true, onPressed: () async {
+        await ref.read(languageProvider.notifier).flush();
+        if (!context.mounted) return;
+        showCareDialog(context, t('languageTitle'),
+            CareText(ref.read(languageWarningProvider) ?? t('languageSaved')));
+      })
+    ]);
+  }
 }
 
 class DevicesPage extends ConsumerWidget {
@@ -210,10 +221,10 @@ class DevicesPage extends ConsumerWidget {
               ])),
           const SectionCard('设备信息',
               child: StackGap(gap: 12, children: [
-                Text('型号：V6 · 概念整机'),
-                Text('设备编号：V6-Demo'),
-                Text('固件版本：Demo 1.0'),
-                Text('非真实蓝牙连接，未读取硬件状态。')
+                CareText('型号：V6 · 概念整机'),
+                CareText('设备编号：V6-Demo'),
+                CareText('固件版本：Demo 1.0'),
+                CareText('非真实蓝牙连接，未读取硬件状态。')
               ]))
         ]),
       ])),

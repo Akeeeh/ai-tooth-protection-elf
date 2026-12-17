@@ -1,3 +1,5 @@
+import '../../l10n/localized_text.dart';
+import '../../l10n/care_localizations.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,19 +95,20 @@ class _BrushingPageState extends ConsumerState<BrushingPage>
                           color: context.care.green,
                           backgroundColor: context.care.mint)),
                   Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(
+                    CareText(
                         '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}',
                         key: const ValueKey('brush-clock'),
-                        style:
-                            TextStyle(fontSize: 48, color: context.care.green)),
-                    Text(done
+                        style: TextStyle(
+                            fontSize: CareTokens.titleDesktop,
+                            color: context.care.green)),
+                    CareText(done
                         ? '演示已结束'
                         : running
                             ? '正在计时'
                             : '准备开始')
                   ])
                 ]))),
-        const Center(child: Text('轻轻移动，让每一侧都被照顾')),
+        const Center(child: CareText('轻轻移动，让每一侧都被照顾')),
         Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -213,15 +216,15 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         Pill('第 ${step + 1} / 6 步'),
         Icon(Icons.document_scanner_outlined,
             size: 96, color: context.care.green),
-        Text(s.$1,
+        CareText(s.$1,
             style: Theme.of(context).textTheme.titleLarge,
             textAlign: TextAlign.center),
-        Text(s.$2, textAlign: TextAlign.center),
+        CareText(s.$2, textAlign: TextAlign.center),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final e
               in ['设备', '采集', '筛帧', '分析', 'Mock', '结果'].asMap().entries)
             Pill(
-                '${e.key + 1}. ${e.value} ${e.key < step ? '✓' : e.key == step ? '· 当前' : ''}')
+                '${e.key + 1}. ${context.tr(e.value)} ${e.key < step ? '✓' : e.key == step ? context.tr('· 当前') : ''}')
         ]),
         if (step == 0 && !ref.watch(connectedProvider))
           CareButton('模拟连接',
@@ -308,9 +311,9 @@ class _ResultPageState extends ConsumerState<ResultPage> {
               child: StackGap(children: [
                 Pill(savedId == r.id ? '已保存到本地档案' : '未保存草稿'),
                 Metric(percent(r.average), '有效观测牙位覆盖参数均值'),
-                Text(
+                CareText(
                     '已观测 ${r.known} / ${r.dentition!.inventory.length} 牙位；未观测 ${r.dentition!.inventory.length - r.known}'),
-                Text('${r.deviceId} · ${r.mode} · ${r.time.toLocal()}'),
+                CareText('${r.deviceId} · ${r.mode} · ${r.time.toLocal()}'),
                 if (error != null) Notice(error!),
                 CareButton(
                     saving

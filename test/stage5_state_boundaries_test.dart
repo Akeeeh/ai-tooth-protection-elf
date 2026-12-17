@@ -1,3 +1,4 @@
+import 'package:ai_tooth_protection_elf/ui/care_select.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,18 +40,18 @@ void main() {
     container.read(appRouterProvider).go('/report');
     await tester.pumpAndSettle();
     tester
-        .widget<DropdownButtonFormField<String>>(find.descendant(
+        .widget<CareSelect<String>>(find.descendant(
             of: find.byType(ReportPage),
-            matching: find.byType(DropdownButtonFormField<String>)))
+            matching: find.byType(CareSelect<String>)))
         .onChanged!('chen');
     await tester.pumpAndSettle();
     container.read(memberIdProvider.notifier).state = 'you';
     await tester.pumpAndSettle();
     expect(
         tester
-            .widget<DropdownButton<String>>(find.descendant(
+            .widget<CareSelect<String>>(find.descendant(
                 of: find.byType(ReportPage),
-                matching: find.byType(DropdownButton<String>)))
+                matching: find.byType(CareSelect<String>)))
             .value,
         'you');
     expect(tester.takeException(), null);

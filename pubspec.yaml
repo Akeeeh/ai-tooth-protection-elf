@@ -1,7 +1,7 @@
 name: ai_tooth_protection_elf
-description: AI 护牙精灵 Stage 5 native demo records, trends and PDF reports.
+description: AI 护牙精灵 Stage 6 native Mock assistant, bilingual care records and reports.
 publish_to: none
-version: 0.5.3+19
+version: 0.6.0+20
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -31,6 +31,13 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Regular.ttf
+    - family: NotoSerif
+      fonts:
+        - asset: assets/fonts/NotoSerif-Regular.ttf
   assets:
     - assets/web/dental/
     # Includes 牙齿乳牙_精简交互预览.html and the existing permanent entry.

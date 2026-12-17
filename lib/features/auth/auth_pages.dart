@@ -1,3 +1,5 @@
+import '../../l10n/localized_text.dart';
+import '../../l10n/care_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../app/build_info.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,21 +32,21 @@ class _AuthPageState extends ConsumerState<AuthPage> {
     final art = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const BrandMark(size: 80),
       const SizedBox(height: 24),
-      Text('照顾牙齿，\n也照顾每一个微笑。',
+      CareText('照顾牙齿，\n也照顾每一个微笑。',
           style: TextStyle(
-              fontSize: 36,
+              fontSize: CareTokens.dataSize,
               fontWeight: FontWeight.w500,
               color: c.deep,
               height: 1.45)),
       const SizedBox(height: 16),
-      const Text('把日常刷牙、牙齿观察与家庭关怀，轻轻放在一起。')
+      const CareText('把日常刷牙、牙齿观察与家庭关怀，轻轻放在一起。')
     ]);
     final panel = GlassCard(
         child: StackGap(children: [
       const Pill('Demo / 演示数据'),
-      Text(widget.login ? '欢迎，开始今天的护理' : '你好，欢迎来到护牙精灵',
+      CareText(widget.login ? '欢迎，开始今天的护理' : '你好，欢迎来到护牙精灵',
           style: Theme.of(context).textTheme.titleLarge),
-      Text(widget.login ? '此页面仅模拟登录，无需真实手机号或密码。' : '选择你习惯的语言，开始一段轻松的护理旅程。'),
+      CareText(widget.login ? '此页面仅模拟登录，无需真实手机号或密码。' : '选择你习惯的语言，开始一段轻松的护理旅程。'),
       if (widget.login)
         Form(
             key: form,
@@ -53,9 +55,10 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                   key: const ValueKey('login-name'),
                   controller: nickname,
                   maxLength: 20,
-                  decoration: const InputDecoration(labelText: '演示昵称'),
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? '请输入任意演示昵称' : null),
+                  decoration: careInputDecoration(context, labelText: '演示昵称'),
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? context.tr('请输入任意演示昵称')
+                      : null),
               Pressable(
                   key: const ValueKey('login-consent'),
                   onPressed: () => setState(() => consent = !consent),
@@ -69,15 +72,15 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                             color: c.green),
                         const SizedBox(width: 8),
                         const Expanded(
-                            child: Text('我了解此为 Demo，不会创建真实账户，也不会上传个人数据。'))
+                            child: CareText('我了解此为 Demo，不会创建真实账户，也不会上传个人数据。'))
                       ])),
               CareButton('进入演示',
                   key: const ValueKey('login-submit'),
                   primary: true, onPressed: () {
                 if (form.currentState!.validate()) {
                   if (!consent) {
-                    showCareDialog(
-                        context, '请确认演示说明', const Text('请先勾选确认，了解此为 Demo。'));
+                    showCareDialog(context, '请确认演示说明',
+                        const CareText('请先勾选确认，了解此为 Demo。'));
                     return;
                   }
                   context.go('/home');
@@ -89,7 +92,7 @@ class _AuthPageState extends ConsumerState<AuthPage> {
         const LanguageOptions(),
         CareButton('开始体验', primary: true, onPressed: () => context.go('/login'))
       ],
-      Text(
+      CareText(
           '${BuildInfo.stage} · ${BuildInfo.version} · 安卓验收演示\n所有连接、检测和助手回复均为 Demo / 演示数据',
           style: Theme.of(context).textTheme.bodySmall),
     ]));
@@ -124,8 +127,12 @@ class LanguageOptions extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) =>
       StackGap(gap: 12, children: [
         for (final item in [
-          ('zh', '简体中文', '中文界面预览'),
-          ('en', 'English', '语言选中状态演示')
+          ('zh', '简体中文', CareLocalizations.message(context, 'languageChinese')),
+          (
+            'en',
+            'English',
+            CareLocalizations.message(context, 'languageEnglish')
+          )
         ])
           Pressable(
               key: ValueKey('language-${item.$1}'),
@@ -145,8 +152,8 @@ class LanguageOptions extends ConsumerWidget {
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                          Text(item.$2),
-                          Text(item.$3,
+                          CareText(item.$2),
+                          CareText(item.$3,
                               style: Theme.of(context).textTheme.bodySmall)
                         ])),
                     if (ref.watch(languageProvider) == item.$1)

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../app/app_theme.dart';
+import '../l10n/care_localizations.dart';
 
 class TrendChart extends StatelessWidget {
   const TrendChart(
@@ -15,15 +16,15 @@ class TrendChart extends StatelessWidget {
   final double height;
   @override
   Widget build(BuildContext context) => Semantics(
-      label:
-          '演示趋势：${labels.asMap().entries.map((e) => '${e.value} ${values[e.key] ?? '无数据'}').join('，')}',
+      label: context.tr(
+          '演示趋势：${labels.asMap().entries.map((e) => '${e.value} ${values[e.key] ?? '无数据'}').join('，')}'),
       child: SizedBox(
           width: double.infinity,
           height: height,
           child: CustomPaint(
               painter: _ChartPainter(
                   values,
-                  labels,
+                  labels.map(context.tr).toList(),
                   plaque ? context.care.plaque : context.care.green,
                   context.care.line,
                   context.care.muted))));
@@ -72,7 +73,7 @@ class _ChartPainter extends CustomPainter {
       final tp = TextPainter(
           text: TextSpan(
               text: labels[i],
-              style: TextStyle(fontSize: 11, color: textColor)),
+              style: TextStyle(fontSize: CareTokens.tabSize, color: textColor)),
           textDirection: TextDirection.ltr)
         ..layout();
       tp.paint(canvas, Offset(x - tp.width / 2, size.height - 18));

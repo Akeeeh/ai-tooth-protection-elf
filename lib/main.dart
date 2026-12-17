@@ -30,5 +30,9 @@ void main() {
     yield LicenseEntryWithLineBreaks(['Noto Sans SC'],
         await rootBundle.loadString('assets/licenses/NotoSansSC-OFL.txt'));
   });
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['Noto Serif'],
+        await rootBundle.loadString('assets/licenses/NotoSerif-OFL.txt'));
+  });
   runApp(const ProviderScope(child: ToothElfApp()));
 }

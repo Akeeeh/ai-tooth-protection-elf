@@ -1,3 +1,48 @@
+# 当前Stage6 · 已确认并完成原生迁移 / stage6_v2.0
+
+2026-12-15，用户明确确认当前HTML stage6_v1.4和Design System并授权迁移到APK。本轮已完成Flutter Mock助手、正式gen-l10n 821对资源、字体及后续UI调整；App0.6.0+20已冻结，手机验收待完成。详见[原生迁移报告](STAGE6_NATIVE.md)、[当前交接](../PROJECT_CONTEXT.md)与[验收摘要](verification/stage6_v2.0/summary.json)。以下原文为各历史轮次状态，不代表当前仍待迁移。
+
+---
+
+# 当前HTML · stage6_v1.4 / project_v1.16
+
+2026-12-15。按用户要求将牙齿复位图标改实心，并移除三句成人/首页说明。改前archive/project_v1.15/474份SHA校验；本轮首页/健康×中英×电脑/手机8组定向检查通过，复位可点击、儿童说明保留。证据见[summary.json](verification/stage6_v1.4/summary.json)。未重跑上一版246项、Flutter/gen-l10n/PDF/构建，Flutter/APK仍0.5.3+19；HTML/Design System仍待确认，交接后停止。
+
+---
+
+# Stage6当前HTML · stage6_v1.3 / project_v1.15
+
+2026-12-14。按用户三图反馈调整顶部滚动间距、四个模型操作实心图标、全站单选展开列表；最新源码/设计/测试说明见[STAGE6_UI_v1.3.md](STAGE6_UI_v1.3.md)。修改前archive/project_v1.14/429份完整文件SHA回读一致。
+
+本轮实际49项专项+197项全站中英/助手回归通过；覆盖电脑/手机/360–430/短横屏与列表键盘/值/报告/模型/工作台联动。没有重新gen-l10n、生成PDF或运行Flutter/构建APK。正式Flutter仍stage5_v2.3/0.5.3+19，当前HTML/Design System等待明确确认；用户先前“暂不迁移Flutter”继续有效。更新交接后停止。
+
+---
+
+# Stage 6 复核 · stage6_v1.2 / project_v1.14
+
+2026-12-14 21:18:15 +08:00。用户明确选择先复核 HTML、暂不迁移 Flutter；当前原生仍 stage5_v2.3 / App0.5.3+19，不能将本轮记为原生 Stage6 完成。
+
+修改前 archive/project_v1.13/376份完整文件复制回读SHA256一致。发现并修正 typography.css 中深绿 .toast 的灰字覆盖：复用 --text-on-dark 白字；index.html 的 revision/资源缓存标签递增为 stage6_v1.2。业务、词条、模型、依赖未改。
+
+| 本轮实际执行 | 结果 | 范围 |
+| --- | --- | --- |
+| Mock服务 | 12/12 | 成人/儿童、未知/0、空记录、非诊断边界、取消、重复发送、迟到回复隔离、重试、清空 |
+| 主Chrome | 197/197 | 17页中英×1440×900/390×844/360×740/430×932，助手另测短屏/横屏；语言不丢成员/设备/历史/草稿与原输入；加载/重试/常驻免责声明 |
+| 补充Chrome | 14/14 | 检测流程、草稿、弹窗、乳牙教学、会话清空、工作台实际内尺寸与单次语言同步 |
+| HTML报告 | 12/12 | 跟随/独立语言、三张实际960×720模型PNG、未知与免责声明、空记录、仓储不变、实际PDF生成 |
+| 独立gen-l10n | 550项，缺译0 | key/占位符一致，生成zh/en三份Dart类；正式Flutter仅旧4项，未接入 |
+| CSS修正后定向核验 | 4组中英双端 | 实际白色通知文字、无横向溢出；另补拍儿童英文Mock回复 |
+
+行为回归先在v1.1完成，随后仅改通知文字与缓存标签，最后执行相关颜色/截图核验；未重复跑全部业务套件。新证据 output/stage6-review-20261214/，截图 output/playwright/stage6-review-20261214/，摘要 [summary.json](verification/stage6_v1.2/summary.json)。本轮已查看稳定后的成人手机/电脑、通知、儿童回复及报告截图；不代表用户视觉签收或17页逐项人工签收。
+
+中文浏览器PDF630894 bytes/5页，英文615900 bytes/5页。生成于色彩修正前，通知打印时隐藏；报告代码/打印样式未改。没有全PDF逐页字体/边界审计，不是Flutter pdf/printing或系统打印分享验收。无页面未捕获异常、无外部API请求；保留原Three.js弃用警告。首次浏览器沙盒crashpad失败后获准使用隔离本机Chrome；首次gen-l10n受AppData写入限制，改为本轮目录内进程级APPDATA及抑制分析后成功，未改变全局设置。
+
+预览：http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.2#assistant ，独立页加 &app=1。本机静态服务已HTTP200验证，不是公网；重启设置PREVIEW_PORT=4222并运行node design_preview/serve.cjs。
+
+**停止点：HTML与Design System待明确确认，用户已选择暂不迁移Flutter。** 后续原生待独立Dart AssistantService、异步成员会话/成人儿童模板、全站gen-l10n及Dart PDF绑定与状态保持。未构建新APK、未改冻结Stage7 ZIP/APK、未推送；真机/键盘/WebView/性能/打印分享未验收。本轮交接完成后停止。下方历史报告保留原日期解释。
+
+---
+
 # Stage 6 · stage6_v1.0 · HTML 口腔助手与国际化
 
 2026-12-13。当前有效网页为 **stage6_v1.0**；Flutter 和可下载 APK 仍为 **stage5_v2.3 / 0.5.3+19**。本轮完成 HTML 开发侧检查，**等待本轮 HTML / Design System 明确确认后再迁移 Flutter**，不进入 Stage7。历史设计确认不冒充本轮新聊天流程与全站双语的验收。

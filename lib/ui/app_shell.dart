@@ -1,3 +1,5 @@
+import '../l10n/localized_text.dart';
+import '../l10n/care_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../app/app_theme.dart';
@@ -5,6 +7,7 @@ import 'components.dart';
 import 'brand_mark.dart';
 import 'care_icon.dart';
 import 'member_switch.dart';
+import 'language_toggle.dart';
 
 const navItems = [
   ('/home', '首页', CareGlyph.home),
@@ -30,7 +33,8 @@ class AppShell extends StatelessWidget {
             : location == '/family' ||
                     location == '/devices' ||
                     location == '/device' ||
-                    location == '/language'
+                    location == '/language' ||
+                    location == '/assistant'
                 ? '/profile'
                 : location;
         Widget nav(bool vertical) => Flex(
@@ -54,20 +58,26 @@ class AppShell extends StatelessWidget {
                 ]);
         final content = Column(children: [
           Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: compact ? 16 : 32, vertical: 16),
+              padding: EdgeInsets.fromLTRB(
+                  compact ? 16 : 32, 16, compact ? 16 : 32, 0),
               child: Row(children: [
                 if (compact)
                   Expanded(
-                      child: Text('AI 护牙精灵',
+                      child: CareText('AI 护牙精灵',
                           style: TextStyle(
                               color: c.green,
-                              fontSize: 18,
+                              fontSize: CareTokens.sectionSize,
                               fontWeight: FontWeight.w500)))
                 else
                   const Spacer(),
+                const LanguageToggle(),
+                const SizedBox(width: CareTokens.small),
                 MemberSwitch(compact: compact),
               ])),
+          SizedBox(
+              height: compact
+                  ? CareTokens.headerGapCompact
+                  : CareTokens.headerGapExpanded),
           Expanded(child: child),
         ]);
         return Scaffold(
@@ -96,22 +106,23 @@ class AppShell extends StatelessWidget {
                                     children: [
                                   const BrandMark(size: 38),
                                   const SizedBox(height: 12),
-                                  Text('AI 护牙精灵',
+                                  CareText('AI 护牙精灵',
                                       style: TextStyle(
-                                          fontSize: 20,
+                                          fontSize: CareTokens.sectionSize,
                                           color: c.green,
                                           fontWeight: FontWeight.w500)),
                                   const SizedBox(height: 8),
-                                  Text('让每一次微笑，\n都被好好照顾',
+                                  CareText('让每一次微笑，\n都被好好照顾',
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall),
                                   const SizedBox(height: 40),
                                   nav(true),
                                   const SizedBox(height: 40),
-                                  const Pill('Stage 3D · Demo'),
+                                  Pill(CareLocalizations.message(
+                                      context, 'nativeStageLabel')),
                                   const SizedBox(height: 16),
-                                  Text('仅供日常护理演示\n不用于医学诊断',
+                                  CareText('仅供日常护理演示\n不用于医学诊断',
                                       style:
                                           Theme.of(context).textTheme.bodySmall)
                                 ]))),
@@ -142,8 +153,14 @@ class _NavItem extends StatelessWidget {
     final items = [
       CareIcon(item.$3, color: color),
       SizedBox(width: vertical ? 12 : 0, height: vertical ? 0 : 4),
-      Text(item.$2,
-          style: TextStyle(color: color, fontSize: vertical ? 14 : 12))
+      if (vertical)
+        Expanded(
+            child: CareText(item.$2,
+                style: TextStyle(color: color, fontSize: CareTokens.bodySize)))
+      else
+        CareText(item.$2,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: color, fontSize: CareTokens.tabSize))
     ];
     return Pressable(
         key: ValueKey('nav-${item.$1.substring(1)}'),
@@ -170,7 +187,7 @@ class CarePage extends StatelessWidget {
             WindowSizeClass.compact;
         return SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
-                compact ? 16 : 32, 8, compact ? 16 : 32, 32),
+                compact ? 16 : 32, 0, compact ? 16 : 32, 32),
             child: Center(
                 child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1240),

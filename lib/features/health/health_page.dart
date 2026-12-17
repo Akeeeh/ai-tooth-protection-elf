@@ -1,3 +1,6 @@
+import '../../l10n/localized_text.dart';
+import '../../l10n/care_localizations.dart';
+import '../../ui/care_select.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,8 +51,10 @@ class HealthPage extends ConsumerWidget {
             AdaptiveGrid(columns: 2, children: [
               SectionCard('牙菌斑分布示意',
                   child: StackGap(children: [
-                    Pill(
-                        '${dentition.label} · ${historical == null || unknownDentition ? '按年龄自动展示' : '按记录原牙列展示'}'),
+                    if (dentition == Dentition.primary ||
+                        (historical != null && !unknownDentition))
+                      Pill(
+                          '${dentition.label} · ${historical == null || unknownDentition ? '按年龄自动展示' : '按记录原牙列展示'}'),
                     if (unknownDentition)
                       const Notice('该记录牙列待核实：仅展示空教学模板，不向模型写入记录；原始数值保留在下方。'),
                     if (dentition == Dentition.primary)
@@ -68,7 +73,7 @@ class HealthPage extends ConsumerWidget {
                         record: record,
                         member: m,
                         dentition: dentition),
-                    const Text('教学示意，不用于临床诊断或治疗。'),
+                    const CareText('教学示意，不用于临床诊断或治疗。'),
                     CareButton('模型来源与许可',
                         compact: true,
                         onPressed: () => showDentalAttribution(context))
@@ -76,10 +81,10 @@ class HealthPage extends ConsumerWidget {
               SectionCard('牙齿护理摘要',
                   child: StackGap(gap: 16, children: [
                     Metric(percent(summary?.average), '已检测牙位覆盖参数均值'),
-                    Text(unknownDentition
+                    CareText(unknownDentition
                         ? '有效观测 ${summary!.known} 牙位 · 完整牙列范围待核实'
                         : '已检测 ${summary?.known ?? 0} / ${inventory.length} 牙位'),
-                    Text(unknownDentition
+                    CareText(unknownDentition
                         ? '有演示菌斑 ${summary!.positive} 牙位；不推算完整未观测数'
                         : '有演示菌斑 ${summary?.positive ?? 0} 牙位 · 未检测 ${inventory.length - (summary?.known ?? 0)} 牙位'),
                     const Notice(
@@ -118,8 +123,8 @@ void showTooth(BuildContext context, int fdi, DetectionRecord? record,
         'FDI $fdi · 牙位详情',
         StackGap(gap: 12, children: [
           if (selection != null)
-            Text(
-                '${selection.nameZh}\nUniversal ${selection.universal} · Palmer ${selection.palmer}'),
+            CareText(
+                '${(CareLocalizations.languageOf(context) == 'en' ? selection.nameEn : selection.nameZh)}\nUniversal ${selection.universal} · Palmer ${selection.palmer}'),
           Pill(record?.teeth[fdi] == null
               ? '未检测'
               : record!.teeth[fdi] == 0
@@ -165,7 +170,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
           context,
           '截图已保存 · Demo',
           StackGap(children: [
-            const Text('已保存到应用本地存储，关联当前成员和记录。'),
+            const CareText('已保存到应用本地存储，关联当前成员和记录。'),
             Image.memory(base64Decode(data.png.split(',').last))
           ]));
     } catch (_) {
@@ -189,7 +194,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
           capture == null
               ? const Notice('当前成员、当前记录还没有已保存截图。')
               : StackGap(children: [
-                  Text('Demo · ${capture.capturedAt.toLocal()}'),
+                  CareText('Demo · ${capture.capturedAt.toLocal()}'),
                   Image.memory(base64Decode(capture.png.split(',').last))
                 ]));
     } catch (_) {
@@ -219,7 +224,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                   });
                   controller.control('reset');
                 },
-          child: Tooltip(
+          child: CareTooltip(
               message: '复位视角',
               child: Container(
                   width: CareTokens.dentalResetSize,
@@ -245,19 +250,22 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
               valueListenable: controller.ready,
               builder: (context, ready, _) =>
                   StackGap(gap: CareTokens.small, children: [
-                    DropdownButtonFormField<String>(
+                    CareSelect<String>(
                         key: ValueKey('dental-region-$region'),
                         value: region,
                         isExpanded: true,
-                        decoration: const InputDecoration(labelText: '显示范围'),
+                        decoration:
+                            careInputDecoration(context, labelText: '显示范围'),
                         items: const [
-                          DropdownMenuItem(value: 'all', child: Text('全口')),
-                          DropdownMenuItem(value: 'upper', child: Text('上颌')),
-                          DropdownMenuItem(value: 'lower', child: Text('下颌')),
+                          DropdownMenuItem(value: 'all', child: CareText('全口')),
                           DropdownMenuItem(
-                              value: 'anterior', child: Text('前牙')),
+                              value: 'upper', child: CareText('上颌')),
                           DropdownMenuItem(
-                              value: 'posterior', child: Text('后牙')),
+                              value: 'lower', child: CareText('下颌')),
+                          DropdownMenuItem(
+                              value: 'anterior', child: CareText('前牙')),
+                          DropdownMenuItem(
+                              value: 'posterior', child: CareText('后牙')),
                         ],
                         onChanged: !ready
                             ? null
@@ -298,7 +306,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
               builder: (context, ready, _) =>
                   StackGap(gap: CareTokens.small, children: [
                     Row(children: [
-                      const Text('张口示意'),
+                      const CareText('张口示意'),
                       Expanded(
                           child: Slider(
                               value: jaw,
@@ -309,7 +317,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                                       setState(() => jaw = value);
                                       controller.jaw(value);
                                     })),
-                      Text('${(jaw * 100).round()}%')
+                      CareText('${(jaw * 100).round()}%')
                     ]),
                     DentalActionRow(actions: {
                       DentalAction.capture:
@@ -326,15 +334,15 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                   .any((fdi) => !widget.dentition.inventory.contains(fdi)) ??
               false)
             const Notice('记录包含当前牙列模型不支持的牙位；这些牙位没有按 0% 写入模型。'),
-          DropdownButtonFormField<int>(
+          CareSelect<int>(
               key: ValueKey('tooth-picker-${widget.member.id}'),
               isExpanded: true,
-              decoration: const InputDecoration(labelText: '选择牙位查看详情'),
+              decoration: careInputDecoration(context, labelText: '选择牙位查看详情'),
               items: [
                 for (final fdi in widget.dentition.inventory)
                   DropdownMenuItem(
                       value: fdi,
-                      child: Text(
+                      child: CareText(
                           'FDI $fdi · ${widget.record?.teeth[fdi] == null ? "未检测" : percent(widget.record?.teeth[fdi])}'))
               ],
               onChanged: (fdi) {
@@ -345,8 +353,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                   showTooth(context, fdi, widget.record);
                 }
               }),
-          Text(
-              'Demo / 演示数据 · ${widget.dentition == Dentition.primary ? '乳牙教学示意 20 颗' : '成人恒牙 32 颗'} · 模型内拖动旋转、双指缩放；在模型外滚动页面。清除仅影响显示，重载后恢复已存记录。'),
+          const CareText('模型内拖动旋转、双指缩放；在模型外滚动页面。清除仅影响显示，重载后恢复已存记录。'),
         ]);
       });
 }
@@ -386,11 +393,11 @@ class PrimaryDentition extends StatelessWidget {
                                     border:
                                         Border.all(color: context.care.line)),
                                 child: Center(
-                                    child: Text(
+                                    child: CareText(
                                         '$fdi\n${record?.teeth[fdi] == null ? '未检测' : percent(record?.teeth[fdi])}',
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
-                                            fontSize: 12,
+                                            fontSize: CareTokens.captionSize,
                                             color: context.care.ink)))))
                     ])),
       Notice(highest == null

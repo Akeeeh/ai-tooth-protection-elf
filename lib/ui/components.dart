@@ -1,3 +1,5 @@
+import '../l10n/localized_text.dart';
+import '../l10n/care_localizations.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,7 +33,7 @@ class _PressableState extends State<Pressable> {
       button: true,
       excludeSemantics: widget.label != null,
       enabled: widget.onPressed != null,
-      label: widget.label,
+      label: widget.label == null ? null : context.tr(widget.label!),
       onTap: widget.onPressed,
       child: FocusableActionDetector(
           enabled: widget.onPressed != null,
@@ -113,9 +115,11 @@ class CareButton extends StatelessWidget {
                         const SizedBox(width: 8)
                       ],
                       Flexible(
-                          child: Text(text,
+                          child: CareText(text,
                               style: TextStyle(
-                                  color: fg, fontWeight: FontWeight.w500),
+                                  color: fg,
+                                  fontSize: CareTokens.captionSize,
+                                  fontWeight: FontWeight.w400),
                               textAlign: TextAlign.center))
                     ]))));
   }
@@ -165,8 +169,9 @@ class Pill extends StatelessWidget {
       decoration: BoxDecoration(
           color: context.care.mint,
           borderRadius: BorderRadius.circular(CareTokens.controlRadius)),
-      child:
-          Text(text, style: TextStyle(fontSize: 12, color: context.care.deep)));
+      child: CareText(text,
+          style: TextStyle(
+              fontSize: CareTokens.captionSize, color: context.care.deep)));
 }
 
 class Notice extends StatelessWidget {
@@ -180,9 +185,11 @@ class Notice extends StatelessWidget {
           color: context.care.mint.withOpacity(.65),
           borderRadius: BorderRadius.circular(CareTokens.gap),
           border: Border.all(color: context.care.line)),
-      child: Text(text,
-          style:
-              TextStyle(color: context.care.deep, fontSize: 12, height: 1.7)));
+      child: CareText(text,
+          style: TextStyle(
+              color: context.care.deep,
+              fontSize: CareTokens.captionSize,
+              height: 1.7)));
 }
 
 class PageHeading extends StatelessWidget {
@@ -194,13 +201,18 @@ class PageHeading extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Pill('Demo / 演示数据'),
             const SizedBox(height: 16),
-            Text(title,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontSize: c.maxWidth < 500 ? 28 : 36)),
+            CareText(title,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontSize: c.maxWidth < 700
+                        ? CareTokens.titleCompact
+                        : CareTokens.titleDesktop,
+                    fontFamily: CareLocalizations.languageOf(context) == 'en'
+                        ? CareTokens.fontSerif
+                        : CareTokens.fontFamily,
+                    fontWeight: FontWeight.w400,
+                    height: CareTokens.titleHeight)),
             const SizedBox(height: 8),
-            Text(subtitle, style: Theme.of(context).textTheme.bodySmall)
+            CareText(subtitle, style: Theme.of(context).textTheme.bodySmall)
           ]));
 }
 
@@ -250,8 +262,8 @@ class SectionCard extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-              child:
-                  Text(title, style: Theme.of(context).textTheme.titleMedium)),
+              child: CareText(title,
+                  style: Theme.of(context).textTheme.titleMedium)),
           if (action != null) action!
         ]),
         const SizedBox(height: 16),
@@ -265,14 +277,14 @@ class Metric extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(value,
+        CareText(value,
             style: TextStyle(
-                fontSize: 36,
+                fontSize: CareTokens.dataSize,
                 height: 1.25,
                 color: context.care.green,
-                fontWeight: FontWeight.w500)),
+                fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
-        Text(caption, style: Theme.of(context).textTheme.bodySmall)
+        CareText(caption, style: Theme.of(context).textTheme.bodySmall)
       ]);
 }
 
@@ -303,8 +315,9 @@ class CareRow extends StatelessWidget {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Text(title),
-                  Text(subtitle, style: Theme.of(context).textTheme.bodySmall)
+                  CareText(title),
+                  CareText(subtitle,
+                      style: Theme.of(context).textTheme.bodySmall)
                 ])),
             if (onPressed != null)
               Icon(Icons.chevron_right_rounded, color: context.care.muted)
@@ -324,7 +337,7 @@ Future<void> showCareDialog(BuildContext context, String title, Widget child) {
               child: SingleChildScrollView(
                   child: GlassCard(
                       child: StackGap(children: [
-                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                CareText(title, style: Theme.of(context).textTheme.titleMedium),
                 child,
                 CareButton('关闭', onPressed: () => Navigator.pop(context)),
               ]))),

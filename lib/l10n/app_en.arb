@@ -1,7 +1,1285 @@
 {
   "@@locale": "en",
-  "appTitle": "AI Tooth Protection Elf",
+  "assistantTitle": "Let’s talk about oral care",
+  "assistantSubtitle": "A little time for {name} to explore oral care",
+  "@assistantSubtitle": {
+    "description": "Stage6 preview contract: assistantSubtitle",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantDisclaimer": "For reference only; not a substitute for a professional dental examination. Mock template replies; no live AI or diagnosis.",
+  "assistantWelcomeAdult": "Hello, {name}. I can explain demo metrics or read this member’s simulated records. Choose a question to begin.",
+  "@assistantWelcomeAdult": {
+    "description": "Stage6 preview contract: assistantWelcomeAdult",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantWelcomeChild": "Hi, {name}! I’m your tooth-care buddy. Let’s explore little plaque patches and question marks in our demo records!",
+  "@assistantWelcomeChild": {
+    "description": "Stage6 preview contract: assistantWelcomeChild",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantGreeting": "Demo · Welcome",
+  "assistantReply": "Demo · Template reply",
+  "assistantUser": "Your message",
+  "assistantTyping": "Preparing a demo reply…",
+  "assistantInput": "Ask about oral care",
+  "assistantPlaceholder": "For example: what does an unobserved tooth mean?",
+  "assistantSend": "Send",
+  "assistantRetry": "Retry",
+  "assistantFailed": "The demo reply failed. Your message is kept; try again.",
+  "assistantCancelled": "The pending reply was cancelled. You can retry it.",
+  "assistantClear": "Clear this member’s chat",
+  "assistantClearTitle": "Clear demo chat?",
+  "assistantClearBody": "This clears only the current member’s chat and input draft. Detection records and other members’ chats are kept.",
+  "assistantSessionNote": "Chats stay separate by member for this session and clear on reload. Messages are not uploaded.",
+  "assistantMockLabel": "Local Mock assistant",
+  "assistantFaq": "Try asking",
+  "assistantCurrentMember": "Current member",
+  "assistantStyle": "Language style",
+  "assistantAdultStyle": "Adult · Clear explanations",
+  "assistantChildStyle": "Child · Friendly guidance",
+  "assistantDataSource": "Simulated records",
+  "assistantRecordCount": "{count} records · Member-specific",
+  "@assistantRecordCount": {
+    "description": "Stage6 preview contract: assistantRecordCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantLatest": "Latest record",
+  "assistantNoRecords": "No demo records yet",
+  "assistantCount": "{count} / 300 characters",
+  "@assistantCount": {
+    "description": "Stage6 preview contract: assistantCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantInputHint": "Enter to send · Shift+Enter for a new line",
+  "questionPlaque": "What does plaque coverage mean?",
+  "questionUnknown": "How is unobserved different from 0%?",
+  "questionRecords": "Explain my demo records",
+  "questionBrushhead": "When should a brush head be replaced?",
+  "replyPlaqueAdult": "Demo coverage is the arithmetic mean of observed tooth-position percentages. Unobserved positions are excluded; observed 0% is included. It is neither measured whole-mouth surface area nor a diagnosis of caries or periodontal disease. Model colors are teaching illustrations.",
+  "replyPlaqueChild": "The plaque number averages the teeth we’ve observed in our demo. Teeth we haven’t observed keep a question mark; they aren’t zero. The little magenta patches are teaching illustrations and cannot tell whether a tooth has a disease.",
+  "replyUnknownAdult": "Unobserved means there is no usable observation and is excluded from the mean. Observed 0% means an observation exists with a zero demo value. Normal tooth color cannot distinguish them; use the tooth details and numeric tables.",
+  "replyUnknownChild": "“Unobserved” is like a box we haven’t opened yet; we don’t know what’s inside. “0%” means we’ve looked at that demo box and its number is zero. Let’s use tooth details instead of guessing from tooth color.",
+  "replyBrushheadAdult": "The home page’s 90-day cycle, 32 days used, and 58 days remaining are fixed reminder examples. This demo does not read brush-head wear. Refer to the manufacturer’s instructions and the actual brush-head condition.",
+  "replyBrushheadChild": "The little home-page calendar is a demo: it shows 32 days used and 58 remaining. It doesn’t know whether a real brush head is worn. Ask a grown-up to check the brush head and follow the manufacturer’s instructions.",
+  "replyRecordsAdult": "{name} has {count} demo records. Latest: {latest}; {observed}/{total} positions observed, mean {coverage}. Unknown and zero are counted separately. These are local simulated data, not real detections or diagnoses.",
+  "@replyRecordsAdult": {
+    "description": "Stage6 preview contract: replyRecordsAdult",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "latest": {
+        "type": "String"
+      },
+      "observed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "coverage": {
+        "type": "String"
+      }
+    }
+  },
+  "replyRecordsChild": "{name}’s little notebook has {count} demo records! The latest is {latest}: {observed}/{total} illustrated teeth observed, with a mean of {coverage}. Teeth we haven’t observed keep a question mark. This is a demo, not a dental examination.",
+  "@replyRecordsChild": {
+    "description": "Stage6 preview contract: replyRecordsChild",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "latest": {
+        "type": "String"
+      },
+      "observed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "coverage": {
+        "type": "String"
+      }
+    }
+  },
+  "replyEmptyAdult": "{name} has no demo records yet, so there is no coverage mean or tooth status to read. You can try a Mock detection and explicitly save it, then return here.",
+  "@replyEmptyAdult": {
+    "description": "Stage6 preview contract: replyEmptyAdult",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "replyEmptyChild": "{name}’s little notebook is empty! Empty doesn’t mean 0% or healthy teeth. You can try a demo detection with a grown-up, save it, and come back.",
+  "@replyEmptyChild": {
+    "description": "Stage6 preview contract: replyEmptyChild",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "replySymptomsAdult": "This Mock assistant cannot assess personal symptoms, diagnose conditions, or recommend medication. Ask a professional dentist about personal concerns such as pain or bleeding.",
+  "replySymptomsChild": "Your tooth-care buddy cannot diagnose problems or choose medicine. If your teeth feel uncomfortable, tell a grown-up and ask a professional dentist for help.",
+  "replyFallbackAdult": "I currently use templates to explain demo metrics, unobserved positions, demo records, and brush-head reminders. Try a suggested question. This is not live AI understanding or multi-turn reasoning.",
+  "replyFallbackChild": "Your tooth-care buddy hasn’t learned that one yet. Tap a little question below and let’s explore demo records together! I use templates, not live AI.",
+  "languageTitle": "Care in a language you know",
+  "languageSubtitle": "中文 / English · Interface and demo assistant",
+  "languageNote": "Switching keeps the current member, device, history, and session chats. Your messages, member names, device identifiers, and original licenses stay as entered. Reports follow the interface language by default and can also use a separate language.",
+  "languageChinese": "Chinese interface and demo replies",
+  "languageEnglish": "English interface and demo replies",
+  "languageSaved": "Language saved; member, device, and records kept",
+  "languageStorageFailed": "Language changed; this browser could not save the preference",
+  "stage6Label": "Stage 6 HTML · Awaiting visual review",
+  "oldApk": "Download previous APK · Stage 5 · 0.5.3+19",
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "languageToggle": "Switch to 简体中文",
+  "reportNote": "Print or save this HTML report as PDF in your browser. The current APK remains Stage 5; Stage 6 Flutter localization will follow confirmation of this HTML prototype.",
+  "stage6Note": "Stage 6 HTML prototype. After Mock assistant and bilingual checks, confirm this HTML / Design System before Flutter migration.",
+  "screenText453efefcf8c0": "Demo done",
+  "screenText09009133d86c": "Play analysis animation",
+  "screenText08378717bb2e": "Analysis animation…",
+  "screenTextf8b953570a34": "View detection results",
+  "screenText51a75f4634df": "Mon",
+  "screenText084b42f6e95e": "Tue",
+  "screenTexta4c3313deb18": "Wed",
+  "screenText754a9d5828d5": "Thu",
+  "screenTextc9b87f516a38": "Fri",
+  "screenTextde07b5383874": "Sat",
+  "screenText85217f7aff77": "Sun",
+  "screenText9aa64abc364a": "Low",
+  "screenTexta567bdaa1136": "Medium",
+  "screenTextb1c27820fec2": "High",
+  "screenTextb70bb4acc048": "Me",
+  "screenText36e0911f0323": "Save language",
+  "screenText03d17cf37eba": "Switch interface language",
+  "screenTexte590e84f23a5": "Current step",
+  "screenText58defefa065d": "Pending demo",
+  "screenTexta53760e8d549": "Continue demo",
+  "screenTexteab9cf58dd17": "Demo / Sample data · No photo capture, real frame selection or AI. Restarting or switching members discards the unsaved draft.",
+  "screenText2a340dfaa1dc": "Stage 6 HTML · Local dental 3D integration · Demo / Sample data. HTML, CSS and vanilla JavaScript with local 3D modules. A real toothbrush GLB and offline DentalVista teaching models for permanent and primary teeth. Mixed dentition is unsupported. No backend, real login, hardware, image recognition or AI service.",
+  "screenTextf4f16d00806f": "Current version: ",
+  "screenTextf2e31d7d5aa8": "This prototype and Design System await visual confirmation. All business interactions are simulated.",
+  "screenTextf66b005d419b": "AI Tooth Care Elf",
+  "screenTextb8e9359dc42a": "Care for every smile",
+  "screenText69d2841e286d": "Demo / Sample data",
+  "screenText9b69141a5d8e": "Welcome and language",
+  "screenTextd6f5bfc2acd8": "Demo sign-in",
+  "screenText203c08e0d44a": "Home",
+  "screenTextf16b8271a7a7": "Dental health",
+  "screenText94b7d217fabd": "Health records",
+  "screenText4cd8573c8d5a": "Detection details",
+  "screenText95b0287904cc": "Trends",
+  "screenText7e708dd49f0a": "Devices",
+  "screenText1e624e211995": "Toothbrush details",
+  "screenText8e013ca044e1": "Brushing",
+  "screenTextfdf6d4c27c9c": "Detection",
+  "screenTexta63cd6a7f26f": "Results",
+  "screenTexta0a9de3be45e": "AI oral-care assistant",
+  "screenTextb88ea98cb1f7": "Oral-care assistant",
+  "screenText7f1d9dd04cd1": "Profile",
+  "screenText885d75c757df": "Family members",
+  "screenTextb054335218b9": "Language",
+  "screenText285cc204db6f": "PDF report preview",
+  "screenText9bae68040509": "Main navigation",
+  "screenText6bb29f763d65": "Mobile navigation",
+  "screenText0397e92f76df": "My care space",
+  "screenTextfe27c184bde4": "A little care every day",
+  "screenTextc37c51897fe2": "Every record here is simulated.",
+  "screenText8e88f5d5662e": "For reference only; not a substitute for a professional dental examination",
+  "screenText75f0a57ff5ea": "View demo reminders",
+  "screenTextb18a6c74e00c": "Switch family member, current: ",
+  "screenText6e95909c646d": ", a smile starts today",
+  "screenText376517274728": "Thursday, December 3, 2026",
+  "screenText98f133ce509b": "Your daily care companion",
+  "screenText598da4dc2d27": "My AI smart toothbrush",
+  "screenTextc46d0e39bf6e": "Demo connected",
+  "screenTextcf49cdb1cf00": "Demo disconnected",
+  "screenText1115501ff986": "Concept product",
+  "screenText4b2366ea2575": "A little more care for every smile.",
+  "screenTextc0eddaedb7bf": "Connection, battery and care records are simulated",
+  "screenTexte16d51ff8ce6": "Make time for care today",
+  "screenText2bb82de3a4d6": "Two minutes, one small daily habit.",
+  "screenText0edf16c23520": "Start brushing",
+  "screenTextf58c77313de4": "Plaque detection",
+  "screenText6c08f42d5c5d": "Today’s brushing",
+  "screenText106fead71d58": "Goal: 2 times",
+  "screenTexte6619c819af3": "/ 2 times",
+  "screenTextcedb624ca13d": "Morning done. See you this evening.",
+  "screenText3f6c3947fee7": "Start today’s care now",
+  "screenText13dae241b5f8": "Today’s progress",
+  "screenText76704dbe9b64": "This week’s brushing",
+  "screenTextc5d064a73d27": "Goal met: ",
+  "screenText4ce3054e7c4d": " days",
+  "screenText7238841788e9": "Twice a day · Demo",
+  "screenTexte9611912b35f": "Gaps: unrecorded / upcoming",
+  "screenText452bbe4638e4": "Latest plaque summary",
+  "screenText979a332955c8": "Details",
+  "screenText0cbed14ebafd": "positions observed",
+  "screenText61884a2d5d2d": "No demo detections yet",
+  "screenTexta244c1b6f5bd": "Mean of observed positions",
+  "screenText7ea6e454433b": "Unobserved does not mean 0% or healthy",
+  "screenText21bdd79099d2": "Explore each tooth’s status",
+  "screenTexte1c98c0fbd0d": "Talk about daily care",
+  "screenText6579cdca3bb2": "Family care",
+  "screenText2cef8b5d379b": "Switch members to view separately",
+  "screenText5ef366af164c": "Current brushing mode",
+  "screenText776b17fc9c59": "Daily cleaning",
+  "screenText7e2928bf26f6": "Gentle care",
+  "screenText2b62815be316": "Gum care",
+  "screenText5af369e280f9": "Medium setting · 2-minute demo timer",
+  "screenTextc5e8fe3d1aed": "Change mode",
+  "screenTextc3ec77ed9973": "Morning and evening diary",
+  "screenText5c55a67935af": "View all",
+  "screenText119af509ad07": "Morning",
+  "screenText9247ceaa21f8": "Evening",
+  "screenTextf28461bb49c8": "Done",
+  "screenText7f750504c5ba": "To do",
+  "screenText6c4c58df03dd": "Not recorded",
+  "screenText919c29a91f32": "Recent activity",
+  "screenText64a7f4be9702": "No activity yet",
+  "screenTexta6fa3ad64a64": "Brush-head reminder",
+  "screenTextbb6d995724f4": "Manage",
+  "screenTextacb3352a9fd3": "32 days used",
+  "screenTexte84a5d2ec188": "58 days remaining",
+  "screenTextf55c67f13dfa": "90-day demo cycle · Check actual wear",
+  "screenText85f50a87fe52": "Loading the local 3D model…",
+  "screenText1e4f34061014": "First model load: about 50 MB",
+  "screenTextbcd28be885c8": "3D toothbrush: drag or arrow keys to rotate; wheel, pinch or +/- to zoom; double-tap or Home to reset",
+  "screenText37fda5b1b854": "The toothbrush 3D model is unavailable",
+  "screenTextda600c730ae6": "Check browser graphics support and retry.",
+  "screenText85d0bff0c841": "Other demo features remain available.",
+  "screenText9aaf4f77e07f": "Demo trend: ",
+  "screenTextab9ba6d10394": "No data",
+  "screenTextddba9bd90615": "View region",
+  "screenTextd655b9e861da": "3D model region",
+  "screenText3b6077b7a1f1": "All teeth",
+  "screenText7365651d8f14": "Upper",
+  "screenText1fdf4c072f46": "Lower",
+  "screenText3987df9f9906": "Anterior",
+  "screenText56267d7a3358": "Posterior",
+  "screenTexta0873110ac96": "Primary teaching model",
+  "screenText5c4f4986562d": "Permanent teaching model",
+  "screenTextf6eebda700e5": "Loading the dental teaching model…",
+  "screenTextb0fe2a90aa51": "Reset view",
+  "screenText838538801ceb": "Jaw opening",
+  "screenText1cc70125ead2": "Jaw opening amount",
+  "screenText5ac049d898a1": "Capture preview",
+  "screenText6da56f160b45": "Clear display",
+  "screenTextd6240c5f7436": "Restore record",
+  "screenText5bad2de7adfc": "Fit view",
+  "screenTextae2581d4cfc7": "View captures",
+  "screenTextc81c5c62a4d8": "20 primary teaching teeth",
+  "screenText7028fb37ae92": "32 permanent teaching teeth",
+  "screenTexta360d6db716d": "32 adult permanent teeth",
+  "screenTexta38e5e9ce378": "Magenta / Simulated plaque",
+  "screenTextb13481243052": "Observed 0%",
+  "screenTextd0b1628e2a92": "Choose a tooth for details",
+  "screenText3acaa83343cf": "Unobserved",
+  "screenTextde8bcce39a89": "Simulated plaque",
+  "screenText20e15160d681": "Tooth-care buddy · Demo",
+  "screenText16b835abe665": "Friendly magenta plaque buddy",
+  "screenText79c3c8c8081b": "No records yet. Let’s explore the teeth.",
+  "screenTextf1a16c2e4da2": "This demo record has no positive plaque values. Keep your little care routine.",
+  "screenText58fc5908d002": "Let’s explore ",
+  "screenText5373ef063b94": "! Simulated plaque: ",
+  "screenTextc24374531891": "more little patches",
+  "screenText210a6394e9c0": "some little patches",
+  "screenTextec70bdd3412d": "a few little patches",
+  "screenText02b3119c5bc6": "Categories are for demonstration, not diagnosis. Primary teeth illustrate a complete dentition at about age 3.",
+  "screenText1a2156c64b14": "Care for every tooth",
+  "screenText449e44ad9f13": "Primary",
+  "screenText278d53f7ac88": "Permanent",
+  "screenText65c83dfb4727": "Illustration",
+  "screenText46ca86da52b3": "No records",
+  "screenText1d98c9de027d": "Back to records",
+  "screenText06bd4d577c89": "Simulated plaque distribution",
+  "screenText608befad9e56": "Partial observation demo",
+  "screenTextc33aa2a31d36": "All-position demo",
+  "screenText72951885e5b5": "Model appearance demo",
+  "screenText1d8a7190bf0b": "Teaching view chosen by age",
+  "screenText485e93f102d9": "Primary teaching model (complete dentition at about age 3). Mixed dentition is unsupported; this is not a personal tooth scan.",
+  "screenText89396cec0d3e": "Ages 6–12 may have mixed dentition. Age selects a teaching model, not actual dentition. Mixed dentition is unsupported.",
+  "screenText5bac58cf9371": "Teaching illustration; not for clinical diagnosis or treatment.",
+  "screenText614c24b1d97e": "Model source and licenses",
+  "screenTextf6d319161275": "Drag to rotate · Zoom and open jaw · Select a tooth for details",
+  "screenTextd3c4b4e0bc61": "This local teaching model uses the current dentition. Check tooth details for observation status. Unobserved values are excluded from means; normal tooth color does not mean observed. Magenta #a32178 shader patches are simulated; even 100% may leave white tips and is not measured area.",
+  "screenTextbbf87bf7c565": "This member has no detections. Normal model appearance does not imply observed teeth or 0% coverage.",
+  "screenTextf8300dfb0bc5": "Adults and children use the same magenta plaque data; children also have a friendly companion.",
+  "screenTexted122a4d032e": "This record at a glance",
+  "screenText24ed08ae526d": "Observed / Template positions",
+  "screenText524cf58a080d": "Positions with simulated plaque",
+  "screenText9f48e279e6d4": "Unobserved positions",
+  "screenTextc157c7531676": "Positions without records",
+  "screenTextd0896f427d81": "Mean = arithmetic mean of observed position percentages. Unobserved positions are excluded. This is not measured whole-mouth surface coverage.",
+  "screenText66d0d1a3e542": "Your next step",
+  "screenText80665646f47f": "Select magenta positions to explore local demo values.",
+  "screenText0a2e32154132": "No records yet. Try the demo detection flow.",
+  "screenText7a99dad2a9d0": "Try a detection",
+  "screenTextde9db0800da9": "Upper positioning → Turn → Lower positioning",
+  "screenText10d823617b0a": "Ask the assistant",
+  "screenTextaff117bc43f8": "Mock template replies, no live AI",
+  "screenText5790a2b21925": "View trends",
+  "screenText11237d26f492": "Compare saved samples only",
+  "screenTextc61578f176a8": "Plaque coverage does not diagnose caries or periodontal disease. Unobserved does not mean no plaque. For reference only; not a substitute for a professional dental examination.",
+  "screenText89e168040ac9": "A device for your care routine",
+  "screenText142bda81d398": "Connection, battery and device controls are simulated",
+  "screenTextb13e5ff44462": "Back to devices",
+  "screenTextf186e97e5da6": "U-shaped head / Dark handle · Shared demo device · V6-Demo",
+  "screenText043ca4ce32a7": "Demo battery",
+  "screenText756f8f583fd0": "Head usage",
+  "screenTextac1dcdbdc124": "Demo days remaining",
+  "screenTextb949067fd473": "Disconnect demo",
+  "screenTextfba099eb816f": "Connect demo",
+  "screenTexta52f40fb0eca": "View toothbrush",
+  "screenText21c4908f0697": "Device settings",
+  "screenTextdeb50a139314": "Brushing mode",
+  "screenText653b60e62232": "Shared demo device; records stay member-specific",
+  "screenTextebd5fd5e98fc": "Brush-head history",
+  "screenText62576abe4cb2": "Preview confirmation only; no hardware changes",
+  "screenText3acd5f680096": "This is a real local GLB mesh. Model rendering is independent of the simulated connection. No Bluetooth, battery or hardware interfaces are accessed.",
+  "screenText784bf815c165": "Find a demo device",
+  "screenText25aff3f0697c": "Two minutes for yourself",
+  "screenTextdd663d1ea59d": "Demo timer running",
+  "screenText92ebd39bf226": "Ready / Paused",
+  "screenTextc5e0413c4cba": "2-minute demo countdown",
+  "screenText715cbde76873": "Demo timer progress",
+  "screenText14d844c9b7aa": "Progress uses only the local timer, not measured cleaning. Device: V6-Demo · ",
+  "screenText0d450810e15f": "Pause demo",
+  "screenText4ea75d8aa6d5": "Start / Resume",
+  "screenTextf2d8a644fb95": "Finish and detect",
+  "screenTextcb5d682bac3d": "Reset",
+  "screenText347684be3df3": "Demo / Sample data · No pressure, posture, cleaning or hardware feedback. You can finish early to try a simulated detection.",
+  "screenTextc9be8d441b49": "Demo device check",
+  "screenText698a42ecadad": "Checks the demo connection and fixed 86% battery; no Bluetooth access.",
+  "screenText915508d0e88f": "Image capture demo",
+  "screenText8c2c31c5e804": "Demonstrates upper/lower capture order; no camera or photos.",
+  "screenText9ac1760cbfe7": "Frame selection demo",
+  "screenText4cd1974f84a6": "Fixed Mock example: 18 of 24 frames selected. No real image quality assessment.",
+  "screenTextec4f9a0bb671": "AI analysis animation",
+  "screenText4f7675a75b52": "Local waiting animation only; no AI or image recognition service.",
+  "screenText2d746454b10b": "Load Mock results",
+  "screenTexta70be2bbca45": "Loads a fixed simulated template for this member’s teaching dentition, including unobserved and observed 0% positions.",
+  "screenText842985afe1dd": "Show results",
+  "screenText42947cc6483a": "Mock draft ready. Explicitly save it on the results page to add it to records.",
+  "screenTexteb010075dd85": "Explore a demo detection",
+  "screenText9a7290e50c32": "Demo connected · 86% demo battery",
+  "screenText64e41ef2b867": "Demo disconnected. Connect the demo first.",
+  "screenText79e121e9aadc": "Demo in progress…",
+  "screenTextd06bc6efdd8c": "View results",
+  "screenTextacfc4e74a650": "Next",
+  "screenTextcc92cb4b8980": "Start again",
+  "screenTextcd5587e18127": "Cancel detection",
+  "screenText23dc3086a311": "No result to save",
+  "screenTextb4e629f517ed": "Complete a demo detection first",
+  "screenText0a4e11e0cde4": "Start demo detection",
+  "screenText1886bfe3d1ba": "Your detection at a glance",
+  "screenText33e0ad021331": "3D illustration from the same record",
+  "screenText2346895bb7f6": "Shader simulation, not measured tooth surface area",
+  "screenText1e91153f00a5": "Saved to local demo records",
+  "screenTextc9b378a9108d": "Mock result · Unsaved",
+  "screenTextf3da3415aae7": "Plaque coverage · Mean of observed positions",
+  "screenTexta52886c173fe": "Observed positions",
+  "screenText106c27a45e66": "Unobserved positions",
+  "screenText884bf0e19fde": "Observed 0%",
+  "screenTexteb5daa08b497": "Overall demo category",
+  "screenTexte7b0cafb7040": "Demo bands: 0% none; (0,12] mild; (12,24] moderate; (24,100] severe. Unobserved values are uncategorized and excluded from means. These are not clinical severity levels.",
+  "screenText1e73ee6e4acd": "Record ID: ",
+  "screenText3dbd64c13303": "Device: ",
+  "screenText02e8dc4a864d": "Observation status: ",
+  "screenText1bd91a7d0c53": "Saved",
+  "screenTexta778105f1746": "Save demo record",
+  "screenText5b807728b6a3": "View records",
+  "screenText993b76d36e9e": "Saved locally. Records remain available after reload.",
+  "screenText43b370bd0dd3": "Unsaved page draft. Leaving or reloading does not save it to records.",
+  "screenTexte083356d62c3": "Care note · Demo",
+  "screenText1c37582e8b4c": "In your routine, pay attention around positions ",
+  "screenText2efddef1efa1": ". Be gentle and follow device instructions. Unobserved positions cannot be assessed as clean.",
+  "screenText391187daccde": "all",
+  "screenText1dfc2f9b242c": "For reference only; not a substitute for a professional dental examination. Plaque coverage does not diagnose caries or periodontal disease.",
+  "screenTextcc4bac62345f": "Tooth-position values · Select to view",
+  "screenText9fcc27fdfe3f": "Unobserved",
+  "screenTextf23f2896c879": "Your everyday care companion",
+  "screenText2ced44670912": "Personal and family settings",
+  "screenText3dee8529f866": "Switch member",
+  "screenTextd3964e1cf09c": "My family",
+  "screenText370cfa871f48": "Three demo members with separate records",
+  "screenTextf24a5fff43bd": "Revisit your demo detections",
+  "screenText82e14d3d3780": "Health report",
+  "screenTextaf11f21d4b62": "HTML layout and print preview",
+  "screenText0d044c2c515f": "For reference only; not a substitute for a dental examination",
+  "screenText2522b15b4c5a": "About this prototype",
+  "screenText50a42a43c352": "Leave demo",
+  "screenText754d528931cd": "Care for every family smile",
+  "screenText57c92d3e4740": "Choose a member to view separate records",
+  "screenText928185acc1ca": "Current member",
+  "screenTextee04f93a02b7": "Viewing",
+  "screenText1e045460c99d": "Switch to this member",
+  "screenTextebb1305c2cff": "These are fixed demo members. 林沐 and 悠悠 have separate records; 陈宇 has none. Switching never transfers records between members. Adults and children share the same magenta plaque visualization with separate records.",
+  "screenText022dbc69f825": "Add member preview",
+  "screenText43e84a7a98a4": "years",
+  "screenText62b95daecb7f": "template",
+  "screenText5f887419f463": "Child",
+  "screenText9baff1803c0a": "Family",
+  "screenTextec29dd123363": "Care for your teeth,",
+  "screenText02c3867f8ef2": "care for every smile.",
+  "screenTextd3c87085f017": "Bring daily brushing, tooth observations and family care together.",
+  "screenTextc3d2852c56e1": "Welcome to today’s care",
+  "screenTextff5c15414433": "Welcome to Tooth Care Elf",
+  "screenText7d74cc3040ad": "Demo sign-in only. No real phone number or password needed.",
+  "screenTextde1a9fd4e4a4": "Choose your language to begin a simple care routine.",
+  "screenText94cb938801f5": "Demo nickname",
+  "screenText686b6d6fd430": "Enter any demo nickname",
+  "screenTextfddecbe40055": "I understand this is a demo. No real account is created and no personal data is uploaded.",
+  "screenText157567dc3a4a": "Enter demo",
+  "screenText25248da2f7b0": "Back to languages",
+  "screenTexte07d14e12aaf": "Get started",
+  "screenText75ecc0706f19": "All connections, detections and assistant replies are simulated",
+  "screenTextc6e4a84c7334": "Close dialog",
+  "screenText588cc5c848b5": "No capture for this member and record yet. Capture a preview first. Captures remain for this session and clear on reload.",
+  "screenText373b31d4e3a8": "View captures · Demo",
+  "screenText0a8f87ef6e0f": "Current model capture · Demo",
+  "screenText79bfbc759b59": "Current member’s teaching-model capture",
+  "screenText06062fd2aeee": "Captures contain model views, not real detection results. They remain separate by member, dentition and record for this session, clear on reload, and can be downloaded as PNG.",
+  "screenText6a240287dbe7": "Save PNG",
+  "screenTextdc11e03c1fe0": "Tooth ",
+  "screenText14a14eff03ca": "Demo details",
+  "screenText3c6ede8e1ad1": "Observation status",
+  "screenTextbdce2a8d84d1": "Observed · Zero demo plaque",
+  "screenTextb5d5c2295d5e": "Observed · Simulated plaque",
+  "screenTextec8eaed6034d": "Demo coverage",
+  "screenTextceb1ba34e3ac": "Unknown / Not calculated",
+  "screenText2ff5ad68176b": "Member",
+  "screenText968b56baa310": "Illustrated observation scope",
+  "screenText0c3abdcfbfc4": "No records",
+  "screenText00210a3fd2b7": "Preset visible surface",
+  "screenText3e77096587f6": "Unobserved differs from observed 0%; no plaque status can be inferred for this position.",
+  "screenTextfb678dafa012": "Coverage is a fixed demo value, not real recognition or diagnosis. Patches do not represent real locations.",
+  "screenTextde32e20193ad": "Got it",
+  "screenText1aef350e4b48": "Choose a family member",
+  "screenTextd2c85de13e6c": "Manage family members",
+  "screenTextcb62ebd689ee": "Current",
+  "screenTextf3cb065e2192": "Choose brushing mode",
+  "screenTexte8eb99d3c972": "Changes only the demo label, not a real toothbrush.",
+  "screenTextf624aba46bf0": "Demo mode changed",
+  "screenText252282ea83a0": "Demo connection updated",
+  "screenText90f3c69827e5": "Demo device found",
+  "screenTextaeb8cfed4f7c": "No Bluetooth used. This is a fixed demo device.",
+  "screenText8f01cdc539a7": "Connect this demo device",
+  "screenText16555c479391": "Demo connected",
+  "screenText98c9b37e98e8": "Fixed example: 32 days used, 58 remaining. The button previews confirmation feedback only.",
+  "screenText2cd0f3be8738": "Cancel",
+  "screenTextfed7fa5a6c37": "Demo replacement confirmation",
+  "screenTextd2b0fe9642c9": "Confirmation shown; example cycle kept",
+  "screenTextc260e404c00c": "Add family member · Form preview",
+  "screenTextf14e10891cd6": "This stage uses three fixed demo members. Form preview only; information is not saved.",
+  "screenText27521b16c728": "Name",
+  "screenText50e47c4704da": "For example: Family",
+  "screenText377295e9f64a": "Dentition template",
+  "screenText6bf2de94e494": "Mixed dentition",
+  "screenText98f8d0578c67": "Preview submission",
+  "screenTextf82c76cbc8fc": "Your care reminders",
+  "screenText209fd443fd3c": "Make a little time for tooth care tonight. The brush-head cycle is a fixed reminder example and does not read actual usage.",
+  "screenText51616c6dceaa": "View brush-head reminder",
+  "screenTextf61504951eb1": "Demo exited",
+  "screenText6c63abd3be2a": "Demo started; no real account created",
+  "screenTextf190a4e50786": "Submission preview complete; no member added",
+  "screenTextc1ef2693f907": "Retry generating the three model views first",
+  "screenText4358b445c692": "Demo record saved in this browser",
+  "screenText81d98936b2c5": "Save failed. Draft kept; try again",
+  "screenText6ade7baf8737": "Save failed: ",
+  "screenTextf218b44e591a": "Local demo records are invalid; original data kept",
+  "screenText7730150e365f": "Demo record validation failed",
+  "screenText2ce2cf40d0e4": "Dental 3D is unavailable. Check WebGL2 support; tooth records remain available below.",
+  "screenText428538c451f3": "Reload model",
+  "screenTextf43284b82073": "Source repository",
+  "screenTextc1cb75bc158e": "Full licenses (offline)",
+  "screenText9576b2f91b45": "Reading local licenses…",
+  "screenText40e9764d6399": "Could not read licenses",
+  "screenText9971ccfa0363": "Retry using the local preview service.",
+  "screenText5cafcd72421e": "The dental model is based on DentalVista by FreedomAI / FreedomIntelligence. This app uses a locally adapted lite version.",
+  "screenTextdd74caa8b01a": "The child version uses setAge(3), with local primary-tooth selection, gum adaptation and plaque visualization. The app adds dentition selection, isolated state and an interaction bridge.",
+  "screenText555e502b9fc2": "The model uses average dimensions for teaching, not a personal scan, diagnosis or treatment. Attribution does not imply endorsement by FreedomAI / DentalVista.",
+  "screenText7aa3fafd7aa8": "Keep a record of each observation",
+  "screenText60b388aaa58b": "’s health records",
+  "screenText832a12cf7434": "Report preview",
+  "screenTextc95ff6b50078": "Date range",
+  "screenText4bbd69a6004f": "Last ",
+  "screenText28278affac5e": "View trends",
+  "screenText33b9a642c0cc": "Detection records",
+  "screenTextab151e3f5e9b": " records · Newest first",
+  "screenText057023df9d31": "Detection time",
+  "screenTexte0f6599cd742": "Coverage mean",
+  "screenTexteda4d82bfb4d": "observed",
+  "screenText2a459db620da": "Demo category",
+  "screenText15b5446cd217": "Highest-value positions",
+  "screenTexta748cc074f78": "View details",
+  "screenText477ef47a9e6e": "Zero",
+  "screenTextac9726d4dfa8": "No positive values",
+  "screenText3d0541d64ac0": "Focus: ",
+  "screenText69e24fcc5fd7": "band · Demo",
+  "screenText3cb4022ca340": "No detections in this period. Change period or member; no records does not mean 0%.",
+  "screenText235b30c276d8": "Unobserved and observed 0% are counted separately. Coverage averages observed tooth-position percentages, not whole-mouth surface area.",
+  "screenTextacfe40f91453": "Demo bands: 0% zero; (0,12] low; (12,24] medium; (24,100] high. Unobserved is uncategorized. These are numeric groups, not clinical severity.",
+  "screenTexta224c6f9ead0": "Follow changes in your records",
+  "screenText6fac70218774": "Trend period",
+  "screenText810e561fd1d9": "Record list",
+  "screenText0a81d5e819ef": "Coverage trend",
+  "screenText1c00870f31bb": " detections / ",
+  "screenTexteec85dda60fc": " valid",
+  "screenText36529374f891": "A trend needs valid observations on at least two dates.",
+  "screenText2eaed7305435": "Daily coverage trend; missing dates stay as gaps",
+  "screenTextcb19c0c012d9": "Daily points average valid detection means. Axis: 0–100%. Missing dates and entirely unobserved records stay blank, with no lines across gaps.",
+  "screenTextcb189fda5311": "View daily values and categories",
+  "screenText70d0c1b33626": "Date",
+  "screenText05c518eb94a0": "Count",
+  "screenText7111163972a2": "Mean",
+  "screenText8543d1ed52ef": "Positions per category",
+  "screenText7fd69c5d930f": "Category trends · Demo bands",
+  "screenText1eff95ccffb6": "Daily tooth-observation category proportions",
+  "screenText99b3d01ee4c5": "No records in this period.",
+  "screenTextdb20926a1ff5": "Bars show daily tooth-observation category proportions, counting repeated detections separately. Light gray is unobserved; dates without records are omitted.",
+  "screenText070ca3557680": "Frequent positive positions",
+  "screenTextb2860f93216e": "Current period · Ranked by positive / observed counts",
+  "screenTextf2fd1722d390": "Positive / Observed",
+  "screenText81ebac10fb76": "No positive observations; unobserved positions are excluded.",
+  "screenText5703e0a57c1f": "Coverage > 0% counts as positive. Only observed positions count; primary and permanent teeth stay separate. Small samples may give high proportions; this is not a risk prediction.",
+  "screenTextc043bb6d8fec": "An objective observation report",
+  "screenText3a3d5b4a0e60": "HTML report prototype · Print / Save as PDF",
+  "screenTexte9ff345866f5": "Print / Save as PDF",
+  "screenText3e9a3f2ab5ba": "Report member",
+  "screenText4ee378e305e4": "Report period",
+  "screenText5455ecec4cb4": "Report language",
+  "screenText0458fcd32244": "Desktop",
+  "screenTextb825cf536be6": "Mobile",
+  "screenText6cb5d6f6889b": "Side by side",
+  "screenText9c0b2deac3ad": "Preview size",
+  "screenText452c7b10d57a": "Page",
+  "screenText1c0911435efb": "Independent preview state · Scroll within each view",
+  "screenTextf27f2ec6027d": "Open responsive preview ↗",
+  "screenTextf76bcc9fc4d9": "Desktop · 1440 × 900",
+  "screenTextc84604d8eede": "Fit window · Click for 1:1",
+  "screenText20afc3db02c8": "1:1 size · Click to fit",
+  "screenText115d21bab5ef": "1440 × 900 desktop prototype",
+  "screenText5a0d998fc121": "Mobile app · ",
+  "screenTextc51e9b3762f3": "Phone width",
+  "screenText6740bb18b6f2": "Phone height",
+  "screenTexta5282e654e58": "Mobile app prototype",
+  "screenText3769a85ea312": "Switch to landscape",
+  "screenText25e5ba959fdf": "Switch to portrait",
+  "screenText055a6b3a3de7": "Landscape",
+  "screenTextc35bd83b94b4": "Portrait",
+  "screenTextaab5363164f5": "All 17 pages + tooth details + shared plaque visualization",
+  "screenTextf5f7d2342b41": "Tooth details: select a tooth on the dental health page",
+  "screenTextfc389310909c": "Pages can open directly; 3D needs local HTTP. Run start-preview.cmd.",
+  "screenTextb37b0dd6cbb2": "Front",
+  "screenText2a2f89fd2402": "Left-front 60°",
+  "screenTextb3ab11da52fd": "Right-front 60°",
+  "screenText52c6d59d5fdc": "Dental model views",
+  "screenText26ba01753d27": "Latest detection in this period",
+  "screenText6cddc9fdd01f": "Primary illustration",
+  "screenText58fc0652158d": "Permanent illustration",
+  "screenTexte91f98200a72": "No detections in this period; model views are not generated.",
+  "screenTextd5638d161f8f": "Not generated",
+  "screenText689987fa7783": "Dental teaching model: ",
+  "screenTexta98960f839cd": "Preparing model views…",
+  "screenText87c22c13de5c": "No records; not generated.",
+  "screenText83bbc69314de": "Retry model views",
+  "screenText44c1fbc4ea0e": "All views use the same detection; left/right follow the model’s own orientation. Magenta indicates simulated plaque. Default tooth color does not distinguish unobserved positions from observed 0%; use the tables. This teaching model is not a personal scan or a captured detection image.",
+  "screenText110a2a3601a5": "Plaque observation report",
+  "screenTextba4e5e15247e": "Member and reporting period",
+  "screenTextfb08423827ec": "Member / Age",
+  "screenTextb6e766581589": "Period (inclusive dates)",
+  "screenText0959354c58f1": "Generated / Time zone",
+  "screenText6c07bb6fd4b6": "Devices",
+  "screenTextb09a62e14a88": "Device identifier not recorded in legacy fixtures",
+  "screenText6844838dbf7a": "No records or device data",
+  "screenText6e89737a00e1": "Data source",
+  "screenTextb61f96c2a169": "Simulated fixtures and locally saved Mock records",
+  "screenText26b7f57d2739": "Detections",
+  "screenText47b400ce3bbc": "Valid detections",
+  "screenText18ff6b3426c4": "Mean of valid detection means",
+  "screenText64e80bc9e86c": "Coverage and category trends",
+  "screenTextd2400a6da1a8": "Each daily point averages valid detection means. Missing dates remain gaps; no zero filling or lines across gaps.",
+  "screenTextd67803c28d57": "Bars show daily tooth-observation category proportions. Repeated detections are counted separately; gray means unobserved.",
+  "screenTextd862d498377b": "Detection history (newest first)",
+  "screenText8b6ff498515b": "Time",
+  "screenText76535e25acdd": "Observed / Total",
+  "screenText751b037a1e6b": "Band",
+  "screenText146084d6b3ab": "Highest values",
+  "screenText2edee2fa78eb": "No records in this period. Missing data is not zero.",
+  "screenText229a98bcf2f2": "Tooth distribution and categories",
+  "screenText5af3d35f8030": "Each row aggregates one dentition and FDI position. Categories use its mean of valid observations.",
+  "screenText93381ccc918c": "Dentition",
+  "screenTexta8024f7d83fa": "Observed / Records",
+  "screenText30c3383fe33b": "No tooth observations.",
+  "screenText2a33f4d271ea": "Unobserved regions",
+  "screenText147b08fc4559": "Unobserved FDI positions are listed per detection below. Observed 0% values are excluded. Each record retains its own dentition inventory.",
+  "screenText28ca9f4f9af0": "Unobserved / Total",
+  "screenTextc1efa819aa80": "Unobserved FDI",
+  "screenText484d55613910": "None",
+  "screenText6f69becbf775": "No records; no position can be assessed.",
+  "screenText51f97ef99a86": "Calculation notes and limitations",
+  "screenText70c89c8e1b67": "Each detection averages observed tooth-position percentages, excluding missing values and retaining 0%. The report mean weights valid detections equally; no valid observations is shown as —. Values are not measured whole-mouth surface area.",
+  "screenTextbb2d7f55e64b": "Plaque coverage is not a diagnosis of caries or periodontal disease. This report contains objective simulated data only, with no care recommendations or diagnoses.",
+  "screenText738da94059ef": "Simulated data · For reference only; not a substitute for a professional dental examination.",
+  "appTitle": "AI Tooth Care Elf",
   "stageZeroTitle": "Project scaffold is ready",
   "stageZeroNote": "Review the HTML prototype before page design moves to Flutter.",
-  "demoLabel": "Demo / Sample data"
+  "demoLabel": "Demo / Sample data",
+  "nativeTextdb15eddf19ba": "Display preferences could not be read; using the teaching default.",
+  "nativeTexte9b758d4cd55": "Display preferences could not be saved; the default may return on restart.",
+  "nativeText152e5e94af87": "Permanent-teeth demo record",
+  "nativeText13bb315b437b": "Primary-teeth demo record",
+  "nativeText2dac7468b231": "Legacy unrecorded",
+  "nativeText985101c42d5f": "No positive observations; unobserved positions are listed separately.",
+  "nativeText7944e2f356fc": "See each change in care",
+  "nativeText8bb188d37c68": "Build a little care into every day",
+  "nativeTextb0469efe46f9": "{p0} · Local demo history, not real detections",
+  "@nativeTextb0469efe46f9": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText5e39467702c3": "Last {p0} days",
+  "@nativeText5e39467702c3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText621e17c543bc": "Refresh records",
+  "nativeText2763f32b005c": "Reading local demo records…",
+  "nativeText7723f05f0d7e": "Records could not be read. Original data is kept; an error is not a zero-plaque result.",
+  "nativeText4db17adea7ac": "No records in this period. Try 90 days for older examples, or save a demo detection. Unknown does not mean zero.",
+  "nativeText5877724f96e4": "Demo detection",
+  "nativeText8025c91e91f2": "{p0} records",
+  "@nativeText8025c91e91f2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText46aa670d9131": "{p0} valid records",
+  "@nativeText46aa670d9131": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextb01b4749120c": "Period mean",
+  "nativeText1373278cf178": "Equal-weight mean of valid detection means",
+  "nativeTexta4c95aa09722": "Latest observation",
+  "nativeText111278956620": "{p0} · Latest",
+  "@nativeText111278956620": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText82158b209817": "Coverage parameter trends · Demo",
+  "nativeTextc101c9f67ed5": "Frequently positive positions · Demo",
+  "nativeTextb7ef2c0a32ef": "Demo category trends",
+  "nativeText42661457f802": "Detection history · Newest first",
+  "nativeText9a820b5f64de": "{p0} · Observed {p1}/{p2}\nDemo band: {p3} · Highest values: {p4}\n{p5} · Demo",
+  "@nativeText9a820b5f64de": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      },
+      "p5": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextf3698ba92ea3": "Charts use valid observations only. Missing dates and entirely unobserved records remain gaps; observed 0% is kept. Fixture dates are not moved to today. Parameters are not clinical measurements or diagnoses.",
+  "nativeText28d4a1c555df": "Left-front 60°",
+  "nativeText62646507eb07": "Right-front 60°",
+  "nativeText63655d5426ef": "Model views are not ready. Check WebView and retry; numeric report data remains available.",
+  "nativeTextbfbd374d9a2d": "Model views could not be generated. Reopen the report to retry.",
+  "nativeText10ce79c4e630": "Latest record {p0} · {p1}",
+  "@nativeText10ce79c4e630": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText6852607bbee2": "Generating three model views ({p0}/3)…",
+  "@nativeText6852607bbee2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText25a634b8c935": "Retry views",
+  "nativeTextf4abc1fdfb8e": "All views use the latest record in the chosen period and an independent teaching model. Left/right follow the model. White can mean unknown or observed 0%; use the numbers. These are not personal scans or detection images.",
+  "nativeText1eb05d311508": "Close preview",
+  "nativeTextbf065059d965": "PDF generation or the system action failed. Retry; saving or printing has not been confirmed.",
+  "nativeText98ec9cfa31f9": "A care summary to revisit",
+  "nativeText49b697f23634": "Objective data report · Demo / Sample data · No care recommendations or diagnosis",
+  "nativeText6a31b23b4698": "Reading report records…",
+  "nativeText437b6fa3d8f2": "Records could not be read; no report was generated. Original data is kept.",
+  "nativeText08483da37a07": "Oral care data report",
+  "nativeText776a03c815c2": "Equal-weight mean of valid record means",
+  "nativeText3d8d52e8ad4c": "No records in this period; no model views are generated. Unknown does not mean zero.",
+  "nativeText5f800c1ca8c6": "The latest record’s dentition is unverified. No model views are generated and no positions are inferred from current age.",
+  "nativeTextd93c146b6714": "The PDF includes all selected records, tooth values, demo bands, trends, unknown regions, and demo limitations. It generates no care recommendations or diagnoses.",
+  "nativeText00acecfa977e": "Three dental model views",
+  "nativeTextd4002b35356b": "Preparing the report or waiting for a system action…",
+  "nativeText7eda4ddd15d1": "Preview PDF",
+  "nativeText26d24440d8fd": "Share / save PDF",
+  "nativeText230698262cef": "Print PDF",
+  "nativeText18ad16b54aa5": "Choose a destination or app in the system share sheet. Cancelling does not mean saved. For reference only; not a substitute for a professional dental examination.",
+  "nativeText1dad7d07dd26": "All three model views must be ready before export. If capture fails, reopen the report to retry. Numeric values remain available.",
+  "nativeText77bdedd4df22": "Member information",
+  "nativeText6cbea76707b0": "Calculation: equal-weight mean of valid detection means; unknown positions are excluded. Parameters are not measured tooth-surface area or a diagnosis.",
+  "nativeTextb566da5fef99": "Missing historical device metadata is marked as legacy unrecorded; it is not filled from the current device.",
+  "nativeTexte2c8c16118aa": "Detection history",
+  "nativeText108d670a8103": "No records in this period. Untested does not mean zero or healthy.",
+  "nativeText9ae070046a0c": "Coverage",
+  "nativeText839571ad3561": "Demo band",
+  "nativeTextccf9206892f8": "Unverified",
+  "nativeText063dc8c4fc6c": "20 primary teeth",
+  "nativeText65e9f79aa316": "32 permanent teeth",
+  "nativeText1dbaf926b82f": "Trends and daily data",
+  "nativeTextdf22bf6d8600": "Grouped by local calendar date. Daily points average valid record means; missing dates remain gaps.",
+  "nativeText069fe4c291b5": "A trend needs at least two dates with valid observations. There is not enough data yet.",
+  "nativeTextc1b0d98f1701": "Zero / Low / Medium / High / Unknown",
+  "nativeText1566a7f98fe7": "Frequency = positive / observed. Unknown positions are excluded; primary and permanent teeth are separate. This is demo statistics, not disease risk.",
+  "nativeTextddec15be331d": "No positive observations. Unknown positions are listed separately.",
+  "nativeTextc97477e3f333": "Positive / Observed",
+  "nativeText98cbdc548557": "Frequency",
+  "nativeText2f8f2094347f": "The latest record has no verified dentition; no model views are generated.",
+  "nativeTexte47054c8f06e": "Left/right follow the model. All three views share distance, pitch, and zoom. Teaching illustrations are not personal scans. White cannot distinguish unknown from observed 0%; use the tables.",
+  "nativeText0b1ee8bcc839": "Tooth distribution and severity (demo bands)",
+  "nativeText399fcc1086e4": "Bands: 0% zero; (0,12]% low; (12,24]% medium; >24% high. These are objective demo categories, not clinical severity.",
+  "nativeTextff7c67278c8f": "Observation status",
+  "nativeText2aecd93622a9": "Observed",
+  "nativeTextf6ce7ba761f9": "Unknown positions are excluded from the mean; they do not mean zero or healthy. Unknown and observed 0% are stored separately.",
+  "nativeTextd6ade47b5869": "Data limitations",
+  "nativeTextd0d47a5c37be": "Demo / Sample data. No camera, real device, backend, or AI service. No care recommendations or diagnoses are generated. Models are procedural teaching illustrations; plaque shading is a visual simulation and does not persist records. The child model illustrates a complete primary dentition at about age three, not every child. Mixed dentition is unsupported.",
+  "nativeText75b34dc71ca0": "For reference only; not a substitute for a professional dental examination.",
+  "nativeText9d735468b6aa": "AI Tooth Elf | Demo / Sample data",
+  "nativeText2e29846fa090": "Care for teeth,\nand every smile.",
+  "nativeText74433f419691": "Enter any demo nickname",
+  "nativeText951fee8a3a15": "Confirm the demo notice",
+  "nativeText8708e2f3788d": "Please tick the confirmation to acknowledge this is a demo.",
+  "nativeTextd964a6fe8905": "{p0} · {p1} · Android demo\nConnection, detection and assistant replies are all simulated",
+  "@nativeTextd964a6fe8905": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText91979aec64bd": "Chinese interface preview",
+  "nativeText1f610986649b": "English interface and demo replies",
+  "nativeText6d72714bb76d": "Two minutes of care",
+  "nativeTextca6037005117": "{p0} · {p1} · Local demo timer",
+  "@nativeTextca6037005117": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText40d50e640bef": "Demo finished",
+  "nativeTextb82867b6214e": "Timer running",
+  "nativeTextc1e032f6be9a": "Ready to begin",
+  "nativeTextb553d5839f2f": "Move gently and care for each side",
+  "nativeText8d12fc0d4eb2": "Pause",
+  "nativeTextd2bb025a2e51": "Start",
+  "nativeText824d777753c6": "Finish demo",
+  "nativeText2c32d5e5e52f": "Try a detection",
+  "nativeText44a7aa1cd214": "No real toothbrush control or posture sensing, quality score, or real brushing record. The timer pauses when you leave or the app enters the background.",
+  "nativeTextaf844d0d210e": "Simulated connection and a fixed 86% battery. Bluetooth is not accessed.",
+  "nativeTexta6077871c6e1": "Upper positioning → Turn over → Lower positioning. No camera use or photos are saved.",
+  "nativeText06fe742db95d": "Fixed Mock: 18 of 24 frames. This is not an image-quality evaluation.",
+  "nativeText28543f1b6ea2": "Only a local waiting animation; no AI or image recognition.",
+  "nativeTexta0dff6605c7e": "Uses the session member’s fixed dentition template, including unknown and observed 0%.",
+  "nativeTextf9fe3ce7bf06": "Draft ready. It enters the archive only when explicitly saved on the result page.",
+  "nativeTextfe2313137cb3": "Start getting to know your teeth",
+  "nativeText0daaffaaf7a5": "{p0} · Demo detection flow",
+  "@nativeText0daaffaaf7a5": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText4e84401b9042": "Step {p0} / 6",
+  "@nativeText4e84401b9042": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTexte1506406a5bd": "Device",
+  "nativeText6a0ae77f8d9c": "Capture",
+  "nativeText275a3a6a92e5": "Frames",
+  "nativeText2af437d328db": "Analysis",
+  "nativeTextbb7ef73495dd": "Result",
+  "nativeText9e1811e6e6ec": "Demo / Sample data · No photos or AI. Switching members or restarting discards the unsaved draft. Coverage is not a diagnosis.",
+  "nativeText73803c918b43": "Saving failed; the draft is kept. Damaged history was not overwritten. Check storage and retry.",
+  "nativeTextc76616ef48cb": "This member has no detection draft. Complete the six demo steps first. Unknown does not mean zero.",
+  "nativeTextbd9f7978a51d": "Tooth distribution · Demo",
+  "nativeText3f829e67b83c": "Detection summary",
+  "nativeTextea98c6954bbb": "Saved to the local archive",
+  "nativeText5d22d3bcb03c": "Unsaved draft",
+  "nativeTextd1b9fbd7e262": "Mean coverage parameter of observed positions",
+  "nativeText649bc2e7fd01": "Observed {p0} / {p1} positions; unknown {p2}",
+  "@nativeText649bc2e7fd01": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText6bdb4435095e": "Saving…",
+  "nativeText471dbd37585d": "View tooth details",
+  "nativeText8c9cc4450397": "Demo / Sample data · Unsaved drafts do not enter history or trends. The model is for teaching; coverage is not measured surface area or a diagnosis.",
+  "nativeText427b523b41ea": "Reading local demo records…",
+  "nativeText7155b389f1e6": "Local records could not be read. An error is not a zero-plaque result.",
+  "nativeText1133d6759e10": "Retry reading",
+  "nativeText574e39cab33f": "This record’s dentition is unverified. An empty teaching model is shown; the record is not sent to the model. Original values remain below.",
+  "nativeTextfabc845ca065": "Primary teaching illustration at about age three: 20 primary teeth. Mixed dentition is unsupported. This does not represent an individual’s teeth.",
+  "nativeTextc2a45fa93e3c": "Some historical records have unverified dentition and are not sent to the model.",
+  "nativeTextfda2fe18c5f9": "No data matches this dentition or record. Other dentition records are kept without renumbering or zero filling.",
+  "nativeText0e4568e534de": "Dental care summary",
+  "nativeTextd506c8d3558f": "Mean coverage parameter of observed positions",
+  "nativeTextaa4fa71dcdf5": "{p0} observed positions · Complete dentition unverified",
+  "@nativeTextaa4fa71dcdf5": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText3c68d690eba0": "Observed {p0} / {p1} positions",
+  "@nativeText3c68d690eba0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText96ee78ce2ac9": "{p0} demo-positive positions; complete unknown count is not inferred",
+  "@nativeText96ee78ce2ac9": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextbc66e6a19432": "{p0} demo-positive positions · {p1} untested positions",
+  "@nativeTextbc66e6a19432": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextdef2ea02d273": "Coverage parameters are simulated, not a diagnosis of caries or periodontal disease. Unknown and observed 0% are separate; model colors cannot determine numeric values.",
+  "nativeText73e3eeb6e9ee": "Original values · Dentition unverified",
+  "nativeTextfef975d63fdf": "Procedural teaching model, not a personal scan. Magenta #a32178 patches simulate plaque on crowns; even 100% can retain white tips. The parameter is not real surface area.",
+  "nativeText057088340ecb": "FDI {p0} · Tooth details",
+  "@nativeText057088340ecb": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText144f97adbe53": "Demo plaque present",
+  "nativeText11bae0cd4c7d": "Demo coverage parameter for this position",
+  "nativeTextbbecad8a1a3a": "Values belong to the current member and record. Untested does not mean zero or healthy. This is not medical diagnosis.",
+  "nativeTexte4b623175064": "Capture saved · Demo",
+  "nativeTextb89089c3d6aa": "Saved in local app storage, linked to this member and record.",
+  "nativeText802d8859c6ff": "Capture could not be saved",
+  "nativeTextf1a11d59289f": "Storage is unavailable or full. Saving has not been confirmed; retry.",
+  "nativeTexte435180af20d": "Saved model captures",
+  "nativeText829267ec798d": "This member and record have no saved captures yet.",
+  "nativeText6aa27f14bff1": "Could not read data",
+  "nativeTextf6a3810d1957": "Local captures could not be read. Check storage and retry.",
+  "nativeText1ba6b9f7a8d5": "The record contains positions unsupported by this model. They were not sent as zero.",
+  "nativeText796a53389700": "Demo / Sample data · {p0} · Drag the model to rotate and pinch to zoom; scroll outside it. Clear affects the view only; reloading restores saved records.",
+  "@nativeText796a53389700": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText2c706d6a3f7b": "This is a 2D template of 20 primary positions, not a child’s real 3D dentition. The 32-permanent-tooth model is not presented as primary teeth.",
+  "nativeTextebf787368532": "Tooth {p0}",
+  "@nativeTextebf787368532": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText965c659c9543": "Care buddy: no demo detection records yet.",
+  "nativeText667e9fd5b078": "Care buddy: the highest demo parameter is {p0}. Let’s look at the highlighted positions. Bands do not represent clinical severity.",
+  "@nativeText667e9fd5b078": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextcc339931c2b3": "{p0}, let your smile start today",
+  "@nativeTextcc339931c2b3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText7345c9b59710": "{p0} · Local demo data",
+  "@nativeText7345c9b59710": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTexta04289bdb61e": "{p0} / 2 times",
+  "@nativeTexta04289bdb61e": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText1714be773bc6": "Goal: twice · Demo",
+  "nativeText864675cf2035": "Twice daily · Blank means no record",
+  "nativeText0ab0e74b8d44": "{p0} / {p1} positions observed\n{p2}",
+  "@nativeText0ab0e74b8d44": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText95f9006c3ca3": "Choose a demo mode",
+  "nativeText7d245f59c7eb": "☀ Morning    {p0}",
+  "@nativeText7d245f59c7eb": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextf64a4a15fb96": "☾ Evening    Not recorded yet",
+  "nativeTexte42579208480": "All records",
+  "nativeText519d3ce7420d": "58 days",
+  "nativeText47ea31e020b5": "Remaining example period · 32 days used",
+  "nativeText2d9e5c0107ee": "Manage device",
+  "nativeTextac4f5930ccbd": "V6 · Concept model",
+  "nativeText88a3d894c833": "The child version calls setAge(3), selects primary teeth, and adapts gums and plaque visualization. This app adds dentition selection, record isolation, and an interaction bridge.",
+  "nativeTextbae3bfd48320": "DentalVista / Three.js full licenses",
+  "nativeText23da53a48395": "The license could not be read. Reopen it; missing text has not been presented as complete.",
+  "nativeText6f6ef5650ea3": "Reading offline licenses…",
+  "nativeTexte2600434da36": "Local model initialization timed out; retry.",
+  "nativeTextb8b9e40f8e41": "This system WebView lacks the JavaScript or WebGL2 features needed by the model. Update Android System WebView and retry; tooth values remain available below.",
+  "nativeText0cbbad9eed8c": "The local model could not start: {p0}",
+  "@nativeText0cbbad9eed8c": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextf2dca15a0608": "Model data could not be restored. Retry; unsupported positions were not treated as zero.",
+  "nativeTextd4ae4c89dc79": "This platform has no WebView implementation. Use the Android app or Flutter Web for the local 3D model.",
+  "nativeTextbb878215354e": "Initializing the local 3D model…",
+  "nativeText71d6d3149ae2": "{p0} teaching model",
+  "@nativeText71d6d3149ae2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText819da34da3d1": "Real toothbrush GLB model",
+  "nativeTextc63d6e9f3ca9": "Local model loading failed: {p0}",
+  "@nativeTextc63d6e9f3ca9": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText78a53ce83c66": "{p0} · Age {p1} · {p2}",
+  "@nativeText78a53ce83c66": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTexteb2d755afe43": "AI Tooth Care Elf V6 · Simulated connection",
+  "nativeText11dad921781a": "Report layout preview",
+  "nativeTextbddce9b5ae59": "简体中文",
+  "nativeTextbab1b19973cd": "English",
+  "nativeText70ee1fd2b9dd": "About this demo",
+  "nativeTextb761e98bb9e7": "About AI Tooth Care Elf",
+  "nativeTextbcf8d0459a18": "Stage 6 demo {p0} ({p1}), based on HTML {p2}. Sign-in, device, records, detection, and assistant are simulated. Only the local 3D model uses WebView; pages and navigation are native Flutter.",
+  "@nativeTextbcf8d0459a18": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText2d6d1145e673": "Third-party licenses",
+  "nativeTextc38aeb196941": "Return to demo sign-in",
+  "nativeText1f2cd39e3358": "Age {p0} · {p1}",
+  "@nativeText1f2cd39e3358": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText0d1b7cc25885": "No demo detection records yet",
+  "nativeText6788aa13f6ca": "Separate preset demo records",
+  "nativeText0f2de34ddef8": "Records are separate by member, position, and time. Switching never brings another member’s data into this view.",
+  "nativeTextb88a3404706f": "Add family member · Form demo",
+  "nativeTexta566c109f4be": "This form is a preview. Submitting does not add or save a member.",
+  "nativeText5ad6e920549f": "Enter a name",
+  "nativeText5ea301aced72": "Demo submission feedback",
+  "nativeText6e04e58aa3da": "Form validated; no real member was added.",
+  "nativeTextc540895a21b4": "Choose your interface language",
+  "nativeTextc305365a97ef": "Switching language keeps members, devices, history, and session chats. Reports can use their own language.",
+  "nativeText262150836f0a": "Language",
+  "nativeTextab6a52aa984a": "Language saved; member, device, and records are kept.",
+  "nativeTextc9fece1f9489": "Keep your care device close",
+  "nativeText3c63accc70ab": "Device name, connection, battery, and brush-head cycle are simulated",
+  "nativeText89c782dede72": "AI Tooth Care Elf V6",
+  "nativeTexte1e28fb7b645": "Simulate disconnect",
+  "nativeText4816b5feb170": "Back to devices",
+  "nativeText30c4a68f54e7": "Device details",
+  "nativeText58f3b914ff55": "Find demo device",
+  "nativeTexte0eb0e0a6fcb": "Bluetooth was not scanned. V6-Demo is a fixed demo device.",
+  "nativeTextcf243b13b6ee": "90-day example cycle · 32 days used",
+  "nativeText342aa3bcf997": "Mark replaced · Demo",
+  "nativeText48654bca4926": "Replacement feedback",
+  "nativeTextb77c1847599c": "Demo feedback shown. The fixed example cycle is unchanged; no real replacement record was saved.",
+  "nativeText2dafa7e4aad3": "Model: V6 · Concept model",
+  "nativeText7404cd4ff2d8": "Device ID: V6-Demo",
+  "nativeTextbdbd1c6edced": "Firmware: Demo 1.0",
+  "nativeText921c46b2b7bf": "No real Bluetooth connection or hardware state.",
+  "nativeText2e61ede43cc4": "Device UI demo only. The original toothbrush GLB is a concept product, with no clinical or production claims.",
+  "nativeText34265d9a5a4e": "Care for every smile",
+  "nativeTextf800a0d80799": "Everyday care demo only\nNot for medical diagnosis",
+  "nativeText6d1de69c17c7": "Toothbrush battery {p0}%, Demo / Sample data",
+  "@nativeText6d1de69c17c7": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeText3fd47edce45b": "Close",
+  "nativeTextbd2c427bd7f6": "A trend needs two valid observation dates. Missing dates and entirely unknown records are not filled with zero.",
+  "nativeText4ec37c86ef1a": "Daily mean coverage parameter, 0–100%. Missing dates remain gaps.",
+  "nativeText2b7f4d508f65": "No positive observations in this period. Unknown does not mean zero.",
+  "nativeTextdcb02f1de0fc": "FDI {p0} · {p1} · Positive in {p2}/{p3} observations · {p4}%",
+  "@nativeTextdcb02f1de0fc": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeTextf1085de80ca5": "Frequency = positive / observed. Unknown positions are excluded. This is not disease risk.",
+  "nativeTextb7b46922bb9a": "Daily tooth-observation proportions; repeated detections count separately. Low ≤12%, medium ≤24%, high >24% are demo bands, not clinical severity.",
+  "nativeText940e9deba922": "Demo trend: {p0}",
+  "@nativeText940e9deba922": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "preferenceFailure": "Language preference could not be saved; the current switch still applies.",
+  "languageLoading": "Reading language preference…",
+  "nativeStageLabel": "Stage 6 · Local Mock demo",
+  "nativeAbout": "Stage 6 native demo. Sign-in, device connection, detection, and assistant replies are simulated; only models use WebView.",
+  "dismissSelection": "Dismiss options",
+  "emptySelection": "Choose an option",
+  "nativeExtra6e6d6ddbb7c1": "Member",
+  "nativeExtra4fe106e78d8c": "Report period",
+  "nativeExtra1ea63aebd76e": "Records / valid records",
+  "nativeExtra9ee831fcb82d": "Age",
+  "nativeExtra98fbeef2b1fc": "Generated / timezone",
+  "nativeExtra5a7339ebda62": "No device record",
+  "nativeExtra1606e41cc4cf": "Plaque coverage parameter mean",
+  "nativeExtrab228f6acf45a": "Latest record",
+  "nativeExtra5965f3966044": "Legacy device unrecorded",
+  "nativeExtrafe349c38c30e": "Unobserved FDI",
+  "nativeExtra2c8119465116": "None (all observed in this record)",
+  "nativeExtra8cf6aff51b6e": "; dentition unknown, full inventory unconfirmed",
+  "nativeExtra04bc5fac6219": "Drag the model to rotate and pinch to zoom; scroll outside it. Clear changes the view only; reload restores saved records.",
+  "nativeExtra4a80946918c3": "07:25 · Done",
+  "nativeExtra341df7673348": "FDI {p0} · {p1}",
+  "@nativeExtra341df7673348": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtra5b039eebb5c9": "Dental model initialization failed: {p0}",
+  "@nativeExtra5b039eebb5c9": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtra822144bb4c4f": "The model action failed; reload and retry.",
+  "nativeExtraa421222c4d22": "{p0} · Teaching view chosen by age",
+  "@nativeExtraa421222c4d22": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtrab6ea3876b306": "{p0} · Original recorded dentition",
+  "@nativeExtrab6ea3876b306": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtra48e6abd06b10": "{p0} · Mean of observed positions",
+  "@nativeExtra48e6abd06b10": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtraac52d31dcfcc": "Legacy device unrecorded",
+  "nativeExtra75d1a28582b8": "{p0} · No draft yet",
+  "@nativeExtra75d1a28582b8": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeExtra2a7e885ab71d": "· Current"
 }

@@ -5,6 +5,7 @@ import 'package:ai_tooth_protection_elf/l10n/app_localizations.dart';
 
 import 'app_router.dart';
 import 'app_theme.dart';
+import '../data/mock_repository.dart';
 
 class ToothElfApp extends StatelessWidget {
   const ToothElfApp({super.key});
@@ -21,10 +22,12 @@ class _AppView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final language = ref.watch(languageProvider);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'AI 护牙精灵',
-      theme: AppTheme.light,
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+      locale: Locale(language),
+      theme: AppTheme.forLanguage(language),
       routerConfig: router,
       localizationsDelegates: const [
         AppLocalizations.delegate,

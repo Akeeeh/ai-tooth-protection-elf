@@ -1,3 +1,217 @@
+# 当前GitHub交付 · project_v1.19 / stage6_v2.0
+
+2026-12-17 22:20:05 +08:00。用户明确要求把最新版文件部署到其GitHub，授权本轮提交/推送main并创建新私有Demo Release stage6_v2.0；历史“不自动推送/未更新远端”仅描述当时状态，不限制本次明确授权。目标Akeeeh/ai-tooth-protection-elf保持private。改前archive/project_v1.18/共601份SHA回读一致，历史档/Stage7附件不覆盖。
+
+本轮发布范围：当前HTMLstage6_v1.4、Flutterstage6_v2.0/App0.6.0+20源码/锁文件/测试/资源/许可/交接，及Release APK、完整源码与证据ZIP、SHA256和PACKAGE_VERIFICATION.json。README提供新版下载入口；新增仓库内打开护牙精灵.cmd及tools/open-preview.ps1，解压可启动本地服务。不是公网网站或商店发布。SDK/依赖缓存、archive/output大目录、机器配置和签名私钥不进入Git。
+
+业务代码与冻结APK不重建，本轮不重跑功能测试；沿用12月15日57 Flutter/3定向/19实际FlutterWeb/75页PDF/18APK资产证据，12月17日路径/依赖/访问核对另见上一节。手机安装/升级/性能/键盘/打印分享仍待验收。远端提交及附件哈希最终核验见output/github/stage6_v2.0/，发布过程成功后以GitHub实际记录为准。完成发布与核验后停止，不开发下一阶段。
+
+---
+
+# 当前完整交接 · project_v1.18 · Stage6原生交付后文档更新
+
+最后更新：**2026-12-17 22:13:17 +08:00**。项目目标：用HTML原型和Flutter实现智能牙刷场景的家庭口腔护理演示，串联真实可交互3D、模拟刷牙/检测、本地档案/趋势/PDF及Mock助手。当前业务 **stage6_v2.0 / App0.6.0+20**，HTML **stage6_v1.4**。本轮只核对事实、增量更新交接，不新增业务、不构建新APK、不进入下一阶段。以下本节为当前状态；其后历史记录中的“待HTML确认/未迁移/正式l10n仅4项”等仅代表当时版本。
+
+## 1. 基线与本轮范围
+
+更新前完整冻结 **archive/stage6_v2.0/**，599份文件逐项复制回读SHA256一致，含报告源码、新字体/许可、现有交付及近期证据，清单ARCHIVE_MANIFEST.md/SHA256SUMS.txt。此前project_v1.17完整496份基线和不完整project_v1.16均保留，本轮不覆写历史。证据 **output/handoff-20261217/evidence.json**。本轮同步工程与工作区两份PROJECT_CONTEXT.md，历史字节完整保留；下一次改动前冻结含本节的新基线，勿复用旧目录。
+
+## 2. 工具链及实际锁依赖
+
+本机Flutter **3.24.5 stable**（revision dec2ee5c1f98f8e84a7d5380c05eb8a3d0a81668）、Dart **3.5.4**；SDK路径output/toolchain/flutter-sdk-3.24.5/flutter/。本轮实际运行dart.exe --version确认3.5.4；读取SDK版本文件，不下载或升级工具链。pubspec约束与实际版本分开：下表来自当前pubspec.lock，完整66项（含传递/SDK包）见evidence.json。SDK包版本0.0.0为lock记录，不代表Flutter版本0。
+
+| 直接依赖/开发依赖 | 实际锁版本 |
+| --- | --- |
+| fl_chart | 0.69.2 |
+| flutter | 0.0.0 |
+| flutter_lints | 4.0.0 |
+| flutter_localizations | 0.0.0 |
+| flutter_riverpod | 2.6.1 |
+| flutter_test | 0.0.0 |
+| go_router | 14.8.1 |
+| intl | 0.19.0 |
+| path_provider | 2.1.3 |
+| path_provider_android | 2.2.1 |
+| pdf | 3.11.1 |
+| printing | 5.13.4 |
+| webview_flutter | 4.8.0 |
+| webview_flutter_android | 3.16.4 |
+| webview_flutter_platform_interface | 2.10.0 |
+
+Android最终构建使用本机JDK17.0.21.1+2、Android SDK D:/AndroidStudio/SDK和既有离线Gradle缓存；不改变全局Java设置。
+
+## 3. HTML、Design System和用户确认
+
+状态：**已确认**。工程绝对目录 **F:/GPTworkplace/re_develop_app/ai_tooth_protection_elf/design_preview/**，入口index.html，Design System为DESIGN_SYSTEM.md，字体唯一源typography.css；共享care-select.js/ui-refinements.css负责圆角选择菜单。用户已明确“我已确认当前网页原型可行，请你把这些调整迁移到APK”，该授权覆盖此前暂不迁移的停止点。
+
+已确认鼠尾草绿/白卡/圆角/字体阶梯、中英界面/Mock助手、顶部桌面16px/手机12px留白、四个操作图标及复位原路径实心、柔和菜单、删除三句指定成人/首页文案，儿童教学说明保留。Flutter已用CareTokens、Pressable、CareSelect和离线NotoSansSC/NotoSerif落地。
+
+电脑 **1440×900**、手机 **390×844**：12月15日HTMLv1.4定向中英首页/健康8组通过，复位与儿童说明检查通过（docs/verification/stage6_v1.4/summary.json）；更早v1.3专项49+回归197覆盖菜单/助手/17页、多尺寸。Stage6原生实际Flutter Web19项包括1440×900/390×844及360–430、短屏/横屏，模型与成员/语言隔离通过；17路由×5尺寸的Flutter组件测试通过。**这些是对应日期的开发证据，本轮没有重新进行视觉或浏览器功能验收。**
+
+Stage1A-2逐页开发复核在docs/ui_visual_review.md，13组涵盖17路由：欢迎登录、首页、健康/牙位、档案趋势、设备、刷牙检测结果、助手、个人家庭设置、报告。原记录有320/320等历史断言；当前已获整体网页/Design System确认，但没有本轮17页逐一用户签收表，不将历史开发通过冒称当前逐页/真机签收。待确认：新APK手机视觉、键盘/触控/读屏、覆盖升级与性能及系统打印分享。
+
+## 4. Stage0–7真实状态
+
+| 阶段 | 真实完成状态与边界 |
+| --- | --- |
+| Stage0 | Android/Web Flutter骨架、路由、Riverpod、gen-l10n已有，已构建开发APK。 |
+| Stage1A-1 | 17页HTML及桌面/手机/并排预览完成；当前原型已获用户确认。 |
+| Stage1A-2 | Design System、排版/动效与后续图标/菜单修订完成；用户已整体确认当前网页并授权原生迁移。历史逐页开发复核保留，未取得独立17页逐项用户签字，也未取得真机视觉签收。 |
+| Stage1B | 17条原生路由、组件/Mock仓储和局部模型组件已实现；当前APK0.6.0+20。 |
+| Stage2 | 固定三成员、模拟设备/连接和表单入口已有；成员完整CRUD、分配/真实绑定未完成。 |
+| Stage3A–3D | 原模型/API/许可与局部Bridge、真实牙刷GLB/底座、合批/兼容、成人32恒牙与独立20乳牙、重载/截图/记录隔离已开发验证；真机性能矩阵待验收。 |
+| Stage4 | 原生与HTML计时→六步Mock→结果草稿→显式保存→档案闭环完成开发验证，无真实采集或识别。 |
+| Stage5 | 档案/7、30、90天趋势、Dart pdf+printing和三视角报告完成，手机系统打印/分享待验收。 |
+| Stage6 | HTMLstage6_v1.4已确认；独立Dart异步Mock助手、821对正式gen-l10n、语言偏好/字体及UI反馈已迁移并交付。真实AI未接入。 |
+| Stage7 | 历史stage7_v1.0整合回归/私有仓库备份与冻结Demo附件已交付；当时原生仍Stage5，不含当前Stage6。未重做当前版本全量Stage7、生产发布/完整真机矩阵/临床验收。 |
+
+Stage1A-1/1A-2原型与Design System已完成实现且当前已获用户确认，因此既有迁移有明确授权；此事实不授权后续新的业务阶段。
+
+## 5. 页面、路由与关键文件
+
+实际17路由：/welcome、/login、/home、/health、/record/:id、/archive、/trends、/report、/devices、/device、/profile、/family、/language、/brushing、/scan、/result、/assistant。/为重定向，牙位详情是弹层，不计额外页面。入口lib/main.dart、lib/app/app.dart、lib/app/app_router.dart、lib/ui/app_shell.dart；welcome/login→auth/auth_pages.dart；home→home/home_page.dart；health/record→health/health_page.dart；archive/trends→archive/archive_pages.dart；report→archive/report_page.dart、report_pdf.dart、report_model_views.dart；设备/我的/家庭/语言→settings/settings_pages.dart；刷牙/检测/结果→flows/flow_pages.dart；assistant→assistant/assistant_page.dart（路径均相对lib/features/）。
+
+最近原生关键改动：assistant_service.dart/assistant_controller.dart独立异步服务和成员会话；data/locale_preferences.dart独立偏好；l10n/app_zh.arb/app_en.arb及生成类、care_localizations.dart/localized_text.dart/phrase_catalog.dart；ui/care_select.dart/language_toggle.dart/member_switch.dart及app_theme.dart；assets/web/dental/care-bridge.js增加已有英文牙名透传。tools/generate-l10n-catalog.cjs验证语义资源，正式gen-l10n已执行。原始两牙齿HTML、GLB/SVG路径保留；只模型区域由ModelSurface/DentalModelWebView承载，不用整网页包装原生UI。
+
+## 6. 数据模型与状态关系
+
+lib/data/models.dart：Dentition{permanent,primary}、ObservationState{unobserved,observed}、DemoPlaqueBand{unknown,none,low,medium,high}；分档wire为unknown/none/mild/moderate/severe，0零值、(0,12]低、(12,24]中、>24高均仅演示。FamilyMember含id/name/role/age/dentition/done/weekly；modelDentition按age<12乳牙、>=12恒牙教学展示，历史牙列不改。DetectionRecord含id/memberId/time/dentition?/deviceId?/mode?/isDemo/Map<int,double?> teeth，派生observation、coverageRate、severity、inventory/toothStates等JSON字段。业务0–100，桥接边界仅除100一次；null/缺失为未观测，不入均值，已观测0有效且入均值。未知牙列旧记录不按当前年龄补写。
+
+CareRepository.load/save→MockCareRepository→DemoStore；写schema3，兼容读1/2/3。Native私有stage1b_demo_records.json，Flutter Web键stage1b_demo_records，保存串行/同ID幂等，坏数据不覆盖。repositoryProvider→recordsProvider→memberRecordsProvider；memberIdProvider→memberProvider。connected/brushMode/archiveRange/clock独立；scanDraftProvider/DemoScanSession锁定成员，切成员或重启取消旧回调，只有显式保存入档。RecordAnalysis共用档案/趋势/报告，本地日历7/30/90天、未来排除、缺测不补零/不连线，阳性频率只按有效观测分母。
+
+languageProvider独立LanguageController，键stage6_language_v1；异步读有revision防覆盖、串行写，失败提示，不重建Repository/成员/设备/模式/检测草稿。assistantProvider为常驻控制器，按memberId隔离内存会话/草稿、取消+generation拒绝迟到结果、错误原上下文重试、最多80消息；模板key/args随语言重绘，用户原文不变，App进程结束不保留。成人/儿童语言阈值<18与模型<12用途不同。原旧同步ChatController已移除。
+
+HTML仓储另为tooth_elf_stage4_demo_records_v1/schema1，语言tooth_elf_language_v1，不与Flutter Web/Native互导。HTML模型截图会话最多12份，刷新清除；Native DentalCaptureRepository私有stage3c_dental_captures保存memberId/dentition/recordId/detectedAt/capturedAt/png/demo最多12份。报告三图为临时产物，不写检测或截图仓库。
+
+## 7. 真实/Mock/预留接口
+
+真实运行：本地网格/WebGL/GLB交互、计时、本地JSON保存与PNG/PDF生成。固定三位演示成员林沐22/悠悠6/陈宇28，前两位各6条初始记录、陈宇空；原历史日期2026-12-03不挪到今天。登录、连接/电量86%、刷头天数、六步采集/分析动画、菌斑参数、全部助手回复为Demo，无真实账户/BLE/相机/识别/云/LLM。AssistantService.reply与CareRepository/ModelController是可替换边界，不代表服务已接通；Mock为本地延时/模板，无实时AI推理。症状/用药只给边界，常驻“仅供参考，不替代专业牙医检查”。
+
+报告客观列演示记录/范围/时间/设备或未记录/均值/趋势/FDI/未知，非诊断。Dart pdf生成、printing提供预览/系统入口；HTML使用浏览器打印。三图按范围最新记录自身牙列和值、正前0°及模型左右±60°、960×720、ready/匹配后同步capture；空记录/未知牙列不伪造图，教学插图不能替代可操作3D或个体扫描。
+
+## 8. 资源绝对路径、维护、Bridge与限制
+
+牙齿资源根已提供：**F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/**。原成人主入口 **F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/牙齿牙龈_精简交互预览.html**；Flutter资产副本 **F:/GPTworkplace/re_develop_app/ai_tooth_protection_elf/assets/web/dental/牙齿牙龈_精简交互预览.html**。独立乳牙入口同目录牙齿乳牙_精简交互预览.html及对应assets副本。本轮实际可读检查结果：16/16，逐项结果见evidence.json；失败路径无，不是猜测路径。
+
+DentalVista源码维护根 **F:/WorkBuddy_workplace/AI_smart_toothbrush/智能牙刷牙齿模型搜集/DentalVista/**，lite.js/lite.html/lite.css与vite.lite.config.js维护成人；lite-child.js/html/css及独立构建配置维护儿童。本轮不修改原目录、不构建上游。后续改功能需先复制受控维护副本并冻结，Vite构建dist-lite/或儿童产物，再按实际script/link引用内联；当前无已验证自动内联流水线，不直接压缩单文件当主要维护源码。运行不依赖其node_modules/完整版dist/线上站点。
+
+插件为webview_flutter4.8.0、Android3.16.4、platform_interface2.10.0；Bridge维护assets/web/dental/care-bridge.js及lib/features/models/model_bridge.dart，Native JS channel CareBridge。必须等window.__lite.ready===true再写值/安装事件，支持已开发验证的FDI选牙/英文名、plaque.setFDI/getFDI/clearAll、区域/张口、精确复位、同步PNG capture、成员/记录恢复与resize；自有适配层保存unknown快照，不能把默认颜色当观测0。完整调用契约见源码与历史3D报告，浏览器结果不等于Android系统WebView实机通过。
+
+成人单文件32恒牙，乳牙隐藏；儿童使用另一份独立20乳牙教学模型，不能把“乳牙隐藏”扩张为全项目无乳牙。仅按年龄教学策略，无混合牙列或个体扫描。菌斑Shader视觉模拟，不是实测牙面面积/疾病，模型本体不持久化业务数据；记录由Repository管理，加载后重放。可选原生引擎备选DentalVista/blender/dentalvista.glb历史解析10,475,180bytes/174节点/138mesh、32恒牙/0乳牙，需过滤其他结构；缺Shader/区域/张口/UI交互，不等价替代当前WebView，未实施原生引擎迁移。
+
+DentalVista MIT全文与Copyright(c)2026 FreedomAI 自由动脉 / FreedomIntelligence及教学/非临床限制保留，assets/licenses/DentalVista-LICENSE.txt与third_party_licenses/副本保留；Three.js与NotoSansSC/NotoSerif OFL打包，main.dart LicenseRegistry注册。原单文件历史缺可检索内联版权与“完整配套许可已随包”分别记录，不声称新增了内联声明。
+
+牙刷原始来源 **E:/工作 temp/teeth/AI护牙精灵-模型离线网站/AI护牙精灵-V6离线网站/**，本轮核对index.html、viewer.html、source/model.js、docs/Three.js-LICENSE.txt、models/assembled.glb可读性。原GLB及assets/models/toothbrush/assembled.glb为80,987,496bytes；运行副本assembled-runtime.glb为52,069,388bytes，历史验证57primitives/1,538,360三角形，并非原件同字节。本轮源/副本哈希比对见evidence.json：牙齿牙龈_精简交互预览.html=一致；牙齿乳牙_精简交互预览.html=一致；牙刷原GLB=一致；MIT=一致。首页/设备是真实牙刷GLB，健康/结果是真实牙齿WebGL，不以图/视频伪装3D。牙刷公开分发授权仍待核实，DentalVista MIT不覆盖牙刷。
+
+## 9. 3D、测试命令与证据日期
+
+12月15日原生迁移实际结果（不是12月17日重新测试）：57项Flutter通过；最后复位颜色/按钮字号微调后3项定向通过；Dart analyze无问题；实际Flutter Web19项（真实牙刷57批次、儿童20/成人32、各自记录/null/0、语言与成员隔离、多尺寸）通过；五份DartPDF6/6/5/56/2页共75页，全页渲染/字体/文本/三图/边界/分页通过，英文界面中文残留0；最终Web/Release构建成功，18APK资产SHA/双字体登记/v1-v2签名/旧证书一致。
+
+当时命令：本地dart.exe配flutter_tools.snapshot --suppress-analytics --no-version-check gen-l10n、test、build web --web-renderer html --no-pub；dart analyze lib test；Playwright CLI run-code --filename tools/verify-stage6-native-browser.js；JDK17下android/gradlew.bat --offline --no-daemon -I ../output/stage3C_v1.2/local-maven.gradle -Ptarget=lib/main.dart -Ptarget-platform=android-arm,android-arm64,android-x64 assembleRelease；tools/verify-stage6-native-apk.ps1；MinerU本地Python执行output/stage6_v2.0/verify-pdf.py。具体最终日志analyze-delivery.log、test-acceptance.log、toolbar-test.log、browser-acceptance.json、pdf-final.log、build-release-final.log、apk-integrity.json均在output/stage6_v2.0，正式摘要docs/verification/stage6_v2.0/summary.json。PDF用了此前真实模型PNG测试夹具，不冒称本轮手机新采集。
+
+12月17日访问修复实际已执行：检查并恢复本机Node4222静态服务，新增工作区打开护牙精灵.cmd及local-access-20261217/open-preview.ps1（隐藏启动Node、探测服务、打开浏览器）；用Node http实际GET网页和APK，均200，APK哈希与冻结包相同，证据../local-access-20261217/access-check.json。本轮交接执行Get-Content/rg、dart.exe --version、读取pubspec.lock/SDK、fs.stat/readFile源文件可读性、SHA比对、完整archive复制回读、增量写入及历史字节检查。最初查找router.dart/care_record.dart/dental_repository.dart未找到，已核对实际app_router.dart/models.dart/mock_repository.dart；这些查找错误不是项目资源丢失。
+
+本轮未执行新Flutter test/analyze/build/gen-l10n、浏览器GPU/布局/截图、PDF生成/逐页复审、adb查询/安装/覆盖升级、手机系统打印/分享/实体打印、iOS/Safari/读屏/性能或临床测试。12月15日adb无设备仅当时结果，不能称今天已查询。
+
+## 10. 交付、已知问题和下一步条件
+
+本地冻结APK **F:/GPTworkplace/re_develop_app/ai_tooth_protection_elf/deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk**，53,871,664bytes，SHA256 **17fe18830f5b3b4be274e655bbf552845f5a7208ce2e73e29792d9c30cd80e78**；同包名/旧开发证书，versionCode20。Release模式开发验收包，非生产商店签名；真机安装/保数据升级未验证。
+
+预览http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.4#health ，下载http://127.0.0.1:4222/deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk 。仅本机地址，服务停止会不可访问；双击 **F:/GPTworkplace/re_develop_app/打开护牙精灵.cmd** 可恢复，不依赖聊天会话中的旧进程。不能给另一台手机直接使用127.0.0.1；可复制本地APK到手机。远端私有Stage7附件保持旧快照，本轮未提交/推送/发布。
+
+待解决：Mate70/HarmonyOS目标机加载/切页/手势/字体/性能与读屏；Android系统WebView重建、真实输入法、打印/分享；真实成员设备CRUD/硬件/摄像/识别/AI/云同步均未实现；牙刷分发权待核实；SDK/Pub位于output缓存，清理后需恢复。历史NDK/CupertinoIcons构建提示未阻止已生成包，原Three.js弃用警告不等于修复。原路径当前可读性以evidence.json逐项为准，不承诺外置盘永久可用。
+
+建议下一步优先在目标手机验证当前APK安装/覆盖升级及原数据、双语和成员隔离、真实3D/键盘、打印分享/性能，再按真实反馈修正。**HTML原型与Design System已由用户确认**，不需要重复索要已获授权；新的业务/硬件/AI集成或新阶段仍需明确范围。当前仅完成交接并停止，不自动进入下一阶段。
+
+
+---
+
+# 当前交接 · stage6_v2.0 / App 0.6.0+20 · 已确认网页原型的原生迁移
+
+更新时间：2026-12-15 19:28:35 +08:00。用户明确“我已确认当前网页原型可行，请你把这些调整迁移到APK”，本轮覆盖此前“暂不迁移/待HTML确认”的停止点。已将 **HTML stage6_v1.4 / Design System** 的 Stage6 Mock 助手、全站中英、字体和近期UI调整迁入原生 Flutter，并冻结新APK；不进入其他阶段，不自动提交/推送/发布。
+
+- 新包：**ai_tooth_protection_elf/deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk**（工程内省略前缀），**53,871,664 bytes**；App **0.6.0+20**，业务 **stage6_v2.0**，网页基线 **stage6_v1.4**。SHA256：**17FE18830F5B3B4BE274E655BBF552845F5A7208CE2E73E29792D9C30CD80E78**。与stage5_v2.3同包名/同证书，版本码19→20；未执行手机覆盖安装。
+- 修改前首次archive/project_v1.16/492份因.gitignore未锚定archive/而漏掉lib/features/archive/四份源码；发现后暂停后续改动，从project_v1.10恢复并与独立Stage7快照及本轮确定性转换逐字节核验，建立独立完整 **archive/project_v1.17/496份**，SHA回读一致。旧不完整档保留；.gitignore现为/archive/，报告源码已纳入可版本化范围。恢复证据见docs/verification/stage6_v2.0/archive-recovery.json。
+- 独立Dart AssistantService/Mock服务、可取消异步请求、成员会话与草稿、成人/儿童话术、加载/失败重试/清空确认、最多80条；原始输入保留，模板回复按语义key随语言重绘。未连接真实AI。语言风格<18，教学模型牙列<12，两者用途不同。
+- 正式gen-l10n **821对**中英资源绑定17条原生路由、表单/提醒/菜单/助手及Dart PDF；语言独立持久化stage6_language_v1，不重建Repository/成员/设备，不改变记录或未保存检测草稿。报告可单独选择语言。
+- 沿用CareTokens/Pressable/CareSelect：顶部桌面16/手机12留白；助手成员卡窄屏两列；四枚操作图标及复位原路径实心；圆角白色弹层/浅绿选中/44px选项/键盘与返回关闭。移除三句指定成人/首页文案，儿童说明保留。NotoSansSC正文与离线NotoSerif英文标题，字阶/辅助灰/1.5px线性导航迁移完成。新字体及许可登记在assets/licenses/THIRD_PARTY.md。
+- 原始牙齿HTML与GLB未改。只在自有care-bridge.js透传已有name.en；页面/导航/状态/PDF为原生，WebView仅模型区域。旧记录schema与null/0含义、历史日期、旧APK/Release不改。
+- 本轮 **57项Flutter测试**、末次图标/字号后 **3项定向测试**、Dart analyze无问题；实际Flutter Web **19项**含真实57批次GLB、20乳牙/32恒牙、成员记录/unknown/0与多尺寸；五份真实Dart PDF **75页**全页渲染/字体/三图/边界/分页通过，英文无界面中文残留；最终Release构建成功，18资产SHA及字体登记/签名/旧证书一致。完整范围与日志见docs/STAGE6_NATIVE.md及docs/verification/stage6_v2.0/summary.json。不得叠加历史测试数冒称本轮。
+
+当前adb无设备；**真机安装/覆盖升级、Android系统WebView与键盘/读屏、Mate70性能、系统打印分享仍待验收**。此为沿用开发证书的Release模式开发验收包，非商店生产签名。Mock/模拟菌斑不构成诊断，助手仅供参考。HTML工作台下载入口更新为本轮包（本机4222）；远端Stage7 ZIP/APK仍旧冻结快照，本轮未推送。交接后停止；下一次改前先完整冻结当前stage6_v2.0到新目录并核验，不覆盖project_v1.17或本次交付。
+
+---
+
+# 当前交接 · project_v1.16 / HTML stage6_v1.4 · 实心复位与文案精简
+
+更新时间：2026-12-15 17:11:51 +08:00。用户要求截图中的牙齿复位图标也改成实心，并去掉“成人恒牙 32 颗 · Demo”“恒牙示意 · 按年龄自动展示”“连接、电量与护理记录均为 Demo / 演示数据”三句页面文案。
+
+本轮仅HTML：typography.css把.dental-reset svg/path从通用线性规则排除，复用原SVG路径实心填充；app.js移除首页hero-foot说明，并在成人牙列时不生成指定的年龄展示标签及模型底部说明节点。儿童原有说明保留。index.html版本/资源缓存更新为 **stage6_v1.4**。不改模型、复位事件、业务数据或翻译资源；旧词条保留但页面不再引用对应成人/首页文案。
+
+修改前完整存档 **archive/project_v1.15/**，**474份**完整源码/配置/模型/许可/正式文档/冻结交付/近期验证与截图、工作区交接及Git元数据，逐项复制回读SHA256一致，清单ARCHIVE_MANIFEST.md/SHA256SUMS.txt。下一次编辑前冻结包含本节的当前 **project_v1.16** 到新目录，不复用旧标签。
+
+本轮定向浏览器检查：首页/牙齿健康×中英×1440×900/390×844共 **8组**，三句及其英文不再显示、无空成人说明节点、无横向溢出；复位SVG实际fill为深绿/stroke为none，点击后模型仍ready，儿童20乳牙教学说明仍显示。已查看中文手机健康页与电脑首页截图。无未捕获页面错误；JS语法/diff及最终文件完整性见 **docs/verification/stage6_v1.4/summary.json**。原始新证据output/stage6_v1.4/，截图output/playwright/stage6_v1.4/；没有重复跑上一版246项全回归，也没有Flutter/gen-l10n/PDF/APK/真机新验证。
+
+本机预览 **http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.4#health**，首页改#home，独立App页加&app=1；刷新旧页即可载入新资源。只监听本机，不是公网地址。Flutter/APK仍 **stage5_v2.3 / 0.5.3+19**；冻结Stage7 ZIP/APK与远端Release未更新，未提交/推送。当前HTML/Design System待视觉确认，用户“暂不迁移Flutter”继续有效，原生Stage6/真机验收仍未完成。交接更新后停止。
+
+---
+
+# 当前交接 · project_v1.15 / HTML stage6_v1.3 · 三处 UI 反馈
+
+更新时间：2026-12-14 21:49:28 +08:00。用户三张截图要求修正助手成员卡与顶部栏粘连、模型操作图标实心、展开选择列表风格。本轮只修改 HTML 原型，不迁移 Flutter；当前 **HTML stage6_v1.3 / 文档 project_v1.15**，Flutter仍 **stage5_v2.3 / App0.5.3+19**。当前HTML/Design System待用户视觉确认，未进入下一阶段。
+
+## 修改与追溯
+
+- 修改前完整冻结 **archive/project_v1.14/**，**429份**完整源码/必要配置/模型/许可/正式文档/现有交付/上轮证据和截图、工作区交接及Git元数据，逐项复制回读SHA256一致；清单 ARCHIVE_MANIFEST.md / SHA256SUMS.txt。历史存档/交付及外部原资源不改。下一轮修改前冻结包含本节的当前 **project_v1.15** 到新目录，不复用project_v1.14。
+- 顶部与滚动内容固定保留桌面16px/手机12px间隔；相应减少内容内边距，保留页面初始位置。桌面>1050px的助手成员卡在内容区内吸顶，完整保留卡片圆角并与顶部栏分开；窄屏仍为普通布局。间距规则限定screen，不改变打印页留白。
+- typography.css排除四枚 dental-action-icon 的统一空心覆盖，恢复原SVG的 fill:currentColor / stroke:none；原路径、22px图形、44px按钮、点击/长列滚动与PNG会话行为保留。普通导航图标及顶部复位的线性规则保留。
+- 新增共享 **care-select.js / ui-refinements.css**：日期、成员、模型范围、牙位、报告、弹窗、工作台等所有单选使用统一圆角白色菜单、柔影、浅绿选中底与勾选；标签和控件在窄屏整组换行。菜单支持上下翻转/滚动、44px行高、方向/Home/End/Enter/Esc/Tab/字符搜索、外点关闭、单菜单、禁用项与焦点恢复。保留隐藏原select的value/options/input/change契约，不新增业务数据或翻译词条；该组件脚本未加载时保留原生select。
+- app.js仅更新弹窗Tab候选过滤，跳过隐藏原select。index.html登记新脚本/样式并递增缓存版本，typography.css仍最后加载。用户原三图原字节副本在docs/feedback/stage6_v1.3/。
+
+## 本轮实际测试
+
+专项浏览器 **49/49**，现有助手/全站中英回归 **197/197**，合计 **246项**通过，无未捕获页面错误或外部API请求。覆盖1440×900、390×844、360×740、430×932、390×560、844×390；中英菜单边界/选项触控、值与语言保持、键盘/关闭/单次change、32牙位长列表/搜索、真实模型控制、独立报告语言/范围、弹窗焦点、工作台双预览及实际宽高联动。已查看关键桌面/手机菜单、滚动助手卡片与实心图标截图。
+
+源码JS语法与git diff --check通过。最终完整性另见 **docs/verification/stage6_v1.3/summary.json**；开发记录 **docs/STAGE6_UI_v1.3.md**；新原始证据 **output/stage6_v1.3/**，截图 **output/playwright/stage6_v1.3/**。197项回归中的牙位选择改为实际操作新菜单，未强制操作隐藏select。
+
+调试记录保留：前两次夹具使用Upper jaw旧预期/未完整重载导致初始90天而非30天；随后定位真实的自动滚入视口后菜单被scroll事件提前关闭问题，已改为跟随锚点定位，仅当控件离开可视区域才关闭。最终以ui-final2.json和assistant-regression.json为准，不引用中途通过数冒称完成。Three.js原弃用警告保留。
+
+## 预览、限制与停止点
+
+本机预览 **http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.3#assistant**；档案菜单改#archive，独立App页加&app=1。原v1.2页面需刷新或使用新链接。服务仅监听本机127.0.0.1，非公网/另一台手机网址；重启PREVIEW_PORT=4222后运行node design_preview/serve.cjs，默认端口仍4173。
+
+本轮未重新gen-l10n、生成PDF、构建APK或执行Flutter测试；550项资源与此前PDF数字为历史证据，不能当本轮新测。Flutter/原生模型资产/业务仓储/依赖与冻结APK/ZIP保持基线；未推送或更新Release。真机/系统键盘/WebView/打印分享/无障碍读屏实机尚未验收。Stage6原生助手和全站gen-l10n迁移仍待当前HTML/Design System明确确认及授权。全部检测与助手仍Demo、未知不等于0、模拟菌斑非诊断，助手仅供参考，不替代专业牙医检查。更新交接后停止。
+
+---
+
+# 当前交接 · project_v1.14 · Stage 6 HTML 复核 / stage6_v1.2
+
+更新时间：2026-12-14 21:18:15 +08:00。用户本轮重新指定 Stage 6 助手与国际化，并明确选择“先复核 HTML，暂不迁移 Flutter”。本轮已完成现有 HTML 开发侧复核与一处通知可读性修正；**HTML / Design System 仍待用户明确确认，原生 Stage 6 尚未完成**。
+
+当前工作区 HTML **stage6_v1.2**；Flutter **stage5_v2.3 / App 0.5.3+19**；交接文档 **project_v1.14**。冻结的 Stage7 ZIP 内仍为 stage6_v1.1，APK/Release 未更新；本轮未提交、推送或重新发布。
+
+修改前完整存档 **archive/project_v1.13/**：376 份完整源码/配置/模型/许可/正式文档/当前交付/关联测试输入、工作区交接及 Git 元数据，逐项复制回读 SHA256 一致。清单 ARCHIVE_MANIFEST.md / SHA256SUMS.txt。旧存档、交付、原资源未改；下次编辑前先冻结包含本节的当前 **project_v1.14** 到未占用目录，不复用 project_v1.13。
+
+## 本轮变更与验证
+
+- 截图发现深绿色语言切换/通知提示条被辅助灰字规则覆盖。仅将 typography.css 的 .toast 绑定已有 --text-on-dark 白字令牌，并更新 index.html 的 revision/资源缓存标签为 stage6_v1.2；未改字号、布局、聊天业务、词条、模型或依赖。
+- 本轮新执行：Mock 服务 **12/12**；主浏览器 **197/197**（17 页中英、1440×900 / 390×844 / 360×740 / 430×932，助手另含短屏/横屏）；补充流程 **14/14**；HTML 报告 **12/12**。覆盖加载、空输入、取消/重试、成人/儿童话术、常驻免责声明、成员隔离、原输入/草稿/设备/历史随语言保留、弹窗及检测流程；未见未捕获页面异常或外部 API 请求。
+- 通知修正后另查中英×电脑/手机 **4 组**实际白字及横向适配，补拍稳定后的成人界面、儿童英文 Mock 回复；已查看关键手机/电脑/通知/报告截图。不是用户视觉签收或全部页面人工逐项签收。
+- **550** 对 ARB 的 key/占位符一致；在独立 output/stage6-review-20261214/l10n_contract/ 实际执行 gen-l10n，生成 zh/en 三份 Dart 类，untranslated={}。正式 lib/l10n 仍为旧 4 项，未接原生全站国际化。
+- 本轮实际中英浏览器 PDF 各 **5 页**；中文 630894 bytes，英文 615900 bytes，含三张解码后的真实模型 PNG；报告单独选语言不改界面或历史。未进行全 PDF 逐页字体/边界审计，不是 Flutter pdf/printing 新验证或手机系统打印/分享验收。
+
+原始行为回归在 v1.1 上完成，其后只改通知字色与入口缓存标签；修正后仅执行相关视觉核验，未把旧日志重命名成新测试。完整新证据 **output/stage6-review-20261214/**，截图 **output/playwright/stage6-review-20261214/**，可移植摘要 **docs/verification/stage6_v1.2/summary.json**；当前说明 **docs/STAGE6.md**。
+
+## 预览与停止点
+
+本机服务已启动并返回 HTTP 200：**http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.2#assistant**。独立 App 页加 &app=1；工作台支持电脑/手机/并排。服务只监听本机，不是公网或另一台手机可访问的网址；重启可设置 PREVIEW_PORT=4222 后运行 node design_preview/serve.cjs。默认未设置端口时仍为4173。
+
+初次浏览器在沙盒内因 crashpad 启动失败；获准后使用隔离本机 Chrome 与同环境静态服务。初次 gen-l10n 受 AppData 遥测写入权限限制，改用本轮目录内进程级 APPDATA 并抑制分析后成功，未改系统设置。原有 Three.js 弃用警告保留。
+
+本轮不迁移 Flutter、不构建新 APK、不进入下一阶段。原生待办仍为独立 Dart AssistantService、异步成员会话与成人/儿童模板、全站 gen-l10n（页面/弹窗/通知/助手/Dart PDF）和保留状态的语言切换；只有用户明确确认当前 HTML 与 Design System 并授权后才能开展。真机 WebView/键盘/触控/性能/覆盖安装/系统打印分享仍未验收。全部助手与检测为 Demo；未知不等于0，模拟菌斑不是诊断，助手仅供参考、不替代专业牙医检查。当前资源路径可读取，原资源保持只读。更新交接后停止。
+
+---
+
 # 当前交接 · project_v1.13 · 首页两个下载直链
 
 更新时间：2026-12-14 20:45:04 +08:00。用户要求将GitHub首页HTML原型下载与APK下载分成明显入口，并反馈点击README本机地址无法打开。本轮仅调整下载说明/链接，不修改产品、模型、依赖或冻结Release。

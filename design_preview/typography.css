@@ -1,4 +1,4 @@
-/* stage6_v1.1 — the only source of type values. Keep this stylesheet last. */
+/* stage6_v1.4 — the only source of type values. Keep this stylesheet last. */
 :root {
   --font-zh: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-serif: Georgia, "Noto Serif", var(--font-zh);
@@ -219,7 +219,7 @@ small, .small, .muted, .section-caption, .page-heading p,
   line-height: var(--lh-body);
   fill: var(--text-secondary);
 }
-.btn.primary, button.primary, button.active:not(.nav-item) {
+.btn.primary, button.primary, button.active:not(.nav-item), .toast {
   color: var(--text-on-dark);
 }
 .field input, .field select, .filters select, .chat-form textarea,
@@ -229,9 +229,8 @@ small, .small, .muted, .section-caption, .page-heading p,
 [data-glass-theme="dark"] .text-btn { color: var(--text-on-dark); }
 .bottom-nav button.active { color: var(--deep); }
 
-/* Preserve SVG paths, but outline UI controls with the same pen. */
-.icon, .dental-action-icon, .dental-reset svg,
-.icon path, .dental-action-icon path, .dental-reset svg path {
+/* Outline navigation icons; keep the supplied dental action vectors solid. */
+.icon, .icon path {
   fill: none;
   stroke: currentColor;
   stroke-width: var(--icon-stroke);
@@ -239,6 +238,8 @@ small, .small, .muted, .section-caption, .page-heading p,
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.dental-action-icon, .dental-action-icon path,
+.dental-reset svg, .dental-reset svg path { fill:currentColor;stroke:none; }
 .icon, .dental-action-icon, .dental-reset svg { vertical-align: -0.125em; }
 
 /* Only the display tier changes on a compact screen. */

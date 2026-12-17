@@ -1,3 +1,9 @@
+# stage6_v2.0 · 2026-12-15 原生迁移补充
+
+本轮原始牙齿HTML、牙刷GLB及模型SVG字节保留；自有assets/web/dental/care-bridge.js只增透传模型原有name.en供原生英文牙名。新增assets/fonts/NotoSerif-Regular.ttf和assets/licenses/NotoSerif-OFL.txt用于离线英文标题，来源/哈希见assets/licenses/THIRD_PARTY.md。正式包18项资源哈希与双字体登记通过，详见[APK资源记录](verification/stage6_v2.0/apk-integrity.json)；实际Flutter Web模型检查不代表手机系统WebView验收。
+
+---
+
 # Stage7资产审计 · stage7_v1.0
 
 2026-12-14 13:26:30 +08:00。模型/查看器/Bridge/许可未修改；5组原资源/副本SHA一致，产品138份字节未改，详见../output/stage7_v1.0/source-audit.json。当前Flutter Web真实牙刷57批次、成人32恒牙/独立20乳牙、重载及成员隔离14项通过；HTML两模型单文件断网及FDI/重载通过。新Debug APK16项模型/图标/字体/许可包内SHA匹配、签名通过。此为桌面开发验证，Android真机未测。

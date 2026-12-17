@@ -8,7 +8,7 @@ class ResetVectorIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomPaint(
       size: const Size.square(28),
-      painter: _ResetVectorPainter(context.care.green));
+      painter: _ResetVectorPainter(context.care.deep));
 }
 
 class _ResetVectorPainter extends CustomPainter {

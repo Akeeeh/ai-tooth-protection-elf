@@ -7,6 +7,7 @@ class ToothSelection {
       {Dentition dentition = Dentition.permanent})
       : fdi = int.parse('${data['fdi']}'),
         nameZh = data['nameZh'] as String,
+        nameEn = data['nameEn'] as String? ?? 'FDI ${data['fdi']}',
         universal = data['universal'] as String,
         palmer = data['palmer'] as String {
     if (!dentition.inventory.contains(fdi)) {
@@ -14,7 +15,7 @@ class ToothSelection {
     }
   }
   final int fdi;
-  final String nameZh, universal, palmer;
+  final String nameZh, nameEn, universal, palmer;
 }
 
 class ModelCapture {

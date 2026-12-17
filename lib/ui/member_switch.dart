@@ -1,41 +1,31 @@
+import '../l10n/localized_text.dart';
+import '../ui/care_select.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/app_theme.dart';
 import '../data/mock_repository.dart';
 import '../data/models.dart';
-import 'care_icon.dart';
 
 class MemberSwitch extends ConsumerWidget {
   const MemberSwitch({super.key, required this.compact});
   final bool compact;
   @override
   Widget build(BuildContext context, WidgetRef ref) => SizedBox(
-      width: compact ? 86 : 91,
-      child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-        key: const ValueKey('member-switch'),
-        value: ref.watch(memberIdProvider),
-        isExpanded: true,
-        icon: CareIcon(CareGlyph.chevronDown,
-            size: compact ? 12 : 14, color: context.care.ink),
-        borderRadius: BorderRadius.circular(CareTokens.large),
-        dropdownColor: context.care.surface,
-        menuMaxHeight: 240,
-        selectedItemBuilder: (context) => [
-          for (final m in familyMembers)
-            _MemberLabel(member: m, compact: compact),
-        ],
-        items: [
-          for (final m in familyMembers)
-            DropdownMenuItem(
-                value: m.id,
-                child: Text(m.name,
-                    style: TextStyle(fontSize: 14, color: context.care.ink))),
-        ],
-        onChanged: (id) {
-          if (id != null) ref.read(memberIdProvider.notifier).state = id;
-        },
-      )));
+      width: compact ? 132 : 160,
+      child: CareSelect<String>(
+          key: const ValueKey('member-switch'),
+          value: ref.watch(memberIdProvider),
+          selectedItemBuilder: (context) => [
+                for (final m in familyMembers)
+                  _MemberLabel(member: m, compact: compact)
+              ],
+          items: [
+            for (final m in familyMembers)
+              DropdownMenuItem(value: m.id, child: CareText(m.name))
+          ],
+          onChanged: (id) {
+            if (id != null) ref.read(memberIdProvider.notifier).state = id;
+          }));
 }
 
 class _MemberLabel extends StatelessWidget {
@@ -52,19 +42,19 @@ class _MemberLabel extends StatelessWidget {
           alignment: Alignment.center,
           decoration:
               BoxDecoration(color: context.care.avatar, shape: BoxShape.circle),
-          child: Text(member.name.characters.last,
+          child: CareText(member.name.characters.last,
               style: TextStyle(
-                  fontSize: 12,
+                  fontSize: CareTokens.captionSize,
                   fontWeight: FontWeight.w600,
                   color: context.care.deep)),
         )),
         const SizedBox(width: 10),
         Expanded(
-            child: Text(member.name,
+            child: CareText(member.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: 12,
+                    fontSize: CareTokens.captionSize,
                     fontWeight: FontWeight.w500,
                     color: context.care.ink))),
       ]);

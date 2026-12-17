@@ -15,7 +15,7 @@ archives/
 deliveries/
 
 # Local version snapshots and reproducible tool/test caches.
-archive/
+/archive/
 output/
 .appdata/
 **/node_modules/

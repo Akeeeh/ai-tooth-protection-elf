@@ -1,3 +1,29 @@
+# 原生字体迁移 · stage6_v2.0 / 0.6.0+20
+
+2026-12-15，HTML stage6_v1.4与Design System已获用户确认。Flutter CareTokens已统一48/24主标题、36核心数字、18区块、14正文、12按钮/辅助、13解释、11底栏及1.5px线性导航；英文标题使用打包NotoSerif，中文/正文NotoSansSC，辅助灰#5f6b63。模型四操作图标与复位继续原路径实心例外。新字体许可assets/licenses/NotoSerif-OFL.txt，PDF继续原有离线中文字体/A4表格。真实Flutter中英手机/桌面已查看，最终图标颜色/按钮字号后3项测试通过；手机实机未验收。以下为历史规范记录。
+
+---
+
+# 图标补充 · stage6_v1.4
+
+2026-12-15。用户要求牙齿复位图标也为实心；typography.css的.dental-reset svg/path与.dental-action-icon均fill:currentColor、stroke:none。原路径、28px复位图形/48px按钮及交互保留；其余导航图标继续线性。未改变字体/字号/字重/行高。8组中英双端定向检查通过，改前archive/project_v1.15/。
+
+---
+
+# 字体/图标补充 · stage6_v1.3 · 用户指定实心例外
+
+2026-12-14。图2四枚牙齿模型操作图标恢复原SVG路径填充：typography.css的.dental-action-icon及path为fill:currentColor、stroke:none；从统一线性图标选择器中排除。22px图形/44px按钮尺寸保留；导航和顶部复位规则不变。本轮没有改变字体、字号、字重或行高数值。
+
+新下拉组件ui-refinements.css全部引用既有--font-zh/--fs-body/--fs-caption/--fw-regular/--lh-control/--icon-stroke等令牌，typography.css继续最后加载。顶部间距仅screen生效，避免改动报告打印留白。专项49+全站197为本轮结果；原296/550/PDF属于历史。详见STAGE6_UI_v1.3.md。
+
+---
+
+# 字体补充 · stage6_v1.2 · 通知文字可读性
+
+2026-12-14。本轮发现 .toast 被辅助文字公共选择器设置成 --text-secondary；其背景为 rgba(44,94,64,.94)，灰字对比不足。将 .toast 纳入既有深底白字选择器，复用 --text-on-dark，不新增字体数值。修正后中英×1440×900/390×844共4组 computed color 均为 rgb(255,255,255)，已查看通知截图；保留原字号/字重/行高。更早的296项结果仍是历史结果，本轮没有重跑。当前HTML stage6_v1.2，改前 archive/project_v1.13/，原生和用户视觉验收待完成。
+
+---
+
 # 字体规范与实施清单 · stage6_v1.1
 
 日期：2026-12-14（Asia/Shanghai）。本轮仅统一 HTML 原型字体及操作图标样式。页面文案、元素结构、数据、交互与3D几何保持原样；Flutter/APK仍为stage5_v2.3 / 0.5.3+19。

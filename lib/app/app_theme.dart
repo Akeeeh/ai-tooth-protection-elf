@@ -11,12 +11,34 @@ class CareTokens extends ThemeExtension<CareTokens> {
   Color get avatar => const Color(0xffe8f2eb);
   Color get background => const Color(0xfff8fbf8);
   Color get surface => const Color(0xffffffff);
-  Color get ink => const Color(0xff1f2b24);
-  Color get muted => const Color(0xff7a8a80);
+  Color get ink => const Color(0xff333333);
+  Color get muted => const Color(0xff5f6b63);
   Color get line => const Color(0xffe6eee8);
   Color get plaque => const Color(0xffa32178);
   Color get clear => const Color(0x00000000);
   Color get shadow => const Color(0x1a000000);
+  Color get selectHover => const Color(0xfff0f7f2);
+  Color get selectEdge => const Color(0xffdce8df);
+  Color get selectShadow => const Color(0x242c5e40);
+  Color get onDark => const Color(0xffffffff);
+  static const fontFamily = 'NotoSansSC';
+  static const fontSerif = 'NotoSerif';
+  static const titleDesktop = 48.0, titleCompact = 24.0, dataSize = 36.0;
+  static const sectionSize = 18.0, bodySize = 14.0, captionSize = 12.0;
+  static const noteSize = 13.0, tabSize = 11.0, iconStroke = 1.5;
+  static const bodyHeight = 1.6, controlHeight = 1.4, titleHeight = 1.15;
+  static const selectHeight = 46.0, selectRowHeight = 44.0, selectRadius = 16.0;
+  static const selectMenuRadius = 20.0,
+      selectMenuHeight = 320.0,
+      selectEdgeInset = 12.0;
+  static const selectPadding = 6.0,
+      selectRowRadius = 13.0,
+      selectShadowBlur = 36.0;
+  static const headerGapCompact = 12.0, headerGapExpanded = 16.0;
+  static const assistantBreakpoint = 1000.0, assistantCompactWidth = 600.0;
+  static const assistantContextWidth = 270.0, assistantBubbleWidth = 560.0;
+  static const assistantChatCompact = 250.0, assistantChatExpanded = 360.0;
+  static const assistantSummaryActionWidth = 132.0;
   static const gap = 16.0, small = 8.0, large = 24.0, controlRadius = 40.0;
   static const dentalControlCompact = 56.0, dentalControlExpanded = 60.0;
   static const dentalViewportCompact = 310.0, dentalViewportExpanded = 370.0;
@@ -34,12 +56,13 @@ extension CareTheme on BuildContext {
 }
 
 abstract final class AppTheme {
-  static ThemeData get light {
+  static ThemeData get light => forLanguage('zh');
+  static ThemeData forLanguage(String language) {
     const c = CareTokens();
     return ThemeData(
       useMaterial3: false,
       extensions: const [c],
-      fontFamily: 'Microsoft YaHei',
+      fontFamily: CareTokens.fontFamily,
       fontFamilyFallback: const [
         'PingFang SC',
         'Noto Sans CJK SC',
@@ -57,15 +80,32 @@ abstract final class AppTheme {
       highlightColor: c.clear,
       hoverColor: c.clear,
       textTheme: TextTheme(
-          bodyMedium: TextStyle(fontSize: 14, height: 1.65, color: c.ink),
-          bodySmall: TextStyle(fontSize: 12, height: 1.6, color: c.muted),
+          bodyLarge: TextStyle(
+              fontSize: CareTokens.bodySize,
+              height: CareTokens.bodyHeight,
+              color: c.ink),
+          bodyMedium: TextStyle(
+              fontSize: CareTokens.bodySize,
+              height: CareTokens.bodyHeight,
+              color: c.ink),
+          bodySmall: TextStyle(
+              fontSize: CareTokens.captionSize,
+              height: CareTokens.bodyHeight,
+              color: c.muted),
           titleLarge: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w500,
-              height: 1.3,
+              fontSize: CareTokens.titleCompact,
+              fontWeight: FontWeight.w400,
+              height: CareTokens.titleHeight,
               color: c.ink),
           titleMedium: TextStyle(
-              fontSize: 16, fontWeight: FontWeight.w500, color: c.ink)),
+              fontSize: CareTokens.sectionSize,
+              fontWeight: FontWeight.w500,
+              height: CareTokens.controlHeight,
+              color: c.ink),
+          labelLarge: TextStyle(
+              fontSize: CareTokens.captionSize,
+              height: CareTokens.controlHeight,
+              color: c.ink)),
       inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: c.surface.withOpacity(.6),

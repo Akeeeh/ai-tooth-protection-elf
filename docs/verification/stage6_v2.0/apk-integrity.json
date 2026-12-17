@@ -1,0 +1,125 @@
+{
+  "assets": [
+    {
+      "file": "assets/icons/dental/fit.svg",
+      "sha256": "73E0D882958151EE708FE364286EFF9169F50D1CE571907012350BF672A33D46",
+      "pass": true,
+      "bytes": 860
+    },
+    {
+      "file": "assets/icons/dental/capture.svg",
+      "sha256": "87F9808BD2015346B38A77EF5A96617ACD5F27963275973DC40F83DDD6EB4C00",
+      "pass": true,
+      "bytes": 1106
+    },
+    {
+      "file": "assets/icons/dental/clear.svg",
+      "sha256": "183661189C0EA82F5DD3D5BDAD49A4EA1AA683B85326C0A267E1E69BFE75D0F1",
+      "pass": true,
+      "bytes": 1152
+    },
+    {
+      "file": "assets/icons/dental/restore.svg",
+      "sha256": "7F80812CF3C190FF79F738A99DAA54411C9E08427B5ACC0054740E9BB020F445",
+      "pass": true,
+      "bytes": 1671
+    },
+    {
+      "file": "assets/icons/dental/release-info.json",
+      "sha256": "70A40802B834318CB03756DD6A71FB399C3ECCBB09964CD4779E122999934844",
+      "pass": true,
+      "bytes": 1450
+    },
+    {
+      "file": "assets/web/dental/牙齿乳牙_精简交互预览.html",
+      "sha256": "37D8CE11B402E1B575BD6CAC8C29F923F6C9C9EB1961775D2B48D5DCF03F7644",
+      "pass": true,
+      "bytes": 756591
+    },
+    {
+      "file": "assets/web/dental/牙齿牙龈_精简交互预览.html",
+      "sha256": "D3D8B72E3DAF714F920B6A0C1E83778BB3E8AD06AA5FC8CAAB97051BB8A2A4D1",
+      "pass": true,
+      "bytes": 756034
+    },
+    {
+      "file": "assets/web/dental/care-bridge.js",
+      "sha256": "303605F0DFBC6F738B64C50A7EC92ACEA73CAF216434A285C2BE62A85E5180D5",
+      "pass": true,
+      "bytes": 4147
+    },
+    {
+      "file": "assets/web/dental/report-capture.js",
+      "sha256": "5D6D647E06B0EE2567A55C4A5F85844150C293AC4A98884242293D6F3A1550C0",
+      "pass": true,
+      "bytes": 1957
+    },
+    {
+      "file": "assets/web/toothbrush/index.html",
+      "sha256": "D142C0AC5400BF0A89329C49DC08D3436E20FE3B728BCDCD46C827F9D26F3745",
+      "pass": true,
+      "bytes": 2749
+    },
+    {
+      "file": "assets/web/toothbrush/viewer.js",
+      "sha256": "9DFA63D3B7FFB2EDD4D48026B0236142DDADDEDB4BEF77BB39AB9E2A45747004",
+      "pass": true,
+      "bytes": 15804
+    },
+    {
+      "file": "assets/models/toothbrush/assembled-runtime.glb",
+      "sha256": "49506860D11F39094EE5EE0049E5DDDBFF03392AFE8F1828E81D7F83A47CF36E",
+      "pass": true,
+      "bytes": 52069388
+    },
+    {
+      "file": "assets/licenses/DentalVista-LICENSE.txt",
+      "sha256": "41209AA89FA91E0D5189A29534F7A6A41E4D278AA6DA36B6C615DF68DC26B42A",
+      "pass": true,
+      "bytes": 1326
+    },
+    {
+      "file": "assets/licenses/Threejs-LICENSE.txt",
+      "sha256": "8B378EBE60E2FE500158CB0AC71CB5E8B7D92953C2ABCC63A0EB90499653B5BC",
+      "pass": true,
+      "bytes": 1081
+    },
+    {
+      "file": "assets/licenses/NotoSansSC-OFL.txt",
+      "sha256": "1C05C68C34F9708415AADA51F17E1B0092D2CEA709BF4A94CD38114F9E73D7D9",
+      "pass": true,
+      "bytes": 4388
+    },
+    {
+      "file": "assets/licenses/NotoSerif-OFL.txt",
+      "sha256": "CEE9892F9F0CC8FE882C9E9537EE6A89621D86EE7CEAF70B02E2B2B1C25C061A",
+      "pass": true,
+      "bytes": 4396
+    },
+    {
+      "file": "assets/fonts/NotoSansSC-Regular.ttf",
+      "sha256": "9E26E408DDB2D512929C1D12E6AFCFAD7F6DBFDD075013B47E5824EB5C09901D",
+      "pass": true,
+      "bytes": 10595892
+    },
+    {
+      "file": "assets/fonts/NotoSerif-Regular.ttf",
+      "sha256": "4D8E6761424656867019081A1A01336F3CB086982682698714054FC33F782713",
+      "pass": true,
+      "bytes": 1887192
+    }
+  ],
+  "bytes": 53871664,
+  "apk": "F:\\GPTworkplace\\re_develop_app\\ai_tooth_protection_elf\\deliveries\\stage6_v2.0\\AI-Tooth-Elf-stage6_v2.0-release.apk",
+  "signatureVerified": true,
+  "previousSignatureMatched": true,
+  "htmlBaseline": "stage6_v1.4",
+  "versionName": "0.6.0",
+  "versionCode": 20,
+  "sha256": "17FE18830F5B3B4BE274E655BBF552845F5A7208CE2E73E29792D9C30CD80E78",
+  "offlineFontsRegistered": true,
+  "executedAt": "2026-12-15T11:25:19.5054845Z",
+  "certificateSha256": "db698d0309619c257cd95068f4245e00d3b1c5ff483f4f78d0e862341b307263",
+  "stage": "stage6_v2.0",
+  "deviceTest": "No physical-device installation or performance validation executed this round."
+}

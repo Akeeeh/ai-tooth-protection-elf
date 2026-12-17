@@ -1,3 +1,5 @@
+import '../l10n/localized_text.dart';
+import '../l10n/care_localizations.dart';
 import 'package:flutter/material.dart';
 import '../app/app_theme.dart';
 
@@ -26,7 +28,7 @@ class _CareIconPainter extends CustomPainter {
     final stroke = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.65
+      ..strokeWidth = CareTokens.iconStroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final p = Path();
@@ -98,11 +100,11 @@ class BatteryStatus extends StatelessWidget {
   final int percentage;
   @override
   Widget build(BuildContext context) => Semantics(
-      label: '牙刷电量 $percentage%，Demo / 演示数据',
+      label: context.tr('牙刷电量 $percentage%，Demo / 演示数据'),
       excludeSemantics: true,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         CareIcon(CareGlyph.battery, color: context.care.muted),
         const SizedBox(width: 5),
-        Text('$percentage%', style: Theme.of(context).textTheme.bodySmall),
+        CareText('$percentage%', style: Theme.of(context).textTheme.bodySmall),
       ]));
 }

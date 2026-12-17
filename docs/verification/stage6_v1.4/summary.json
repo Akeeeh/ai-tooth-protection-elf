@@ -1,0 +1,153 @@
+{
+  "executedAt": "2026-12-15T09:11:52.408Z",
+  "html": "stage6_v1.4",
+  "handoff": "project_v1.16",
+  "flutter": "stage5_v2.3",
+  "app": "0.5.3+19",
+  "archive": {
+    "path": "archive/project_v1.15",
+    "files": 474,
+    "allHashesVerifiedAgain": true
+  },
+  "changed": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "PROJECT_CONTEXT.md",
+    "README.md",
+    "design_preview/DESIGN_SYSTEM.md",
+    "design_preview/README.md",
+    "design_preview/app.js",
+    "design_preview/index.html",
+    "design_preview/typography.css",
+    "docs/STAGE6.md",
+    "docs/TYPOGRAPHY.md",
+    "WORKSPACE_PROJECT_CONTEXT.md"
+  ],
+  "nativeModelConfigFilesUnchanged": 106,
+  "oldDeliveriesEvidenceAndGitMetadataUnchanged": true,
+  "review": {
+    "executedAt": "2026-12-15T09:10:13.455Z",
+    "version": "stage6_v1.4",
+    "samples": [
+      {
+        "route": "home",
+        "lang": "zh",
+        "width": 1440,
+        "height": 900,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": null,
+        "fits": true
+      },
+      {
+        "route": "home",
+        "lang": "zh",
+        "width": 390,
+        "height": 844,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": null,
+        "fits": true
+      },
+      {
+        "route": "health",
+        "lang": "zh",
+        "width": 1440,
+        "height": 900,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": {
+          "fill": "rgb(44, 94, 64)",
+          "stroke": "none"
+        },
+        "fits": true
+      },
+      {
+        "route": "health",
+        "lang": "zh",
+        "width": 390,
+        "height": 844,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": {
+          "fill": "rgb(44, 94, 64)",
+          "stroke": "none"
+        },
+        "fits": true
+      },
+      {
+        "route": "home",
+        "lang": "en",
+        "width": 1440,
+        "height": 900,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": null,
+        "fits": true
+      },
+      {
+        "route": "home",
+        "lang": "en",
+        "width": 390,
+        "height": 844,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": null,
+        "fits": true
+      },
+      {
+        "route": "health",
+        "lang": "en",
+        "width": 1440,
+        "height": 900,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": {
+          "fill": "rgb(44, 94, 64)",
+          "stroke": "none"
+        },
+        "fits": true
+      },
+      {
+        "route": "health",
+        "lang": "en",
+        "width": 390,
+        "height": 844,
+        "removedPhrasesAbsent": true,
+        "noEmptyAdultCaption": true,
+        "reset": {
+          "fill": "rgb(44, 94, 64)",
+          "stroke": "none"
+        },
+        "fits": true
+      }
+    ],
+    "resetRetainsReady": true,
+    "childTeachingNote": "20 primary teaching teeth · Demo",
+    "errors": [],
+    "note": "Focused current-run UI review; no full regression, native build, or physical-device verification."
+  },
+  "sourceFiles": [
+    {
+      "file": "design_preview/app.js",
+      "sha256": "b128f6d1c54eb0d7798b1942df7594b8d5acc73f865502b8d98f15dcbaa991d9"
+    },
+    {
+      "file": "design_preview/typography.css",
+      "sha256": "ec88bb1d7cd5d3e35bfa6cccd8f7864e722415634f70b1e50c6f98026d011757"
+    },
+    {
+      "file": "design_preview/index.html",
+      "sha256": "deca688b9606ce214b3a75c84985c0bdf3e3bd782a75e1fd529d597721d3dbc1"
+    }
+  ],
+  "visualApproval": "pending",
+  "notPerformed": [
+    "full regression",
+    "Flutter migration/tests/build",
+    "gen-l10n",
+    "PDF generation",
+    "physical-device verification",
+    "commit/push/Release update"
+  ]
+}

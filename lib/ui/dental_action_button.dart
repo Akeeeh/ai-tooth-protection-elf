@@ -1,3 +1,4 @@
+import '../l10n/localized_text.dart';
 import 'package:flutter/material.dart';
 import '../app/app_theme.dart';
 import 'components.dart';
@@ -30,7 +31,7 @@ class DentalActionButton extends StatelessWidget {
       };
 
   @override
-  Widget build(BuildContext context) => Tooltip(
+  Widget build(BuildContext context) => CareTooltip(
       message: label,
       excludeFromSemantics: true,
       child: Opacity(
@@ -72,13 +73,13 @@ class DentalActionRow extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 10),
                     decoration: dentalActionDecoration(context, circle: false),
-                    child: Text('查看截图',
+                    child: CareText('查看截图',
                         maxLines: 1,
                         softWrap: false,
                         style: TextStyle(
-                            fontSize: 14,
+                            fontSize: CareTokens.captionSize,
                             height: 1.4,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w400,
                             color: context.care.green)),
                   )),
             ]));

@@ -1,3 +1,5 @@
+import '../l10n/localized_text.dart';
+import '../l10n/care_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import '../data/models.dart';
@@ -22,7 +24,7 @@ class CoverageChart extends StatelessWidget {
       return const Notice('至少两个有效观测日期才显示变化曲线。缺失日期及全未观测记录不补零。');
     }
     return Semantics(
-        label: '覆盖参数每日均值变化，0至100%。缺失日期留断点。',
+        label: context.tr('覆盖参数每日均值变化，0至100%。缺失日期留断点。'),
         child: SizedBox(
             height: 230,
             child: Padding(
@@ -46,9 +48,10 @@ class CoverageChart extends StatelessWidget {
                                   showTitles: true,
                                   reservedSize: 42,
                                   interval: 25,
-                                  getTitlesWidget: (v, m) => Text(
+                                  getTitlesWidget: (v, m) => CareText(
                                       '${v.toInt()}%',
-                                      style: const TextStyle(fontSize: 10)))),
+                                      style: const TextStyle(
+                                          fontSize: CareTokens.tabSize)))),
                           bottomTitles: AxisTitles(
                               sideTitles: SideTitles(
                                   showTitles: true,
@@ -61,9 +64,9 @@ class CoverageChart extends StatelessWidget {
                                         d = analysis.daily[i].day;
                                     return Padding(
                                         padding: const EdgeInsets.only(top: 8),
-                                        child: Text('${d.month}/${d.day}',
-                                            style:
-                                                const TextStyle(fontSize: 10)));
+                                        child: CareText('${d.month}/${d.day}',
+                                            style: const TextStyle(
+                                                fontSize: CareTokens.tabSize)));
                                   }))),
                       lineBarsData: [
                         LineChartBarData(
@@ -114,11 +117,12 @@ class FrequencyChart extends StatelessWidget {
                         sideTitles: SideTitles(
                             showTitles: true,
                             reservedSize: 26,
-                            getTitlesWidget: (v, m) => Text(
+                            getTitlesWidget: (v, m) => CareText(
                                 v.toInt() < ranking.length
                                     ? '${ranking[v.toInt()].fdi}'
                                     : '',
-                                style: const TextStyle(fontSize: 10))))),
+                                style: const TextStyle(
+                                    fontSize: CareTokens.tabSize))))),
                 barGroups: [
                   for (var i = 0; i < ranking.length; i++)
                     BarChartGroupData(x: i, barRods: [
@@ -132,10 +136,10 @@ class FrequencyChart extends StatelessWidget {
               ),
               duration: Duration.zero)),
       for (final p in ranking)
-        Text(
+        CareText(
             'FDI ${p.fdi} · ${p.dentition?.label ?? '牙列待核实'} · ${p.positive}/${p.values.length} 次有效观测阳性 · ${(p.frequency * 100).toStringAsFixed(1)}%'),
-      const Text('频率 = 阳性次数 / 有效观测次数。未观测不计分母，不代表患病风险。',
-          style: TextStyle(fontSize: 12)),
+      const CareText('频率 = 阳性次数 / 有效观测次数。未观测不计分母，不代表患病风险。',
+          style: TextStyle(fontSize: CareTokens.captionSize)),
     ]);
   }
 }
@@ -180,8 +184,9 @@ class SeverityChart extends StatelessWidget {
                                   return const SizedBox();
                                 }
                                 final d = daily[i].day;
-                                return Text('${d.month}/${d.day}',
-                                    style: const TextStyle(fontSize: 10));
+                                return CareText('${d.month}/${d.day}',
+                                    style: const TextStyle(
+                                        fontSize: CareTokens.tabSize));
                               }))),
                   barGroups: [
                     for (var i = 0; i < daily.length; i++) _group(i, daily[i])
@@ -193,11 +198,11 @@ class SeverityChart extends StatelessWidget {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.circle, size: 10, color: bandColor(band)),
             const SizedBox(width: 4),
-            Text(band.label)
+            CareText(band.label)
           ])
       ]),
-      const Text('每日牙位观测比例；重复检测分别计数。轻≤12%，中≤24%，高>24%，仅演示分档，非临床严重程度。',
-          style: TextStyle(fontSize: 12)),
+      const CareText('每日牙位观测比例；重复检测分别计数。轻≤12%，中≤24%，高>24%，仅演示分档，非临床严重程度。',
+          style: TextStyle(fontSize: CareTokens.captionSize)),
     ]);
   }
 
