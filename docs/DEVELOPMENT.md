@@ -1,0 +1,76 @@
+# 开发指南
+
+面向代码修改与回归验证。应用入口和下载见[项目主页](../README.md)。以下保留原有开发约定，历史测试数字仅适用于对应基线。
+
+## 项目结构与技术栈
+
+```text
+.
+├── design_preview/       HTML / CSS / 原生JS原型、Design System、模型适配
+├── lib/
+│   ├── app/              Flutter主题、路由、应用配置
+│   ├── data/             数据模型、Mock仓储、本地存储、检测会话与统计
+│   ├── features/         首页、健康、档案、流程、助手、设置、模型组件
+│   ├── l10n/             当前Flutter语言资源
+│   └── ui/               共享组件、页面壳、动效和模型按钮
+├── assets/               本地模型、模型网页、图标、报告字体与许可
+├── android/              Android工程
+├── web/                  Flutter Web入口
+├── test/                 单元 / Widget测试与报告图片fixtures
+├── docs/                 功能状态、设计、模型、测试与协作说明
+├── tools/                资源构建、版本归档和历次专项检查脚本
+├── pubspec.yaml          App版本、Flutter依赖与资源登记
+├── pubspec.lock          已解析依赖版本
+├── PROJECT_CONTEXT.md    当前状态与后续开发边界
+└── CHANGELOG.md          版本变更记录
+```
+
+Flutter 使用 Riverpod 管理状态、GoRouter 管理路由、fl_chart 绘制趋势，使用 pdf / printing 生成报告。Android 通过 webview_flutter 承载局部模型；Flutter Web 使用局部 iframe。**页面布局、导航、记录与业务状态由 Flutter 实现，只有 3D 区域使用网页模型。**
+
+HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义，但没有自动互导或云同步。具体依赖以 `pubspec.lock` 为准。
+
+## 想修改某个功能，从哪里开始
+
+| 修改目标 | 优先查看的文件 / 目录 |
+| --- | --- |
+| HTML页面、导航和演示入口 | [app.js](../design_preview/app.js)、[index.html](../design_preview/index.html) |
+| HTML颜色、间距、字体和交互 | [Design System](../design_preview/DESIGN_SYSTEM.md)、[styles.css](../design_preview/styles.css)、[typography.css](../design_preview/typography.css)、[interaction-motion.js](../design_preview/interaction-motion.js) |
+| HTML检测数据 | [stage4-data.js](../design_preview/stage4-data.js) |
+| HTML档案趋势 / 助手 | [stage5-data.js](../design_preview/stage5-data.js)、[stage5-view.js](../design_preview/stage5-view.js) / [assistant-service.js](../design_preview/assistant-service.js)、[assistant-view.js](../design_preview/assistant-view.js) |
+| Flutter主题、路由、共享组件 | [app_theme.dart](../lib/app/app_theme.dart)、[app_router.dart](../lib/app/app_router.dart)、[ui/](../lib/ui/) |
+| Flutter成员、牙位、记录字段 | [models.dart](../lib/data/models.dart)、[mock_repository.dart](../lib/data/mock_repository.dart) |
+| 本地保存、检测流程与统计 | [data/ 平台存储](../lib/data/)、[scan_session.dart](../lib/data/scan_session.dart)、[record_analysis.dart](../lib/data/record_analysis.dart) |
+| Flutter首页 / 健康 / 刷牙检测 | [home/](../lib/features/home/)、[health/](../lib/features/health/)、[flows/](../lib/features/flows/) |
+| Flutter档案、趋势与PDF | [archive/](../lib/features/archive/)、[report_pdf.dart](../lib/features/archive/report_pdf.dart) |
+| Flutter助手 / 家庭设备设置 | [assistant/](../lib/features/assistant/)、[settings/](../lib/features/settings/) |
+| 模型组件、ready与JS Bridge | [models/](../lib/features/models/)、[care-bridge.js](../assets/web/dental/care-bridge.js)、[dental-viewer.js](../design_preview/dental-viewer.js) |
+| 牙刷网格与查看器 | [网格资源](../assets/models/toothbrush/)、[Flutter查看器](../assets/web/toothbrush/)、[HTML查看器](../design_preview/model-viewer.js) |
+
+修改前请先阅读 [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md)、[开发约定](../AGENTS.md)和 [Design System](../design_preview/DESIGN_SYSTEM.md)。界面或业务变化按“HTML 原型 → 设计确认 → Flutter 迁移”推进；不要把网页已实现的功能直接当作原生已完成。
+
+协作时从当前代码建立独立分支，修改前按项目规则将受影响的完整源文件及关联配置存入 `archive/<修改前版本>/`，确认可回读，再修改工作副本。提交说明中写清改动、验证和剩余限制，并更新 `CHANGELOG.md` 与 `PROJECT_CONTEXT.md`。缓存、密钥、签名文件和历史交付不入 Git；原模型、旧存档和已冻结 Release 不覆盖。
+
+### 修改数据或模型时必须保留的约定
+
+- **未知与0不同**：`null` / 未观测不能改成 `0%`；只有有效观测参与均值，0是有效值。
+- **单位只转换一次**：业务覆盖参数为0–100；传入模型的0–1参数在边界除以100，不能从模型颜色反推检测值。
+- **记录属于成员**：记录、草稿、截图和回调必须按成员及牙列隔离，保存后才能进入正式演示档案。
+- **年龄是教学展示规则**：年龄小于12用独立20乳牙模型，12及以上用32恒牙；不代表实际牙列，不重写历史记录，不支持混合牙列。
+- **页面加载不等于模型就绪**：等待 `window.__lite.ready === true` 再调用模型API，重载后从仓储重放状态。
+- **保留原始资源**：当前牙齿单文件是构建产物。若需改动模型本身，先查[资产清单](../docs/3d_asset_inventory.md)，取得对应维护源码，在项目副本修改、构建和验证；不直接修改外部原资源目录。
+
+## 验证修改
+
+常规 Flutter 检查：
+
+```bash
+flutter analyze
+flutter test --dart-define=TEST_ARTIFACT_DIR=output/local-check
+```
+
+需要生成测试用 Dart PDF 时，在测试命令后增加 `--dart-define=STAGE5_EXPORT_PDF=true`。使用独立输出目录，避免覆盖已冻结的历史证据。
+
+HTML界面至少检查 1440 × 900、390 × 844，并补查360–430px、短屏及横屏。修改模型或数据时，重点回归成人/儿童/无记录成员、未观测/0%、FDI映射、重载恢复、取消与显式保存。`tools/` 中部分历史脚本依赖作者本机的 `output/` 目录，执行前阅读脚本，不要批量运行旧的 apply / prepare / finalize 脚本。
+
+最近一次完整回归为 Stage7（2026-12-14）：Flutter测试46项、HTML浏览器检查560项、Flutter Web模型检查14项，五份Dart PDF共75页验证通过。它们是对应基线的开发侧结果；本次README更新没有重跑产品测试，也不代表Android/Mate70实机、系统打印分享或医学有效性验收。详见[测试报告](../docs/STAGE7.md)及[验证JSON](../docs/verification/stage7_v1.0/summary.json)。
+

@@ -1,3 +1,13 @@
+# GitHub 公开主页整理 · 2026-12-17
+
+用户明确要求公开全部自有仓库，并整理项目首页与个人主页。本轮授权更新 main 的展示文档及 GitHub 简介、Topics；此前“保持私有/不自动推送”仅描述历史任务。本仓库现为 public。
+
+首页精简下载、截图、运行与能力说明，详细开发约定移至 docs/DEVELOPMENT.md；三个项目互链，明确训练模型尚未接入应用。牙刷模型公开分发授权待确认，不新增统一许可证。业务版本仍为 HTML stage6_v1.4、Flutter stage6_v2.0 / 0.6.0+20；不改源码、不重建 APK、不覆盖既有 Release。本轮仅校验文档路径、版本链接与远端写入，未重跑产品功能测试；真机验收仍待完成。
+
+修改前已在本机 archive/project_v1.19-before-public-homepage-20261217/ 保存 395 个 Git 跟踪文件并逐项核对 SHA256；另在 F:/GPTworkplace/github-homepage-20261217/before/ 保存四仓库原 README。个人简介采用用户要求的简洁风格，不列“正在学习”的内容。
+
+---
+
 # 当前GitHub交付 · project_v1.19 / stage6_v2.0
 
 2026-12-17 22:20:05 +08:00。用户明确要求把最新版文件部署到其GitHub，授权本轮提交/推送main并创建新私有Demo Release stage6_v2.0；历史“不自动推送/未更新远端”仅描述当时状态，不限制本次明确授权。目标Akeeeh/ai-tooth-protection-elf保持private。改前archive/project_v1.18/共601份SHA回读一致，历史档/Stage7附件不覆盖。
