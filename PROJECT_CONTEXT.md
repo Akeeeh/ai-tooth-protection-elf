@@ -1,3 +1,9 @@
+# 关联分割仓库更名 · 2026-12-19
+
+用户要求让 U-Net 与 YOLO 项目便于区分。关联仓库现为 Akeeeh/tooth-fluorescence-unet（多牙荧光语义分割 · U-Net）和 Akeeeh/tooth-fluorescence-yolo（多牙荧光实例分割 · YOLOv8n-seg）。本仓库 README 和个人主页链接已同步；两个训练项目标题、克隆命令及本地 origin 已同步。模型仍未接入应用。本次仅更名与文档更新，不改业务、模型、数据或发布附件，未重跑功能测试。修改前 archive/before-repo-rename-20261219/396 个 Git 跟踪文件已逐项回读 SHA256 核验；旧仓库 ID 与历史保留。
+
+---
+
 # GitHub 公开主页整理 · 2026-12-17
 
 用户明确要求公开全部自有仓库，并整理项目首页与个人主页。本轮授权更新 main 的展示文档及 GitHub 简介、Topics；此前“保持私有/不自动推送”仅描述历史任务。本仓库现为 public。
