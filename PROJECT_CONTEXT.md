@@ -4,6 +4,9 @@
 
 修改前 archive/before-pages-20261219/396 个 Git 跟踪文件逐项 SHA256 核验。项目子路径下浏览器专项 7 项通过，无页面异常或资源失败；上线后的结果以最终在线检查为准。历史“不自动部署公网”不限制本轮明确要求。本轮不重建 Flutter/APK、不推进业务阶段；真机限制保留。
 
+
+在线验收补记（2026-12-19）：Pages Actions 50471853693 成功，真实 HTTPS 网址同组 7 项检查全部通过，无页面异常或资源请求失败。证据 docs/verification/pages_20261219/online-checks.json；运行方式见 docs/ONLINE_PREVIEW.md。
+
 ---
 
 

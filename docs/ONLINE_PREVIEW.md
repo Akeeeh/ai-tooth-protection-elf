@@ -21,3 +21,8 @@ GitHub Pages 使用 Actions 模式，工作流为 [.github/workflows/pages.yml](
 
 既有字体及模型许可保留在 assets/ 中。牙刷 3D 模型公开分发授权仍待确认；此部署不新增授权或统一代码许可证，不代表临床验证。真机、硬件与真实 AI 接入状态仍以项目交接为准。
 
+
+
+## 首次上线结果
+
+2026-12-19 首次部署成功：[Actions 记录](https://github.com/Akeeeh/ai-tooth-protection-elf/actions/runs/50471853693)，部署源码提交 e8ac4c80a92b917b0f08aedf9308db2bb4e60f22。使用 Chrome 无头浏览器对真实 HTTPS 网址执行同一组 7 项检查，全部通过，无页面异常及 HTTP 资源失败。[线上结果](verification/pages_20261219/online-checks.json) · [本地结果](verification/pages_20261219/local-checks.json)。这是网页部署专项检查，不扩张为 Android 真机或真实识别效果验收。
