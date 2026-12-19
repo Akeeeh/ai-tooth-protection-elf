@@ -84,8 +84,8 @@ tools/              构建、导出及专项检查脚本
 
 | 项目 | 范围 |
 | --- | --- |
-| [U-Net 多牙荧光分割](https://github.com/Akeeeh/multi-tooth-training) | PNG 掩膜标注、语义分割与逐人评估 |
-| [YOLO 多牙荧光分割](https://github.com/Akeeeh/fluorescence-yolo) | 多边形标注、实例分割与掩膜合并 |
+| [U-Net 多牙荧光分割](https://github.com/Akeeeh/tooth-fluorescence-unet) | PNG 掩膜标注、语义分割与逐人评估 |
+| [YOLO 多牙荧光分割](https://github.com/Akeeeh/tooth-fluorescence-yolo) | 多边形标注、实例分割与掩膜合并 |
 
 两个训练项目独立运行，**尚未接入本应用**；其合成数据验证不代表真实照片识别效果。
 
