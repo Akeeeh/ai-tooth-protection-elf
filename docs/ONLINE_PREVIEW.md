@@ -1,0 +1,23 @@
+# HTML 在线原型
+
+- [打开自适应首页](https://akeeeh.github.io/ai-tooth-protection-elf/)
+- [电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)
+
+无需安装 Node.js 或下载源码。网站使用当前 HTML stage6_v1.4 原型，保留 Demo 标识；不是 Flutter Web 构建，不代表 Android 真机效果。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
+
+## 发布与维护
+
+GitHub Pages 使用 Actions 模式，工作流为 [.github/workflows/pages.yml](../.github/workflows/pages.yml)。推送 main 中的 design_preview/、assets/、构建脚本、入口或工作流变更时自动部署，也可在 Actions 中手动执行 Publish HTML prototype。
+
+`node tools/build-pages.cjs` 将 design_preview/ 和 assets/ 复制到全新 output/github-pages-site/，添加根入口及 .nojekyll。构建不会把 Flutter 源码、archive/、历史交付、SDK 或本地输出放入网站。输出目录已存在时停止，避免覆盖之前的证据；重建应使用新的工作副本。
+
+网站根地址跳转至 design_preview/index.html?app=1#home，保留并排工作台入口。构建产物中的 APK 链接改为已有 stage6_v2.0 Release 下载链接，本地原型源文件与冻结 APK 不改动。
+
+上线失败时，先查看仓库 Actions 中的部署日志，再核对 Settings → Pages 是否使用 GitHub Actions。不要用更新 README 链接代替实际部署验证。
+
+## 验证范围与许可
+
+2026-12-19 本地按项目子路径验证：自适应首页与牙刷 3D、390px 牙齿 3D 与横向布局、助手路由、双 iframe 工作台、Release 下载地址、页面异常与 HTTP 资源检查，共 7 项通过。正式在线结果须以上线后的浏览器检查为准。
+
+既有字体及模型许可保留在 assets/ 中。牙刷 3D 模型公开分发授权仍待确认；此部署不新增授权或统一代码许可证，不代表临床验证。真机、硬件与真实 AI 接入状态仍以项目交接为准。
+

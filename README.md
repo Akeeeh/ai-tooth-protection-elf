@@ -2,6 +2,10 @@
 
 智能牙刷场景的口腔护理演示应用。以 **Flutter + HTML + 本地 3D 模型**串联刷牙计时、模拟检测、家庭档案、趋势图、PDF 报告与中英文口腔助手。
 
+### [▶ 直接打开在线原型](https://akeeeh.github.io/ai-tooth-protection-elf/)
+
+无需下载或安装。支持电脑与手机浏览器；[电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)。首次加载 3D 资源可能需要稍等，交互与记录保存在当前浏览器中。
+
 **[下载 Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk)** · **[下载 HTML 完整包](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-source-and-evidence.zip)** · [版本与校验](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage6_v2.0)
 
 > 当前为 Demo：登录、设备状态、检测数值和助手回复均为模拟数据，未接入真实牙刷、识别模型或 AI 服务。
@@ -18,6 +22,7 @@
 
 | 入口 | 说明 |
 | --- | --- |
+| [在线原型](https://akeeeh.github.io/ai-tooth-protection-elf/) | 直接体验 HTML 原型；与 Flutter / APK 为不同运行环境 |
 | Android APK | App **0.6.0+20 / stage6_v2.0**，约 53.9 MB，开发证书签名；安装、升级和系统打印分享待真机验收 |
 | HTML 完整包 | 约 120.7 MB，包含原型、源码、模型和证据；安装 Node.js 后，解压并双击“打开护牙精灵.cmd” |
 | Git 源码 | 当前仓库已公开，可直接克隆；SDK、依赖缓存和签名私钥不随源码分发 |
@@ -36,7 +41,7 @@ node design_preview/serve.cjs
 http://127.0.0.1:4173/design_preview/index.html
 ```
 
-这是本地预览地址。仓库尚未部署公开在线演示站点。
+这是本地预览地址。无需本地启动时，可直接使用上方在线原型。
 
 Flutter 最近验证环境：**Flutter 3.24.5 / Dart 3.5.4 / JDK 17 / Android SDK 34**。
 

@@ -1,3 +1,12 @@
+# HTML 在线原型部署 · 2026-12-19
+
+用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。
+
+修改前 archive/before-pages-20261219/396 个 Git 跟踪文件逐项 SHA256 核验。项目子路径下浏览器专项 7 项通过，无页面异常或资源失败；上线后的结果以最终在线检查为准。历史“不自动部署公网”不限制本轮明确要求。本轮不重建 Flutter/APK、不推进业务阶段；真机限制保留。
+
+---
+
+
 # 关联分割仓库更名 · 2026-12-19
 
 用户要求让 U-Net 与 YOLO 项目便于区分。关联仓库现为 Akeeeh/tooth-fluorescence-unet（多牙荧光语义分割 · U-Net）和 Akeeeh/tooth-fluorescence-yolo（多牙荧光实例分割 · YOLOv8n-seg）。本仓库 README 和个人主页链接已同步；两个训练项目标题、克隆命令及本地 origin 已同步。模型仍未接入应用。本次仅更名与文档更新，不改业务、模型、数据或发布附件，未重跑功能测试。修改前 archive/before-repo-rename-20261219/396 个 Git 跟踪文件已逐项回读 SHA256 核验；旧仓库 ID 与历史保留。
