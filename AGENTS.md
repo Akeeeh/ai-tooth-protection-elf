@@ -181,3 +181,7 @@
 - 原有大量未提交工作保留，不自动提交/推送；不重跑历史apply/prepare/finalize脚本覆盖当前成果。
 
 - Native兼容性探测禁止在实际展示canvas上调用getContext；牙刷异步GLB返回后必须由自身WebGL1渲染器独占初始化，牙齿由自己的WebGL2渲染器初始化。以真实ready/error判定加载，不用类型检测替代模型就绪。
+
+## 迭代维护入口（优先于历史阶段记录）
+
+先读 PROJECT_CONTEXT.md 最新记录和 docs/DEVELOPMENT.md 索引。默认维护 HTML。核对 main 并隔离无关改动，写入前将完整受控文件及有关本地更改存入唯一 archive/<基线版本>/，排除缓存、密钥及个人数据，生成 ARCHIVE_MANIFEST.md、SHA256SUMS.txt 并逐项回读核验。按当次授权同步，常规修改验证后推独立分支并创建或更新指向 main 的 PR，仅本地任务不推送。合并上线需明确指令。

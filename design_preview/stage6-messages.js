@@ -2,6 +2,22 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
+    careRating:['总括点评 · 演示评级','Overall rating · Demo'],
+    careExcellent:['优秀','Excellent'],
+    careGood:['良好','Good'],
+    carePass:['合格','Pass'],
+    careVisit:['需就医','See a dentist'],
+    careUnrated:['未评级','Not rated'],
+    careMean:['牙菌斑覆盖率均值','Mean plaque coverage'],
+    careCount:['发现菌斑牙齿数量','Teeth with plaque'],
+    careRegions:['重点护理区域','Focus areas'],
+    careLimit:['牙位覆盖率 > 60%','Tooth coverage > 60%'],
+    careNone:['暂无超过 60% 的牙位','No observed teeth above 60%'],
+    careUnknown:['暂无观测数据','No observations'],
+    careUR:['右上','Upper right'],careUL:['左上','Upper left'],
+    careLL:['左下','Lower left'],careLR:['右下','Lower right'],
+    careFront:['前牙','front teeth'],careBack:['后牙','back teeth'],
+    careDisclaimer:['当前展示模型仅做演示，不代表具体牙菌斑分布或医学诊断','This demo model does not show actual plaque distribution or provide a medical diagnosis.'],
     assistantTitle:['关于口腔护理，慢慢聊','Let’s talk about oral care'],
     assistantSubtitle:['为 {name} 留一点了解护理的时间','A little time for {name} to explore oral care'],
     assistantDisclaimer:['仅供参考，不替代专业牙医检查。当前为 Mock 预设回复，未接入真实 AI，不进行诊断。','For reference only; not a substitute for a professional dental examination. Mock template replies; no live AI or diagnosis.'],
