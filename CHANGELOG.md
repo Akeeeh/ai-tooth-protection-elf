@@ -1,3 +1,15 @@
+# 维护索引补充 · module-index_v1.0 · 2026-12-20
+
+用户要求将思维导图名称作为后续维护定位入口。docs/DEVELOPMENT.md 在现有模块表后增量补充“用户叫法 → 卡片/路由 → UI函数 → 事件与数据 → 样式/资源 → 验证入口”，覆盖牙刷页、牙齿页、健康档案页、我的全部分支；说明导出档案实际为报告打印流程、首页与健康页数据读取链不同。AGENTS.md 追加维护入口、完整存档和默认分支/PR同步规则，保留历史约定。
+
+文档索引从无独立版本变为 module-index_v1.0；业务版本保持 HTML stage6_v1.4 / Flutter stage6_v2.0 / App0.6.0+20。根因/目的：原开发表仅按大模块列文件，缺少用户导图叫法与具体卡片及事件的映射。本次仅修改文档。
+
+基线20003458c0ed706c29de5f1a2e05fe8af8893ba0，fetch核对与origin/main一致。改前完整存档 archive/project_v1.19-before-module-index-20261220/，含406个Git跟踪文件及工作区交接共407份，逐项SHA256回读一致；清单见ARCHIVE_MANIFEST.md和SHA256SUMS.txt。存档只保留本机。
+
+本次验证：源码锚点、导图分支覆盖、Markdown相对链接、文档差异与git diff --check；未运行浏览器/Flutter测试，不沿用历史通过数。仅文档改动不触发现有Pages路径过滤，不构建APK、不发布Release。默认同步独立分支和指向main的PR，不合并或发布；最终提交/推送/PR结果以Git实际记录与本轮回复为准。
+
+---
+
 # HTML 在线原型部署 · 2026-12-19
 
 用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。
