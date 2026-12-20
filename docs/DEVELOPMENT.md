@@ -50,12 +50,12 @@ HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义
 
 协作时从当前代码建立独立分支，修改前按项目规则将受影响的完整源文件及关联配置存入 `archive/<修改前版本>/`，确认可回读，再修改工作副本。提交说明中写清改动、验证和剩余限制，并更新 `CHANGELOG.md` 与 `PROJECT_CONTEXT.md`。缓存、密钥、签名文件和历史交付不入 Git；原模型、旧存档和已冻结 Release 不覆盖。
 
-### 牙齿健康页（HTML stage6_v1.14）
+### 牙齿健康页（HTML stage6_v1.13）
 
 | 用户叫法与路由 | UI 与事件 | 数据、样式与验证 |
 | --- | --- | --- |
 | 牙齿 3D 卡片 #health | app.js 的 health → dental3D，dental-viewer.js 处理截图、复位与查看 | dental-controls.css、assets/web/dental/care-bridge.js。等待 ready，切换成员后检查截图隔离。#record 和 #result 仍为完整工具栏。 |
-| 护理摘要、重点护理区域 #health | healthSummary → data-tooth → toothDetail | modelInventory、modelValue、summary 与 stage6-messages.js。评级样式见 typography.css 的 .care-rating。复用 health-stats 和 flow-actions。检查 0%、未观测、60% 及超过 60% 的牙位。 |
+| 护理摘要、重点护理区域 #health | healthSummary → data-tooth → toothDetail | modelInventory、modelValue、summary 与 stage6-messages.js。复用 health-stats 和 flow-actions。检查 0%、未观测、60% 及超过 60% 的牙位。 |
 
 根目录运行 node design_preview/serve.cjs，分别打开 /design_preview/index.html#health 与 /design_preview/index.html?app=1#health。
 

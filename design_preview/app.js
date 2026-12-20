@@ -130,7 +130,7 @@ function healthSummary(record){
   areas.get(region).push('<button class="btn" data-tooth="'+fdi+'">FDI '+fdi+' · '+value+'%</button>');
  }
  const focus=Array.from(areas,([region,buttons])=>'<h4 class="space">'+region+'</h4><div class="flow-actions">'+buttons.join('')+'</div>').join('');
- return '<div class="care-rating"><span>'+tr('careRating')+'</span><strong>'+tr(grade)+'</strong></div>'+
+ return '<div class="card-head space"><strong>'+tr('careRating')+'</strong><span class="pill">'+tr(grade)+'</span></div>'+
   '<div class="health-stats">'+stat(percent(s.avg),tr('careMean'))+stat(s.known?s.positive:'—',tr('careCount'))+'</div>'+
   '<h3 class="space">'+tr('careRegions')+'</h3><p class="section-caption">'+tr('careLimit')+'</p>'+
   (focus||'<p class="notice">'+tr(s.known?'careNone':'careUnknown')+'</p>');

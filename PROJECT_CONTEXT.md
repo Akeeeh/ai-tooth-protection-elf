@@ -1,3 +1,9 @@
+# 牙齿健康页恢复 stage6_v1.13
+
+按用户要求撤销 v1.14 的评级放大及文案调整。app.js、stage6-messages.js、typography.css、index.html 与开发索引恢复到 73b6898，评级计算不变。回退前 archive/stage6_v1.14-before-revert-1797790257438/ 的 406 个文件均已回读校验。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏及横屏。已核对旧版评级、三项模型操作入口与版本，无控制台或 HTTP 错误。未测真机及 Flutter。
+
+---
+
 # 健康页评级字号 · HTML stage6_v1.13 → stage6_v1.14
 
 原评级使用普通标题和小标签，弱于统计数字。design_preview/app.js 改用独立 care-rating，stage6-messages.js 去除总括点评前缀，typography.css 局部放大标签和结果，index.html 更新缓存版本。评级规则未变。改前 archive/stage6_v1.13-before-rating-1797790083803/ 共 406 份已逐项回读校验。

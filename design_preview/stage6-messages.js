@@ -2,7 +2,7 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
-    careRating:['演示评级','Demo rating'],
+    careRating:['总括点评 · 演示评级','Overall rating · Demo'],
     careExcellent:['优秀','Excellent'],
     careGood:['良好','Good'],
     carePass:['合格','Pass'],

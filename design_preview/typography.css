@@ -258,24 +258,3 @@ small, .small, .muted, .section-caption, .page-heading p,
   }
   .s5-report:lang(en) .report-head h2 { font-family: var(--font-serif); }
 }
-
-/* Health summary */
-.care-rating {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px 16px;
-  margin: 20px 0;
-  text-align: center;
-  line-height: 1.2;
-  color: var(--deep);
-}
-.care-rating span {
-  font-size: calc(var(--fs-data) + 2px);
-  font-weight: var(--fw-regular);
-}
-.care-rating strong {
-  font-size: calc(var(--fs-data) + 6px);
-  font-weight: var(--fw-bold);
-}
