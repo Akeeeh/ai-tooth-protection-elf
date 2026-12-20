@@ -1,3 +1,11 @@
+# 健康页评级字号 · HTML stage6_v1.13 → stage6_v1.14
+
+原评级使用普通标题和小标签，弱于统计数字。design_preview/app.js 改用独立 care-rating，stage6-messages.js 去除总括点评前缀，typography.css 局部放大标签和结果，index.html 更新缓存版本。评级规则未变。改前 archive/stage6_v1.13-before-rating-1797790083803/ 共 406 份已逐项回读校验。
+
+Chrome 独立和并排 1440×900、390×844，独立另查 360、430、短屏、横屏及英文。评级标签 38px、结果 42px、统计数字 36px，摘要无横向溢出，未见控制台及 HTTP 错误。未测真机和 Flutter。
+
+---
+
 # 牙齿健康页 · HTML stage6_v1.13 · 2026-12-21
 
 以 main 2000345（stage6_v1.4）为基线，版本号避开独立工作区的 v1.5–v1.12，不包含五卡首页及刷牙日历。改前 archive/stage6_v1.4-before-health-1797789666834/ 已存档 406 个受控文件并逐项回读比对 SHA256。
