@@ -1,3 +1,10 @@
+# pages_entry_v1.1 · 2026-12-20
+
+- 修复 GitHub Pages 首页直接进入独立自适应页面、看不到现有电脑/手机预览切换栏的问题；首页改为进入工作台首页路由。
+- README 与在线预览说明更新入口及独立页面链接。改前存档 `archive/project_v1.19-before-pages-preview-20261220-202520/`，406 个受控文件 SHA256 回读一致。HTML stage6_v1.4 与 Flutter stage6_v2.0 不变。
+
+---
+
 # HTML 在线原型部署 · 2026-12-19
 
 用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。
