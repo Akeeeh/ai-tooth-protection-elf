@@ -4,7 +4,7 @@
 
 ### [▶ 直接打开在线原型](https://akeeeh.github.io/ai-tooth-protection-elf/)
 
-无需下载或安装。支持电脑与手机浏览器；[电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)。首次加载 3D 资源可能需要稍等，交互与记录保存在当前浏览器中。
+无需下载或安装。首页可切换“电脑预览”“手机预览”或并排展示；[独立自适应页面](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html?app=1#home)也可直接打开。首次加载 3D 资源可能需要稍等，交互与记录保存在当前浏览器中。
 
 **[下载 Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk)** · **[下载 HTML 完整包](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-source-and-evidence.zip)** · [版本与校验](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage6_v2.0)
 

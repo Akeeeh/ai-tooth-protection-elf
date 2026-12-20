@@ -1,3 +1,9 @@
+# 在线预览入口切换 · pages_entry_v1.1 · 2026-12-20
+
+用户要求 GitHub 网页原型首页显示可切换电脑和手机的预览版本。原先 Pages 根入口直接跳至 `?app=1#home`，因此隐藏了已有的预览切换栏。本次从 `origin/main` 的 `20003458c0ed706c29de5f1a2e05fe8af8893ba0` 建立 `fix/pages-preview-switch`，修改前完整存档 `archive/project_v1.19-before-pages-preview-20261220-202520/`，406 个受控文件逐项 SHA256 回读一致。将 Pages 根入口改为 `design_preview/index.html#home`，README 和在线说明同步标明电脑、手机、并排及独立自适应入口。HTML 业务仍为 stage6_v1.4，Flutter 仍为 stage6_v2.0 / 0.6.0+20；本次只递增 Pages 入口版本。验证、提交、PR、Pages 部署和线上复测以本轮实际结果为准。
+
+---
+
 # HTML 在线原型部署 · 2026-12-19
 
 用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。
