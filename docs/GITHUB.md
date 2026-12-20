@@ -1,6 +1,6 @@
 # 五卡首页交付 · 2026-12-20
 
-[公开仓库](https://github.com/Akeeeh/ai-tooth-protection-elf) 的目标主分支为 main。HTML stage6_v1.9 已验收，本次从 `2000345` 提交五卡首页和交接文档，分支为 `feat/home-five-cards`。本地快照、输出目录、截图和安装包均不随提交上传。
+[公开仓库](https://github.com/Akeeeh/ai-tooth-protection-elf) 的目标主分支为 main。HTML stage6_v1.9 已验收，本次从 `2000345` 提交五卡首页和交接文档，分支为 `feat/home-five-cards`。[PR #3](https://github.com/Akeeeh/ai-tooth-protection-elf/pull/3) 已创建，目标分支为 `main`。首页提交 [`6762fcc`](https://github.com/Akeeeh/ai-tooth-protection-elf/commit/6762fcce26945b672229133f8b1ec631f991e10c) 已推送并核对远端。本地快照、输出目录、截图和安装包均不随提交上传。
 
 分支推送与 PR 不触发当前 Pages 工作流。后续合并若包含 design_preview/ 改动，应核对 [Publish HTML prototype](https://github.com/Akeeeh/ai-tooth-protection-elf/actions/workflows/pages.yml) 的提交和[在线验收入口](ONLINE_PREVIEW.md)。[既有 Release](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/tag/stage6_v2.0) 的源码包和 APK 仍是旧首页。下文是历史记录。
 

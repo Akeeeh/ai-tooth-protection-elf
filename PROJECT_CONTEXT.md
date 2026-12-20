@@ -8,7 +8,7 @@
 
 **本次复测**　Chrome 独立和并排首页加载模型，核对 1440×900、390×844、360×740、430×932、844×390，检查模式、设备、刷牙、检测、牙位与健康入口，中英文验收标识，成人、儿童、空成员、单区、并列、0% 与未观测状态。未发现控制台或 HTTP 错误。截图仅保存在本机 output/playwright/home-accepted/。手机首屏可读重点区域，完整卡片可下滑查看。
 
-**同步范围**　分支 `feat/home-five-cards` 指向 main 的 PR。未合并或部署。Flutter stage6_v2.0 / 0.6.0+20、冻结 APK 和 ZIP 仍使用旧首页。本轮未运行 Flutter 或真机测试，未构建安装包或创建 Release。后续按需核对 PR 与 main 的差异，网页发布需另行明确指令。
+**同步范围**　分支 `feat/home-five-cards` 的[PR #3](https://github.com/Akeeeh/ai-tooth-protection-elf/pull/3) 已创建，目标分支为 `main`。首页提交 [`6762fcc`](https://github.com/Akeeeh/ai-tooth-protection-elf/commit/6762fcce26945b672229133f8b1ec631f991e10c) 已推送并核对远端。未合并或部署。Flutter stage6_v2.0 / 0.6.0+20、冻结 APK 和 ZIP 仍使用旧首页。本轮未运行 Flutter 或真机测试，未构建安装包或创建 Release。后续按需核对 PR 与 main 的差异，网页发布需另行明确指令。
 
 ---
 

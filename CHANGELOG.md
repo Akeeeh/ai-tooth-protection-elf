@@ -1,6 +1,7 @@
 # HTML stage6_v1.9 五卡首页验收 · 2026-12-20
 
 - 从 main 的 stage6_v1.4 汇总五次首页迭代。将刷牙和检测操作放进主卡，保留今日刷牙、模式与刷头状态，新增重点护理区域。用墨绿区域名、成人或儿童牙弓和区域峰值替代编号提示。
+- [PR #3](https://github.com/Akeeeh/ai-tooth-protection-elf/pull/3) 已创建，目标分支为 `main`。首页提交 [`6762fcc`](https://github.com/Akeeeh/ai-tooth-protection-elf/commit/6762fcce26945b672229133f8b1ec631f991e10c) 已推送并核对远端。
 - 用户已验收当前网页。工作台和关于弹层已同步中英文状态，更新脚本缓存标识。开发索引和设计规范已对齐。
 - 同步前快照 `archive/stage6_v1.9-before-github-handoff/` 共 408 份回读一致。Chrome 独立和并排、宽窄屏、双语、成员隔离、区域及相邻入口检查通过，详见[项目交接](PROJECT_CONTEXT.md)。Flutter、APK、Release 和线上部署不在此次范围内。
 
