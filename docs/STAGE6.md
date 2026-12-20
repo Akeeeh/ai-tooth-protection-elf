@@ -1,3 +1,9 @@
+# HTML stage6_v1.9 · 五卡首页已验收 · 2026-12-20
+
+本次更新覆盖 HTML 首页。刷牙和模拟检测入口在牙刷主卡内，重点护理区域按当前成员最新记录展示，牙列不符时隐藏区域名和上下牙弓。详见[开发索引](DEVELOPMENT.md)与[设计规范](../design_preview/DESIGN_SYSTEM.md)。Flutter stage6_v2.0 仍对应下方历史迁移基线 stage6_v1.4。
+
+---
+
 # 当前Stage6 · 已确认并完成原生迁移 / stage6_v2.0
 
 2026-12-15，用户明确确认当前HTML stage6_v1.4和Design System并授权迁移到APK。本轮已完成Flutter Mock助手、正式gen-l10n 821对资源、字体及后续UI调整；App0.6.0+20已冻结，手机验收待完成。详见[原生迁移报告](STAGE6_NATIVE.md)、[当前交接](../PROJECT_CONTEXT.md)与[验收摘要](verification/stage6_v2.0/summary.json)。以下原文为各历史轮次状态，不代表当前仍待迁移。

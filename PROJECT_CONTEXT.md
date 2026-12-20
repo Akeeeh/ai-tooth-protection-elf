@@ -1,3 +1,59 @@
+# 五卡首页已验收 · HTML stage6_v1.9 · 2026-12-20
+
+**当前基线**　用户已验收 HTML 首页。相对 main `2000345` 的 stage6_v1.4，本次汇总 v1.5 至 v1.9 本地改动。验收标识已更新，业务版本仍为 stage6_v1.9。下方各次“仅本地”“待确认”描述历史状态。
+
+**页面与数据**　原首页信息分散，卡片直接使用牙位编号。现有五卡为牙刷模型、今日刷牙、当前模式、刷头状态、重点护理区域。刷牙和检测收进主卡。重点区域按当前成员最新记录和牙列展示，最多三个区域，按区内最高演示值排序。墨绿标题只显示入选区域中最高值对应的名称，保留并列。牙弓按本人左右排列，详细牙位在弹层查看。未知、观测为 0% 和正值分开处理。今日次数、刷头和电量仍是演示数据。
+
+**文件与存档**　入口为 design_preview/index.html、app.js、home.css、stage6-messages.js。同步 README、AGENTS、设计规范、开发索引、Stage 6 说明、GitHub 和线上预览文档、变更记录及两份 PROJECT_CONTEXT。验收同步前已在 archive/stage6_v1.9-before-github-handoff/ 保存 408 份文件（含未提交的首页和工作区交接），逐项 SHA256 回读一致。历次改前快照见下文。
+
+**本次复测**　Chrome 独立和并排首页加载模型，核对 1440×900、390×844、360×740、430×932、844×390，检查模式、设备、刷牙、检测、牙位与健康入口，中英文验收标识，成人、儿童、空成员、单区、并列、0% 与未观测状态。未发现控制台或 HTTP 错误。截图仅保存在本机 output/playwright/home-accepted/。手机首屏可读重点区域，完整卡片可下滑查看。
+
+**同步范围**　分支 `feat/home-five-cards` 指向 main 的 PR。未合并或部署。Flutter stage6_v2.0 / 0.6.0+20、冻结 APK 和 ZIP 仍使用旧首页。本轮未运行 Flutter 或真机测试，未构建安装包或创建 Release。后续按需核对 PR 与 main 的差异，网页发布需另行明确指令。
+
+---
+
+# 重点区域标题 · HTML stage6_v1.9 本地预览 · 2026-12-20
+
+按截图精简标题。design_preview/app.js 与 stage6-messages.js 移除中英文引导语，home.css 仅将大号区域名改成墨绿（--deep，#2C5E40），index.html 更新缓存版本。HTML stage6_v1.8 → stage6_v1.9，Flutter 未改。基于 2000345 和本地五卡草稿，archive/stage6_v1.8-before-area-green/ 共 408 份逐项 SHA256 回读一致。
+
+Chrome 校验独立页、并排页、1440×900、390×844、窄屏和横屏。单区、并列区域和英文标题颜色正确，无前缀，0% 和未观测无标题。首次并排检查沿用未观测测试数据导致等待标题超时，使用独立默认成员环境复测通过。截图见 output/playwright/home-green/。未测真机，未提交或发布。
+
+---
+
+# 首页今日重点刷牙提示 · HTML stage6_v1.8 本地预览 · 2026-12-20
+
+原卡片只列出牙弓和覆盖率，用户需要自行比较。现在在牙弓上方用大字提示“今天重点刷”，加粗突出最近一次演示记录中卡片所列最高值对应的区域，卡内同值并列。无记录、全部未观测或无正值沿用原有说明。调整 design_preview/app.js、home.css、stage6-messages.js、index.html 及开发索引、交接和日志。HTML stage6_v1.7 → stage6_v1.8，Flutter 仍为 stage6_v2.0。
+
+沿用 2000345 上的 feat/home-five-cards 本地草稿。改前 archive/stage6_v1.7-before-home-today/ 共 408 份文件逐项 SHA256 回读一致。Chrome 已检查独立与并排首页 1440×900、390×844、360 和 430 宽度、短屏、横屏、英文、成员切换、单区与并列、0% 和未观测、详情入口。调整中文断行后复核电脑与手机截图。390×844 首屏能读到结论，下滑可见完整卡片。证据在 output/playwright/home-today/。未测真机，未提交、推送或部署。
+
+---
+
+# 重点护理区域牙弓示意 · HTML stage6_v1.7 本地预览 · 2026-12-20
+
+原图把牙位排成两条直线，只高亮每区的峰值牙齿。首页改用上、下牙弓与不同牙冠轮廓，按本人左右方向排列。浅紫标出入选区域，深紫标出该区最高值对应的牙齿，未观测牙位用空心虚线。区域排名、百分比和详情入口沿用上一版。调整 design_preview/app.js、home.css、stage6-messages.js、index.html 及开发索引、交接和日志。HTML stage6_v1.6 → stage6_v1.7，Flutter 仍为 stage6_v2.0。
+
+基于 2000345 和 feat/home-five-cards 本地草稿，改前 archive/stage6_v1.6-before-home-arches/ 共 408 份文件逐项 SHA256 回读一致。Chrome 验证独立页和并排页 1440×900、390×844，补查 360、430、短屏、横屏、英文、成人 32 颗、儿童 20 颗、无记录、区域与单牙详情。窄屏并排工作台首次点击时弹层在视口外，滚动外层后复测切换成功。截图见 output/playwright/home-arches/。未测真机，未提交、推送或发布。
+
+---
+
+# 首页重点护理区域 · HTML stage6_v1.6 本地预览 · 2026-12-20
+
+原卡片直接拼接象限和牙位编号，用户难以辨认位置。改为按成员自身左右、上下颌及前后牙给出区域名。每区取最高有效演示覆盖率，显示最多三个正值区域，点击打开对应单牙详情。首页卡面隐藏编号，保留牙位详情中的编号。HTML stage6_v1.5 → stage6_v1.6，Flutter 仍为 stage6_v2.0。改动 design_preview/app.js、stage6-messages.js、index.html、docs/DEVELOPMENT.md 与交接、日志。
+
+沿用 feat/home-five-cards 的本地五卡草稿，基线 2000345。修改前 archive/stage6_v1.5-before-home-areas/ 含未提交改动和工作区交接，408 份逐项 SHA256 回读一致。Chrome 验证独立和并排首页 1440×900、390×844，补查 360、430、短屏、横屏及英文。成人、儿童、无记录、同区合并、牙位详情、未观测与 0% 检查通过，无控制台和 HTTP 错误。截图见 output/playwright/home-areas/。未测真机，未提交、推送、发布。
+
+---
+
+# 牙刷首页五卡本地预览 · HTML stage6_v1.5 · 2026-12-20
+
+原首页的趋势、摘要、快捷入口、日记和独立操作区占用较多纵向空间。按需求将主内容收为五卡，保留导航，把刷牙和检测收进模型主卡，今日刷牙显示早晚进度，模式和刷头并排。新增重点护理区域，暂按档案同一规则展示当前成员、当前牙列最近记录中最多三个正值牙位及详情。卡片 UI 与重点区域表达待用户确认。
+
+基于 main 2000345，新建本地 feat/home-five-cards。修改前 archive/stage6_v1.4-before-home-2000345/ 的 406 个受控文件及工作区交接共 407 份已逐项回读校验 SHA256。改动 design_preview/ 下 app.js、home.css、stage6-messages.js、index.html 及开发索引、交接和日志。HTML stage6_v1.4 → stage6_v1.5，Flutter stage6_v2.0 / 0.6.0+20 未改。导图索引分支与 Pages 入口分支的提交均未带入，当前基线单独补充五卡映射。
+
+Chrome 独立与并排首页均加载真实牙刷，1440×900、390×844 首屏显示五卡。另查 360×740、430×932、390×650、844×390、1130×800 和英文窄屏，卡片未横向溢出，短屏需滚动。检查了旋转复位、模式选择、设备/刷牙/检测入口、牙位弹层、健康详情入口、成人/儿童/空记录和隔离浏览器下未观测、0%、单牙正值刷新。并排工作台无 hash 时默认助手，切换首页和直达 #home 均通过，最终验证未发现控制台或 HTTP 错误。截图在 output/playwright/home-five/。未做真机或 Flutter 测试，未提交、推送、合并、部署或构建 APK。
+
+---
+
 # HTML 在线原型部署 · 2026-12-19
 
 用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。

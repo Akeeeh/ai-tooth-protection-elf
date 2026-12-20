@@ -2,6 +2,24 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
+    homeFocus:['重点护理区域','Areas to focus on'],
+    homeUpper:['上牙','Upper'], homeLower:['下牙','Lower'],
+    homeArchLabel:['上下牙弓，左右按本人方向，紫色标出重点护理区域','Upper and lower arches, your left on the left. Purple marks focus areas.'],
+    homeFocusNote:['演示菌斑覆盖率 · 各区最高值','Demo plaque coverage · Peak per area'],
+    homeZero:['已检测牙位的演示菌斑覆盖率均为 0%。','All observed teeth have 0% demo plaque coverage.'],
+    homeUnseen:['暂无有效观测，完成并保存一次检测后查看。','No observations yet. Save a detection to see your results.'],
+    homeURFront:['右上前牙区','Upper right front teeth'],
+    homeURBack:['右上后牙区','Upper right back teeth'],
+    homeULFront:['左上前牙区','Upper left front teeth'],
+    homeULBack:['左上后牙区','Upper left back teeth'],
+    homeLLFront:['左下前牙区','Lower left front teeth'],
+    homeLLBack:['左下后牙区','Lower left back teeth'],
+    homeLRFront:['右下前牙区','Lower right front teeth'],
+    homeLRBack:['右下后牙区','Lower right back teeth'],
+    homeMorning:['早晨','AM'], homeEvening:['晚间','PM'],
+    homeMode:['当前模式','Mode'], homeHead:['刷头状态','Brush head'],
+    homeDuration:['2 分钟','2 min'], homeLeft:['剩余 58 天','58 days left'],
+
     assistantTitle:['关于口腔护理，慢慢聊','Let’s talk about oral care'],
     assistantSubtitle:['为 {name} 留一点了解护理的时间','A little time for {name} to explore oral care'],
     assistantDisclaimer:['仅供参考，不替代专业牙医检查。当前为 Mock 预设回复，未接入真实 AI，不进行诊断。','For reference only; not a substitute for a professional dental examination. Mock template replies; no live AI or diagnosis.'],
@@ -58,13 +76,13 @@
     languageEnglish:['英文界面与演示回复','English interface and demo replies'],
     languageSaved:['语言已保存；成员、设备与记录已保留','Language saved; member, device, and records kept'],
     languageStorageFailed:['语言已切换，但浏览器未允许保存偏好','Language changed; this browser could not save the preference'],
-    stage6Label:['Stage 6 HTML · 已确认','Stage 6 HTML · Confirmed'],
+    stage6Label:['五卡首页 · 已验收','Home screen · Approved'],
     oldApk:['下载 APK · Stage 6 · 0.6.0+20','Download APK · Stage 6 · 0.6.0+20'],
     cancel:['取消','Cancel'],
     clear:['清空','Clear'],
     languageToggle:['切换到 English','Switch to 简体中文'],
     reportNote:['HTML 报告通过浏览器打印 / 另存为 PDF；Stage 6 APK 使用原生 pdf / printing 并支持中英报告。手机系统打印与分享待实机验收。','Print or save the HTML report as PDF in your browser. The Stage 6 APK uses native pdf / printing with Chinese and English reports. Phone print and share dialogs await device testing.'],
-    stage6Note:['Stage 6 HTML / Design System 已获用户确认；Mock 助手、双语及本轮 UI 调整已迁移至 Flutter APK 0.6.0+20，真机验收待完成。','The user confirmed the Stage 6 HTML / Design System. Mock chat, bilingual UI and the approved visual updates are in Flutter APK 0.6.0+20; device acceptance is pending.']
+    stage6Note:['HTML 五卡首页已验收。Flutter APK 0.6.0+20 仍使用上一版首页。','The five-card HTML home screen has been approved. Flutter APK 0.6.0+20 still uses the previous home screen.']
   };
   // Source-language phrases are explicit resource entries, never translations of business values.
   const legacy = `
@@ -91,7 +109,7 @@
 Demo / 演示数据 · 本流程不采集照片、不筛选真实帧、不调用 AI。重新开始或切换成员会丢弃未保存草稿。|Demo / Sample data · No photo capture, real frame selection or AI. Restarting or switching members discards the unsaved draft.
 Stage 6 HTML · 牙齿 3D 集成 · 完整平台原型 · Demo / 演示数据。HTML / CSS / 原生 JavaScript 页面与本地 3D 模块。真实牙刷 GLB + 原生 WebGL；恒牙使用本地 DentalVista 单文件 HTML + __lite 教学模型，乳牙使用约3岁完整乳牙列教学模型，混合牙列暂不支持。未接后端、真实登录、硬件、图像识别或 AI 服务。|Stage 6 HTML · Local dental 3D integration · Demo / Sample data. HTML, CSS and vanilla JavaScript with local 3D modules. A real toothbrush GLB and offline DentalVista teaching models for permanent and primary teeth. Mixed dentition is unsupported. No backend, real login, hardware, image recognition or AI service.
 当前版本 |Current version: 
-本轮原型与 Design System 待用户视觉验收；所有业务交互均为演示。|This prototype and Design System await visual confirmation. All business interactions are simulated.
+五卡首页已验收，所有业务交互均为演示。|The five-card home screen has been approved. All interactions are simulated.
 AI 护牙精灵|AI Tooth Care Elf
 让每一次微笑，都被好好照顾|Care for every smile
 Demo / 演示数据|Demo / Sample data

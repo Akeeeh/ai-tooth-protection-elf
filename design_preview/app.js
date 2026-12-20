@@ -90,17 +90,95 @@ function chart(values,labels,large=false,color='green'){
  const lines=[];for(const point of points){if(point){if(!lines.length||lines[lines.length-1]===null)lines.push([]);lines[lines.length-1].push(point.join(','));}else if(lines[lines.length-1]!==null)lines.push(null);}const ink=color==='pink'?'#a34e7b':'#639274';
  return `<svg class="chart ${large?'trend-chart':''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="演示趋势：${labels.map((l,i)=>`${l} ${values[i]===null?'无数据':values[i]}`).join('，')}">${[.25,.6,1].map(t=>`<line class="grid" x1="${pad}" x2="${w-pad}" y1="${(h-24)*t}" y2="${(h-24)*t}"/>`).join('')}${lines.filter(Boolean).map(line=>`<polyline points="${line.join(' ')}" fill="none" stroke="${ink}" stroke-width="${large?2.5:2}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}${points.map((p,i)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="${large?4:3}" fill="white" stroke="${ink}" stroke-width="1.5"/>`:'').join('')}${labels.map((label,i)=>`<text x="${pad+i*(w-2*pad)/Math.max(1,labels.length-1)}" y="${h-2}" text-anchor="middle">${esc(label)}</text>`).join('')}</svg>`;
 }
+function focusAreaKey(fdi){
+ // FDI 1–4 and 5–8 use the same quadrant order for permanent and primary teeth.
+ const side=['homeUR','homeUL','homeLL','homeLR'][(Math.floor(fdi/10)-1)%4];
+ return side+(fdi%10<=3?'Front':'Back');
+}
+function focusAreas(teeth){
+ const peaks=new Map();
+ for(const tooth of teeth){
+   if(!(tooth.value>0))continue;
+   const area=focusAreaKey(tooth.fdi);
+   const peak=peaks.get(area);
+   if(!peak||tooth.value>peak.value||(tooth.value===peak.value&&tooth.fdi<peak.fdi)){
+     peaks.set(area,{...tooth,area});
+   }
+ }
+ return [...peaks.values()].sort((a,b)=>b.value-a.value||a.fdi-b.fdi).slice(0,3);
+}
+// Crown centres and rotation along one half of each arch, starting at the midline.
+const permanentArch=[[9,11,8],[25,16,28],[38,26,50],[47,39,65],[53,54,75],[57,72,82],[59,93,88],[59,114,92]];
+const primaryArch=[[10,12,10],[28,19,35],[41,33,60],[49,53,76],[53,77,85]];
+const crownShapes={
+ incisor:'M-8 -2 Q-9 -6 -5 -6 Q0 -7 5 -6 Q9 -6 8 -2 L6 4 Q0 9 -6 4Z',
+ canine:'M-7 -3 Q-6 -7 0 -8 Q6 -7 7 -3 Q8 3 2 8 Q0 10 -2 8 Q-8 3 -7 -3Z',
+ premolar:'M-7 -3 Q-7 -10 0 -9 Q7 -10 7 -3 L6 5 Q5 10 0 9 Q-6 10 -7 4Z',
+ molar:'M-9 -4 Q-9 -11 0 -9 Q10 -11 9 -2 L9 4 Q9 10 1 9 Q-8 11 -9 4Z'
+};
+function focusArches(teeth,focus){
+ const primary=displayDentition()==='primary',slots=primary?primaryArch:permanentArch;
+ const height=primary?94:128;
+ const drawJaw=upper=>{
+   const crowns=teeth.map(({fdi,value})=>{
+     const quadrant=(Math.floor(fdi/10)-1)%4;
+     if((quadrant<2)!==upper)return '';
+     const pos=fdi%10,[x,y,angle]=slots[pos-1];
+     // Mirror view: the member's left is on the left of the card.
+     const side=quadrant===1||quadrant===2?-1:1;
+     const type=pos<=2?'incisor':pos===3?'canine':primary||pos>=6?'molar':'premolar';
+     const peak=focus.find(t=>t.area===focusAreaKey(fdi));
+     const state=peak?.fdi===fdi?'peak':peak?'zone':'';
+     const fissure=type==='molar'?'M-5 -3 Q0 0 5 -3 M0 -2V3 M-4 5 Q0 1 4 5':type==='premolar'?'M-3 -1 Q0 2 3 -1':'M-4 -2 Q0 -3 4 -2';
+     return `<g class="crown ${state}${value===null?' unseen':''}" transform="translate(${side*x} ${y}) rotate(${side*angle})">
+       <path d="${crownShapes[type]}"/><path class="groove" d="${fissure}"/></g>`;
+   }).join('');
+   return `<div class="focus-jaw"><svg viewBox="-72 0 144 ${height}" aria-hidden="true">
+     <g transform="${upper?'translate(0 0)':'translate(0 '+height+') scale(1 -1)'}">${crowns}</g>
+    </svg><span>${tr(upper?'homeUpper':'homeLower')}</span></div>`;
+ };
+ return `<div class="focus-arches" role="img" aria-label="${tr('homeArchLabel')}">${drawJaw(true)}${drawJaw(false)}</div>`;
+}
+function brushingFocus(focus){
+ const names=focus.filter(t=>t.value===focus[0].value).map(t=>tr(t.area).replace(/区$/,''));
+ const areas=new Intl.ListFormat(state.language,{type:'conjunction'}).format(names);
+ return `<p class="focus-today"><strong>${areas}</strong></p>`;
+}
+function careFocus(){
+ const record=recordForModel(latestRecord());
+ const {known=0,teeth=[]}=record?window.Stage5Data.summarize(record):{};
+ const focus=focusAreas(teeth);
+ const title=`<div class="brush-line"><h2>${tr('homeFocus')}</h2>${link('详情','health')}</div>`;
+ if(!focus.length)return title+`<p class="muted">${tr(known?'homeZero':'homeUnseen')}</p>`;
+ const labels=focus.map(({fdi,value,area})=>{
+   return `<button data-tooth="${fdi}"><span>${tr(area)}</span><strong>${value}%</strong></button>`;
+ }).join('');
+ return title+brushingFocus(focus)+`<div class="focus-body">${focusArches(teeth,focus)}<div class="focus-list">${labels}</div></div><p class="focus-note">${tr('homeFocusNote')}</p>`;
+}
 function home(){
- const m=member(),s=summary(m.values),completed=m.weekly.filter(v=>v>=2).length;
- return heading(`${m.name}，微笑从今天开始`,'2026 年 12 月 3 日 · 星期四',demo)+
- `<section class="home-hero"><div class="hero-copy"><div><span class="pill">日常护理伙伴</span><h2>我的 AI 智能牙刷</h2></div><div class="hero-meta"><span class="pill dot">${state.connected?'模拟已连接':'模拟未连接'}</span><span class="battery">${icon('battery')}86%</span><span>V6 · 概念整机</span></div></div>${model()}<div class="hero-bottom"><p>给每一次微笑，多一点照顾。</p></div></section><div class="care-actions"><div><strong>今天，也认真照顾自己</strong><p class="section-caption">两分钟的日常，从一个小习惯开始。</p></div><div class="hero-actions">${button('开始刷牙','brush-start','primary','device')}${button('牙菌斑检测','scan-start','','scan')}</div></div>
- <div class="home-grid"><section class="card progress-card"><div class="card-head"><h2>今日刷牙</h2><span class="muted small">目标 2 次</span></div><div class="progress-row"><div><div class="metric">${m.done}<small>/ 2 次</small></div><p class="progress-note">${m.done?'早晨已完成，晚间继续加油':'今天的护理，从现在开始'}</p></div><div class="progress-ring" style="--value:${m.done*50}%"><span>${m.done*50}%<small>今日进度</small></span></div></div></section>
- <section class="card weekly"><div class="card-head"><h2>本周刷牙趋势</h2><span class="pill">达标 ${completed} 天</span></div>${chart(m.weekly,['一','二','三','四','五','六','日'])}<div class="chart-caption"><span>每天 2 次 · Demo</span><span>空白为无记录 / 尚未到来</span></div></section>
- <section class="card summary-card"><div class="card-head"><h2>最近菌斑摘要</h2>${link('详情','health')}</div><div class="summary-row"><div><div class="metric">${percent(s.avg)}</div><p class="section-caption">${s.known?`${s.known} / ${m.inventory.length} 牙位已检测`:'尚无演示检测记录'}</p></div><div class="mini-teeth" aria-hidden="true">${'<span></span>'.repeat(8)}</div></div><p class="section-caption">${s.known?'12.03 07:28 · 已检测牙位均值':'未检测不代表 0% 或健康'}</p></section></div>
- <div class="quick-grid">${tile('tooth','牙齿健康','看看每一颗牙的状态','health')}${tile('chat','AI 口腔助手','聊一聊日常护理','assistant')}${tile('user','家庭关怀','切换成员，分别查看','family')}</div>
- <div class="home-lower"><section class="card"><div class="card-head"><h2>当前刷牙模式</h2>${icon('spark')}</div><div class="mode-name">${state.brushMode}</div><p class="section-caption">中档强度 · 2 分钟演示计时</p><button class="text-btn" data-action="mode-picker">切换模式 ${icon('arrow')}</button></section>
- <section class="card"><div class="card-head"><h2>早晚刷牙日记</h2>${link('全部','archive')}</div><div class="diary-line">${icon('sun')}早晨<span class="time">${m.done?'07:25 · 已完成':'待完成'}</span></div><div class="diary-line">${icon('moon')}晚间<span class="time">尚未记录</span></div><details><summary class="muted small">展开最近使用</summary><p class="section-caption">${m.values.length?'12.02 21:10 · 日常清洁 · Demo':'暂无使用记录'}</p></details></section>
- <section class="card"><div class="card-head"><h2>刷头更换提醒</h2>${link('管理','device')}</div><div class="row between"><span class="section-caption">已使用 32 天</span><strong style="font-weight:var(--fw-regular)">剩余 58 天</strong></div><div class="tiny-track"><span style="width:35.6%"></span></div><p class="section-caption">按 90 天周期演示 · 请结合实际磨损</p></section></div>`;
+ const m=member();
+ return `<div class="home-board">
+  <section class="home-hero brush-main">
+   <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1><span class="pill demo">Demo</span></div>
+   <div class="brush-meta"><span class="pill dot">${state.connected?'模拟已连接':'模拟未连接'}</span><span>${icon('battery')}86%</span><span>V6</span></div>
+   ${model()}
+   <div class="brush-actions">${button('开始刷牙','brush-start','primary','device')}${button('牙菌斑检测','scan-start','','scan')}</div>
+  </section>
+  <section class="card brush-today">
+   <div class="brush-ring" style="--done:${m.done*50}%"><span>${m.done*50}%</span></div>
+   <div><h2>今日刷牙</h2><div class="metric">${m.done}<small> / 2 次</small></div></div>
+   <div class="brush-times">${['sun','moon'].map((name,i)=>`<span class="${m.done>i?'done':''}">${icon(name)}${tr(i?'homeEvening':'homeMorning')}${m.done>i?icon('check'):''}</span>`).join('')}</div>
+  </section>
+  <section class="card brush-mode">
+   <h2><button class="brush-line" data-action="mode-picker">${icon('spark')}<span>${tr('homeMode')}</span>${icon('arrow')}</button></h2>
+   <strong>${state.brushMode}</strong><span class="muted">${icon('clock')} ${tr('homeDuration')}</span>
+  </section>
+  <section class="card brush-head">
+   <h2><button class="brush-line" data-route="device">${icon('device')}<span>${tr('homeHead')}</span>${icon('arrow')}</button></h2>
+   <strong>${tr('homeLeft')}</strong><div class="head-life"><span></span></div>
+  </section>
+  <section class="card focus-card">${careFocus()}</section>
+ </div>`;
 }
 function dental(record=latestRecord()){return dental3D(recordForModel(record));}
 function dentalSnapshot(record){record=recordForModel(record);return {memberId:state.memberId,recordId:record?.id||null,dentition:displayDentition(),mode:'plaque',teeth:modelInventory().map(fdi=>({fdi,coverage:modelValue(recordForModel(record),fdi)}))};}
@@ -217,7 +295,7 @@ document.addEventListener('click',e=>{
  case 'dental-retry':render();break;
  case 'model-source':showModelSource();break;
  case 'model-license':showModelLicense();break;
- case 'about':modal('关于此原型',`<p class="notice">Stage 6 HTML · 牙齿 3D 集成 · 完整平台原型 · Demo / 演示数据。HTML / CSS / 原生 JavaScript 页面与本地 3D 模块。真实牙刷 GLB + 原生 WebGL；恒牙使用本地 DentalVista 单文件 HTML + __lite 教学模型，乳牙使用约3岁完整乳牙列教学模型，混合牙列暂不支持。未接后端、真实登录、硬件、图像识别或 AI 服务。</p><p class="section-caption">当前版本 ${esc(previewRevision)}。${button('模型来源与许可','model-source')}本轮原型与 Design System 待用户视觉验收；所有业务交互均为演示。</p>`);break;
+ case 'about':modal('关于此原型',`<p class="notice">Stage 6 HTML · 牙齿 3D 集成 · 完整平台原型 · Demo / 演示数据。HTML / CSS / 原生 JavaScript 页面与本地 3D 模块。真实牙刷 GLB + 原生 WebGL；恒牙使用本地 DentalVista 单文件 HTML + __lite 教学模型，乳牙使用约3岁完整乳牙列教学模型，混合牙列暂不支持。未接后端、真实登录、硬件、图像识别或 AI 服务。</p><p class="section-caption">当前版本 ${esc(previewRevision)}。${button('模型来源与许可','model-source')}五卡首页已验收，所有业务交互均为演示。</p>`);break;
  case 'logout':pauseTimer();go('login');toast('已退出演示');break;
  case 'language-save':toast(tr('languageSaved'));break;
  case 'language-toggle':setLanguage(state.language==='zh'?'en':'zh');break;

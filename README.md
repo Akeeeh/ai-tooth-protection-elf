@@ -38,7 +38,7 @@ node design_preview/serve.cjs
 启动成功后，在本机浏览器打开：
 
 ```text
-http://127.0.0.1:4173/design_preview/index.html
+http://127.0.0.1:4173/design_preview/index.html#home
 ```
 
 这是本地预览地址。无需本地启动时，可直接使用上方在线原型。
@@ -63,7 +63,9 @@ flutter run -d chrome
 | 口腔助手 | 离线模拟问答、成员上下文、取消与重试 |
 | 中英文界面 | HTML 与 Flutter 双语、独立语言偏好 |
 
-HTML 当前为 **stage6_v1.4**，Flutter 为 **stage6_v2.0**。Flutter 负责页面、导航和业务状态，仅 3D 区域使用 WebView；HTML、Flutter Web 与 Android 的本地记录相互独立。
+本分支的 HTML **stage6_v1.9** 已通过首页视觉验收。首页集中展示牙刷模型、今日刷牙、当前模式、刷头状态和重点护理区域。查看[五卡索引](docs/DEVELOPMENT.md)了解交互与演示数据。
+
+Flutter **stage6_v2.0** 和已发布的 APK、ZIP 仍保留原首页。Flutter 负责页面、导航和业务状态，仅 3D 区域使用 WebView；HTML、Flutter Web 与 Android 的本地记录相互独立。
 
 推荐体验：**演示登录 → 选择成员 → 刷牙计时 → 模拟检测 → 保存 → 档案 / 趋势 / PDF**。
 
@@ -100,4 +102,4 @@ tools/              构建、导出及专项检查脚本
 
 ---
 
-主页整理：2026-12-17。本次仅更新文档和项目展示，沿用原版本验证记录，未重新执行产品功能测试。
+网页版以 [Pages 最近成功部署的提交](https://github.com/Akeeeh/ai-tooth-protection-elf/actions/workflows/pages.yml)为准。分支预览请在本地启动对应版本。
