@@ -181,3 +181,11 @@
 - 原有大量未提交工作保留，不自动提交/推送；不重跑历史apply/prepare/finalize脚本覆盖当前成果。
 
 - Native兼容性探测禁止在实际展示canvas上调用getContext；牙刷异步GLB返回后必须由自身WebGL1渲染器独占初始化，牙齿由自己的WebGL2渲染器初始化。以真实ready/error判定加载，不用类型检测替代模型就绪。
+
+
+# 迭代维护入口（2026-12-20）
+
+- 新会话先读PROJECT_CONTEXT.md最新段落及docs/DEVELOPMENT.md的“按用户思维导图定位模块”索引。用户可直接说导图名称；默认维护HTML，明确涉及Flutter/Android/APK才检查原生。映射改变时增量更新现有索引。
+- 首次写入源码或交接前，fetch核对基线，在独立fix/或feat/分支操作；完整保存受控源码、资源、必要配置和有关未提交内容到archive/<真实基线标签>/唯一目录，排除.git、旧存档、缓存、密钥与个人数据。生成ARCHIVE_MANIFEST.md和SHA256SUMS.txt并逐项回读核验；失败停止，不覆写旧档、素材或冻结交付。
+- 实际修改默认验证后提交、推送到Akeeeh/ai-tooth-protection-elf独立分支，创建或更新指向main的PR；仅分析不改文件，仅本地不推送。只有用户明确要求同步上线/更新线上网页/合并发布时才继续合并和验证Pages；历史发布授权不延续。不强推、不重绑远端、不带入无关改动，archive/output及私有内容不上传。
+- 更新PROJECT_CONTEXT.md、CHANGELOG.md和必要索引，记录版本、存档、原因、文件、当轮验证和限制。网页改动默认不迁移Flutter、不构建APK或新Release；保留原有未知/0、成员隔离、模型就绪与演示边界约定。
