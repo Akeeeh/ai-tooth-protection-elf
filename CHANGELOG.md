@@ -1,3 +1,11 @@
+# 蓝色圆形定位标记 · HTML stage6_v1.18 → stage6_v1.19
+
+原编号标记通过 data-tooth 进入详情，转向后定时弹窗。design_preview/dental-viewer.js 将标记改为独立 data-locate 按钮，取消延迟弹窗。dental-controls.css 用蓝色同心圆替代编号与引线，定位后空心圈允许直接点牙面。app.js 的 toothDetail 直接显示详情，原下拉选择和摘要详情入口保留。stage6-messages.js 同步中英提示，index.html 更新缓存。
+
+改前 archive/stage6_v1.18-before-targets-1797860099104/ 已逐项回读核验 406 份。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。点击 14、26 号标记只转向，点对应牙面打开详情。临时数据验证鼠标和模拟触控点击 16、75，另查复位、成员切换与空记录。未见控制台或 HTTP 错误。密集投影可能重叠，定位时暂隐紧邻选中牙位的标记。未测真机或 Flutter。
+
+---
+
 # 牙位定位图标 · HTML stage6_v1.17 → stage6_v1.18
 
 原蓝色光晕在浅色牙面不明显。design_preview/dental-viewer.js 改为投影牙齿中心，显示带 FDI 编号的定位按钮和引线。沿用 data-tooth 选牙、转向与详情。dental-controls.css、stage6-messages.js 更新图标和中英图例，index.html 更新缓存。高亮筛选规则不变。图标属于网页层，模型截图不含标记。

@@ -27,28 +27,22 @@
   const viewport=stage.querySelector('.dental-viewport');
   const layer=document.createElement('div');
   layer.className='tooth-pins';
-  const ns='http://www.w3.org/2000/svg';
-  const guides=document.createElementNS(ns,'svg');
-  guides.setAttribute('aria-hidden','true');
-  layer.append(guides);
-  const pins=entries.map(tooth=>{
-   const mesh=tooth.meshes[0],id=tooth.fdi;
+  // Reuse the camera and the enamel mesh transform after each model frame.
+  let activeId=null;
+  const pins=entries.map(({fdi,meshes})=>{
+   const mesh=meshes[0];
    if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
    const button=document.createElement('button');
    button.type='button';
    button.hidden=true;
    button.className='tooth-pin';
-   button.dataset.tooth=id;
-   button.textContent=id;
-   button.setAttribute('aria-label',window.Stage6I18n.t('pinTooth',{id}));
-   const line=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');
-   dot.setAttribute('r',3);
-   guides.append(line,dot);
+   button.dataset.locate=fdi;
+   button.setAttribute('aria-label',window.Stage6I18n.t('pinTooth',{id:fdi}));
+   button.addEventListener('click',()=>focus(fdi));
    layer.append(button);
-   return {mesh,button,line,dot,point:center.clone(),upper:[1,2,5,6].includes(Math.floor(id/10))};
+   return {mesh,button,fdi,point:center.clone()};
   });
   viewport.append(layer);
-  // Project after the model step so jaw motion, gestures and camera moves share one frame.
   function project(){
    const w=viewport.clientWidth,h=viewport.clientHeight;
    if(!w||!h)return;
@@ -59,50 +53,28 @@
     let visible=Math.max(Math.abs(point.x),Math.abs(point.y),Math.abs(point.z))<=1;
     for(let node=mesh;visible&&node;node=node.parent)visible=node.visible;
     const x=Math.round((point.x+1)*w/2),y=Math.round((1-point.y)*h/2);
-    if(pin.x===x&&pin.y===y&&pin.visible===visible&&pin.w===w&&pin.h===h)continue;
-    Object.assign(pin,{x,y,visible,w,h});
+    if(pin.x===x&&pin.y===y&&pin.visible===visible&&pin.active===activeId)continue;
+    Object.assign(pin,{x,y,visible,active:activeId});
     changed=true;
-    pin.button.hidden=!visible;
-    pin.line.style.display=pin.dot.style.display=visible?'':'none';
    }
    if(!changed)return;
-   for(const upper of [true,false]){
-    const group=pins.filter(p=>p.visible&&p.upper===upper).sort((a,b)=>a.x-b.x);
-    if(!group.length)continue;
-    // Reserve the top right for reset. Pack dense clusters into additional rows.
-    const width=w-(upper?64:0);
-    const size=Math.min(44,Math.floor(width/Math.ceil(group.length/Math.max(1,Math.floor(h/88)))));
-    const columns=Math.max(1,Math.floor(width/size));
-    const rows=Math.ceil(group.length/columns);
-    for(let i=0;i<rows;i++){
-     const row=group.filter((_,j)=>j%rows===i);
-     let prev=-size/2;
-     for(const [j,pin] of row.entries()){
-      const {x,y,button,line,dot}=pin;
-      const px=Math.min(width-(row.length-j-.5)*size,Math.max(prev+size,x));
-      prev=px;
-      const margin=size*(.5+i);
-      const py=rows>1 ? (upper?margin:h-margin)
-       : upper ? Math.max(margin,Math.min(h/2-size/2,y-59))
-       : Math.min(h-margin,Math.max(h/2+size/2,y+59));
-      line.style.opacity=group.length>6 ? .35 : 1;
-      button.style.setProperty('--pin-size',size+'px');
-      button.style.left=px+'px';
-      button.style.top=py+'px';
-      button.classList.toggle('below',py>y);
-      line.setAttribute('x1',px);line.setAttribute('y1',py);
-      line.setAttribute('x2',x);line.setAttribute('y2',y);
-      dot.setAttribute('cx',x);dot.setAttribute('cy',y);
-     }
-    }
+   const active=pins.find(p=>p.fdi===activeId&&p.visible);
+   for(const pin of pins){
+    const {button,x,y}=pin;
+    // Leave the focused tooth accessible to the model's own ray picker.
+    button.hidden=!pin.visible||!!(active&&pin!==active&&Math.hypot(x-active.x,y-active.y)<15);
+    if(button.hidden)continue;
+    button.classList.toggle('located',pin===active);
+    button.style.left=x+'px';
+    button.style.top=y+'px';
    }
   }
-  let frameId,detailTimer;
+  let frameId;
   function cancel(){
    cancelAnimationFrame(frameId);
-   clearTimeout(detailTimer);
+   activeId=null;
   }
-  function focus(id,showDetail){
+  function focus(id){
    cancel();
    const tooth=entries.find(t=>t.fdi===id);
    if(!tooth)return false;
@@ -112,6 +84,7 @@
     region.dispatchEvent(new Event('input',{bubbles:true}));
     region.dispatchEvent(new Event('change',{bubbles:true}));
    }
+   activeId=id;
    const mesh=tooth.meshes[0];
    if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
    const point=mesh.localToWorld(mesh.geometry.boundingSphere.center.clone());
@@ -133,16 +106,13 @@
     v.camera.position.copy(controls.target).addScaledVector(offset,radius);
     controls.update();
     if(t<1)frameId=requestAnimationFrame(turn);
-    else detailTimer=setTimeout(()=>{if(stage.isConnected&&!document.querySelector('.modal'))showDetail()},450);
    }
    turn(began);
    return true;
   }
   controls.addEventListener('start',cancel);
-  stage.focusTooth=focus;
   return {cancel,project,dispose(){
    cancel();
-   delete stage.focusTooth;
    controls.removeEventListener('start',cancel);
    layer.remove();
   }};
