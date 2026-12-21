@@ -1,6 +1,6 @@
-# 迭代维护 · HTML stage6_v1.21 · 2026-12-22
+# 迭代维护 · HTML stage6_v1.22 · 2026-12-22
 
-先读 PROJECT_CONTEXT.md 最新段落和 docs/DEVELOPMENT.md 牙刷页五卡与牙齿健康页索引。五卡首页已验收，旧首页卡片映射及下方发布指令属于历史记录。默认维护 HTML，保留 Flutter stage6_v2.0 和冻结交付。映射变化时同步更新索引。
+先读 PROJECT_CONTEXT.md 最新段落和 docs/DEVELOPMENT.md 牙刷页五卡、日历与牙齿健康页索引。五卡首页已验收，旧首页卡片映射及下方发布指令属于历史记录。默认维护 HTML，保留 Flutter stage6_v2.0 和冻结交付。映射变化时同步更新索引。
 
 修改前核对 main，保留本地工作，在独立分支操作。将完整受控文件和有关未提交内容保存到唯一的 archive/<基线标签>/，排除旧快照、缓存、密钥和个人数据。生成 ARCHIVE_MANIFEST.md 与 SHA256SUMS.txt，逐项回读一致后再改。更新两份交接和变更记录。仅本地任务不推送，常规同步在验证后推送独立分支并创建或更新指向 main 的 PR。合并与上线需要当次明确指令。
 

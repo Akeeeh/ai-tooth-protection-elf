@@ -31,7 +31,7 @@ HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义
 
 ## 想修改某个功能，从哪里开始
 
-HTML stage6_v1.21 已整合下方五卡首页和牙齿健康页。用 #home 进入首页，点击牙齿健康验证跨页切换。
+HTML stage6_v1.22 已整合下方五卡首页、刷牙日历和牙齿健康页。用 #home 进入首页，点击牙齿健康验证跨页切换。
 
 | 修改目标 | 优先查看的文件 / 目录 |
 | --- | --- |
@@ -60,6 +60,7 @@ HTML stage6_v1.21 已整合下方五卡首页和牙齿健康页。用 #home 进�
 | --- | --- | --- |
 | 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 旋转和复位模型，核对 `state.connected`、86% 演示电量。卡内 `brush-start` 和 `scan-start` 分别进入刷牙和检测。 |
 | 今日刷牙卡片（今日刷牙打卡） | `.brush-today`、`.brush-ring` | 切换成员核对 `m.done`、每日两次目标和早晚标记，仍使用演示模板。 |
+| 今日刷牙卡片 → 刷牙日历 | `.calendar-link` → `#calendar` → `calendar()` → `BrushCalendar.render()` | stage6_v1.22 整合本地 v1.12。见 `brush-calendar.js`、`brush-calendar.css` 和 `stage6-messages.js`。用 `data-calendar` 切换周月、日期和返回，核对成员 weekly、今日 done、上周样例、模拟时刻与无记录状态。 |
 | 当前模式卡片（当前刷牙模式） | `.brush-mode` | 点击标题打开 `mode-picker`，选择后核对 `state.brushMode`。 |
 | 刷头状态卡片（刷头更换提醒） | `.brush-head`、`.head-life` | 按演示周期 90 天剩 58 天展示，点击标题进入 `#device`。 |
 | 重点护理区域卡片 | `.focus-card`、`careFocus()` | `recordForModel(latestRecord())` → `Stage5Data.summarize().teeth` → `focusAreas()`。当前成员与牙列最近记录按左右、上下及前牙（序号 1–3）和后牙（4 起）分区。按每区最大值取前三个正值区域，同值按 FDI 升序。`focusArches()` 和列表共用 `focusAreaKey()`。按本人方向绘制恒牙或乳牙弓，浅紫标区、深紫标峰值牙、空心虚线标未观测。`brushingFocus()` 在 `.focus-today` 用墨绿大字直接显示卡片所列最高值区域（含并列），无正值不指定重点。卡面保留区域名和百分比，点区域触发 `toothDetail()`，详情进入 `#health`。区分未观测、0% 和正值。 |

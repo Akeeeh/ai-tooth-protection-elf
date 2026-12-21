@@ -1,3 +1,13 @@
+# 刷牙日历并入五卡首页与牙齿健康页 · HTML stage6_v1.21 → stage6_v1.22
+
+首页原先缺少刷牙日历入口。以 f267bd8 为基线接入本地 v1.12 的日历改动，design_preview/brush-calendar.js 仅规范文件末尾换行，brush-calendar.css 与原版逐字节一致。app.js 接入今日刷牙卡片、#calendar 和周月切换，stage6-messages.js 增加双语文案，index.html 更新资源与缓存。保留 v1.21 健康页。演示记录按本机日期生成，时间为模拟值，未新增持久化或设备接入。
+
+整合工作区 archive/stage6_v1.21-before-calendar-1797870973491/ 的 407 份文件及日历工作区 archive/stage6_v1.12-local-before-sync-1797870982095/ 的 409 份文件均已逐项回读核验，原日历工作区未提交内容保留。
+
+Chrome 独立与并排 1440×900、390×844 验证五卡、日历，独立补测 360、430、短屏与横屏。周月、上期、回到今天、返回首页、刷新、键盘、英文与成员切换通过。上周林沐 10 次、悠悠 8 次、陈宇无记录。复测健康页蓝点转向未自动弹窗。未见控制台或 HTTP 错误。未测真机、Flutter，未发布。
+
+---
+
 # 五卡首页与牙齿健康页整合 · HTML stage6_v1.21
 
 在 PR #3 的 feat/home-five-cards（566c6e2，v1.9）合入 PR #4 的健康页（7d81902，v1.20）。保留首页五卡、牙弓、区域详情及健康页蓝色标记、固定模型中心、健康评级。未纳入其他工作区的刷牙日历。两版入口和文案在同一位置有改动，index.html 保留 home.css 并统一缓存版本，stage6-messages.js 同时保留两组文案。合并 app.js、dental-viewer.js、dental-controls.css 与开发索引，保留两条历史记录。

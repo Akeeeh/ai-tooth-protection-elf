@@ -2,6 +2,28 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
+    calTitle:["刷牙日历","Brushing calendar"],
+    calWeek:["周","Week"],
+    calMonth:["月","Month"],
+    calPrev:["上一周期","Previous period"],
+    calNext:["下一周期","Next period"],
+    calToday:["回到今天","Today"],
+    calBack:["返回首页","Back to home"],
+    calMiss:["未完成","Missed"],
+    calUnknown:["无记录","No data"],
+    calTotal:["总计","Total"],
+    calUnit:["次","sessions"],
+    calGoal:["有 {n} 天刷牙次数达标。","Daily goal met on {n} days."],
+    calEmpty:["此时段暂无刷牙记录","No brushing records for this period"],
+    calEarly:["最早刷牙时间","Earliest morning"],
+    calLate:["最晚刷牙时间","Latest evening"],
+    calVsWeek:["比上周 {n} 次","vs. last week: {n}"],
+    calVsMonth:["比上月 {n} 次","vs. last month: {n}"],
+    calNoCompare:["无对比数据","No comparison available"],
+    calWeekCount:["本周刷牙次数","Weekly brushing"],
+    calMonthCount:["本月刷牙次数","Monthly brushing"],
+    calAccum:["累计","Total"],
+    calDemo:["演示数据 · 每天早晚各一次为达标，时间为模拟示例。","Demo · The goal is one morning and one evening session. Times are simulated."],
     homeFocus:['重点护理区域','Areas to focus on'],
     homeUpper:['上牙','Upper'], homeLower:['下牙','Lower'],
     homeArchLabel:['上下牙弓，左右按本人方向，紫色标出重点护理区域','Upper and lower arches, your left on the left. Purple marks focus areas.'],
@@ -539,7 +561,7 @@ HTML 报告原型 · 浏览器打印 / 另存为 PDF|HTML report prototype · Pr
 切换手机竖屏预览|Switch to portrait
 横屏|Landscape
 竖屏|Portrait
-展开完整页面目录 · 17 个页面 + 牙位详情弹层 + 统一菌斑显示|All 17 pages + tooth details + shared plaque visualization
+展开完整页面目录 · 18 个页面 + 牙位详情弹层 + 统一菌斑显示|All 18 pages + tooth details + shared plaque visualization
 牙位详情：进入健康页后点任意牙齿|Tooth details: select a tooth on the dental health page
 直接打开可看页面；真实 3D 需本地 HTTP。请运行 start-preview.cmd。|Pages can open directly; 3D needs local HTTP. Run start-preview.cmd.
 `;
