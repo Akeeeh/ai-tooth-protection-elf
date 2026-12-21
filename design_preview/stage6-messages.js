@@ -2,6 +2,8 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
+    glowAbove:['橙光 / 超过 60%','Glow / Above 60%'],
+    glowPeak:['橙光 / 本次最高','Glow / Highest recorded'],
     careRating:['健康评级','Overall rating · Demo'],
     careExcellent:['优秀','Excellent'],
     careGood:['良好','Good'],

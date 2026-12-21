@@ -21,3 +21,14 @@
 .dental-actions-caption { margin:0 0 8px; }
 @media(min-width:600px) { .page-content .dental-embed .dental-capture-row { gap:8px; } }
 @media(prefers-reduced-motion:reduce) { .dental-embed .dental-capture-row button.btn { transition:none; } .dental-embed .dental-capture-row button.btn:active:not(:disabled) { transform:none; } }
+
+.dental-legend .focus-legend::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #ff931d;
+  box-shadow: 0 0 5px #ff931d;
+}

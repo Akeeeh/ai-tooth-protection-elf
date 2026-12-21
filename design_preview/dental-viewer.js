@@ -10,7 +10,90 @@
   })));
   try{return await assets.get(key);}catch(e){assets.delete(key);throw e;}
  }
- window.DentalViewer={mount(stage,snapshot,onSelect,onCapture){
+ // Only the health page opts in. Keep the original plaque shader and percentages.
+ function healthFocus(stage,m,teeth){
+  const peak=Math.max(0,...teeth.map(t=>t.coverage??0));
+  const ids=new Set(teeth.filter(({coverage:v})=>peak>60?v>60:peak>0&&v===peak).map(t=>t.fdi));
+  if(!ids.size)return;
+  const legend=stage.parentElement.querySelector('.dental-legend');
+  if(legend){
+   const label=document.createElement('span');
+   label.className='focus-legend';
+   label.textContent=window.Stage6I18n.t(peak>60?'glowAbove':'glowPeak');
+   legend.appendChild(label);
+  }
+  const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
+  const v=m.viewer,controls=v.controls,center=controls.target.clone();
+  const outline=v.outline;
+  outline.visibleEdgeColor.set(0xff931d);
+  outline.hiddenEdgeColor.set(0x000000);
+  outline.edgeGlow=1.1;
+  outline.edgeStrength=3;
+  outline.edgeThickness=1.4;
+  for(const t of entries){
+   for(const mat of Object.values(t.materials)){
+    mat.emissive.set(0xff6100);
+    mat.userData.baseEmissive=mat.emissive.clone();
+   }
+  }
+  function glow(){
+   const meshes=entries.flatMap(t=>t.meshes.filter(x=>x.visible));
+   v.setOutline(meshes);
+  }
+  glow();
+  m.interact.addEventListener('select',glow);
+  let frameId,detailTimer;
+  function cancel(){
+   cancelAnimationFrame(frameId);
+   clearTimeout(detailTimer);
+  }
+  function focus(id,showDetail){
+   cancel();
+   const tooth=entries.find(t=>t.fdi===id);
+   if(!tooth)return false;
+   const region=stage.querySelector('[data-dental-region]');
+   if(region.value!=='all'&&(!tooth.node.visible||!tooth.meshes.some(x=>x.visible))){
+    region.value='all';
+    region.dispatchEvent(new Event('input',{bubbles:true}));
+    region.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   const mesh=tooth.meshes[0];
+   if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+   const point=mesh.localToWorld(mesh.geometry.boundingSphere.center.clone());
+   const offset=v.camera.position.clone().sub(controls.target);
+   const start=Math.atan2(offset.x,offset.z);
+   // Use the actual arch orientation and avoid looking from behind the molars.
+   const end=Math.atan2(point.x-center.x,Math.max(2,point.z-center.z));
+   const delta=Math.atan2(Math.sin(end-start),Math.cos(end-start));
+   const radius=offset.length(),from=controls.target.clone();
+   const elevation=Math.atan2(offset.y,Math.hypot(offset.x,offset.z));
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const began=performance.now();
+   stage.querySelector('.dental-viewport').scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'});
+   function turn(now){
+    const t=reduced?1:Math.min(1,Math.max(0,(now-began)/480));
+    const k=t*t*(3-2*t),angle=start+delta*k,pitch=elevation*(1-k)+.1*k;
+    controls.target.copy(from).lerp(point,k);
+    offset.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch));
+    v.camera.position.copy(controls.target).addScaledVector(offset,radius);
+    controls.update();
+    if(t<1)frameId=requestAnimationFrame(turn);
+    else detailTimer=setTimeout(()=>{if(stage.isConnected&&!document.querySelector('.modal'))showDetail()},450);
+   }
+   turn(began);
+   return true;
+  }
+  controls.addEventListener('start',cancel);
+  stage.focusTooth=focus;
+  return {cancel,glow,dispose(){
+   cancel();
+   delete stage.focusTooth;
+   controls.removeEventListener('start',cancel);
+   m.interact.removeEventListener('select',glow);
+  }};
+ }
+ window.DentalViewer={mount(stage,snapshot,onSelect,onCapture,enableFocus=false){
+  let focus;
   const captureKey=JSON.stringify([snapshot.memberId,snapshot.dentition,snapshot.recordId??'unknown']);
   const frame=stage.querySelector('iframe'),status=stage.querySelector('.dental-status');
   const controls=[...stage.querySelectorAll('button:not([data-action]),input,select')];
@@ -37,6 +120,7 @@
     const win=frame.contentWindow;if(win?.__careBridgeError)throw Error(win.__careBridgeError);
     if(win?.__lite?.ready===true&&typeof win.__careReset==='function'){
      clearInterval(poll);clearTimeout(timeout);child=win;child.addEventListener('care-model-message',selected);apply();
+     if(enableFocus)focus=healthFocus(stage,child.__lite,snapshot.teeth);
      stage.dataset.dentalState='ready';status.hidden=true;controls.forEach(c=>c.disabled=false);
      observer=new IntersectionObserver(entries=>{if(!disposed)child.__lite.viewer.renderer.setAnimationLoop(entries.some(e=>e.isIntersecting)?()=>child.__lite.viewer.step():null);});observer.observe(stage);
     } else if(performance.now()-started>30000){clearInterval(poll);fail();}
@@ -55,11 +139,11 @@
     case 'fit':m.viewer.resize();break;case 'view':onCapture?.(captures.get(captureKey)??null);break;
     case 'clear':m.plaque.clearAll();break;case 'restore':apply();break;
     case 'in':m.zoom(.82);break;case 'out':m.zoom(1.22);break;
-    case 'reset':child.__careReset();m.setRegion('all');m.model.setJawOpen(.25);stage.querySelector('[data-dental-jaw]').value='25';stage.querySelector('[data-dental-region]').value='all';break;
+    case 'reset':focus?.cancel();child.__careReset();m.setRegion('all');focus?.glow();m.model.setJawOpen(.25);stage.querySelector('[data-dental-jaw]').value='25';stage.querySelector('[data-dental-region]').value='all';break;
    }
   };
-  const change=event=>{if(!child)return;const m=child.__lite;if(event.target.matches('[data-dental-region]'))m.setRegion(event.target.value);if(event.target.matches('[data-dental-jaw]'))m.model.setJawOpen(Number(event.target.value)/100);};
+  const change=event=>{if(!child)return;const m=child.__lite;if(event.target.matches('[data-dental-region]')){focus?.cancel();m.setRegion(event.target.value);focus?.glow();}if(event.target.matches('[data-dental-jaw]'))m.model.setJawOpen(Number(event.target.value)/100);};
   stage.addEventListener('click',click);stage.addEventListener('input',change);
-  return ()=>{disposed=true;clearTimeout(timeout);clearInterval(poll);observer?.disconnect();stage.removeEventListener('click',click);stage.removeEventListener('input',change);if(child){child.removeEventListener('care-model-message',selected);child.__careDispose?.();}};
+  return ()=>{disposed=true;focus?.dispose();clearTimeout(timeout);clearInterval(poll);observer?.disconnect();stage.removeEventListener('click',click);stage.removeEventListener('input',change);if(child){child.removeEventListener('care-model-message',selected);child.__careDispose?.();}};
  }};
 })();

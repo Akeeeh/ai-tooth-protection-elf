@@ -1,3 +1,11 @@
+# 牙齿健康高亮与转向 · HTML stage6_v1.15 → stage6_v1.16
+
+原模型只显示菌斑着色，选牙直接弹窗。仅在 #health 就绪后由 design_preview/dental-viewer.js 按有效覆盖率添加橙色发光轮廓。优先所有 >60% 的牙位，否则取全部并列最高非零值。未观测及全零不高亮，摘要仍只列 >60%。app.js 从模型、牙位选择器和摘要共用 toothDetail，发光牙先依据实际坐标转向，再打开详情。dental-controls.css 和 stage6-messages.js 增加中英图例，index.html 更新缓存。共享模型和演示记录不变。
+
+改前 archive/stage6_v1.15-before-glow-1797823006407/ 已逐项核验 406 个文件。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏与横屏。默认 36% 并列高亮，直接点击 22、下拉选择 26 验证转向。浏览器临时数据检查超过 60%、60% 并列、全零、无记录、16/26 左右转向和乳牙 75、成员切换、复位、截图、英文、档案详情隔离。未见控制台或 HTTP 错误。未测真机和 Flutter。
+
+---
+
 # 健康评级文案 · HTML stage6_v1.13 → stage6_v1.15
 
 按要求将 design_preview/stage6-messages.js 的 careRating 中文改为“健康评级”，保留原样式、英文及计算规则。index.html 更新缓存版本，避开已回退的 v1.14。改前 archive/stage6_v1.13-before-health-label-1797822494903/ 已逐项核验 406 个文件。Chrome 并排与独立 1440×900、390×844 以及独立 360、430、短屏和横屏均显示新标签及原评级结果，无控制台或 HTTP 错误。未测真机及 Flutter。
