@@ -31,6 +31,8 @@ HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义
 
 ## 想修改某个功能，从哪里开始
 
+HTML stage6_v1.21 已整合下方五卡首页和牙齿健康页。用 #home 进入首页，点击牙齿健康验证跨页切换。
+
 | 修改目标 | 优先查看的文件 / 目录 |
 | --- | --- |
 | HTML页面、导航和演示入口 | [app.js](../design_preview/app.js)、[index.html](../design_preview/index.html) |
@@ -63,6 +65,17 @@ HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义
 | 重点护理区域卡片 | `.focus-card`、`careFocus()` | `recordForModel(latestRecord())` → `Stage5Data.summarize().teeth` → `focusAreas()`。当前成员与牙列最近记录按左右、上下及前牙（序号 1–3）和后牙（4 起）分区。按每区最大值取前三个正值区域，同值按 FDI 升序。`focusArches()` 和列表共用 `focusAreaKey()`。按本人方向绘制恒牙或乳牙弓，浅紫标区、深紫标峰值牙、空心虚线标未观测。`brushingFocus()` 在 `.focus-today` 用墨绿大字直接显示卡片所列最高值区域（含并列），无正值不指定重点。卡面保留区域名和百分比，点区域触发 `toothDetail()`，详情进入 `#health`。区分未观测、0% 和正值。 |
 
 本版首页取消独立的周趋势、菌斑摘要、早晚日记和三个快捷入口。家庭、助手和牙齿健康仍可经原导航访问。旧版首页映射仅适用于 stage6_v1.4。验收时切换林沐、悠悠、陈宇，依次核对恒牙、乳牙与空状态。390×844 首屏可读墨绿标题，向下滚动查看完整牙弓。
+
+### 牙齿健康页（HTML stage6_v1.20）
+
+| 用户叫法与路由 | UI 与事件 | 数据、样式与验证 |
+| --- | --- | --- |
+| 牙齿 3D 卡片 #health | app.js 的 health → dental3D，dental-viewer.js 处理截图、复位与查看 | dental-controls.css、assets/web/dental/care-bridge.js。等待 ready，切换成员后检查截图隔离。#record 和 #result 仍为完整工具栏。 |
+| 牙位定位图标与点击转向 #health | dental-viewer.js 的 healthFocus 在 project 中投影蓝点，data-locate 按钮只执行 focus。定位、旋转和缩放共用初始全口中心，不允许平移。模型选牙经 selected 进入 app.js 的 toothDetail | dental-controls.css 的 .tooth-pin、stage6-messages.js 图例。点蓝点只转向，点空心圈里的牙面才打开详情。检查左右后牙、复位、切换牙列和无记录。 |
+| 牙位详情弹窗 | app.js 的 toothDetail → modal | dental-controls.css 的 .tooth-dialog 与 .tooth-detail-body。短屏滚动时检查关闭按钮、键盘焦点。 |
+| 护理摘要、重点护理区域 #health | healthSummary → data-tooth → toothDetail | modelInventory、modelValue、summary 与 stage6-messages.js。复用 health-stats 和 flow-actions。检查 0%、未观测、60% 及超过 60% 的牙位。 |
+
+根目录运行 node design_preview/serve.cjs，分别打开 /design_preview/index.html#health 与 /design_preview/index.html?app=1#health。
 
 ### 修改数据或模型时必须保留的约定
 

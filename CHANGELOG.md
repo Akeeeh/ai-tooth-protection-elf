@@ -1,3 +1,83 @@
+# 五卡首页与牙齿健康页整合 · HTML stage6_v1.21
+
+在 PR #3 的 feat/home-five-cards（566c6e2，v1.9）合入 PR #4 的健康页（7d81902，v1.20）。保留首页五卡、牙弓、区域详情及健康页蓝色标记、固定模型中心、健康评级。未纳入其他工作区的刷牙日历。两版入口和文案在同一位置有改动，index.html 保留 home.css 并统一缓存版本，stage6-messages.js 同时保留两组文案。合并 app.js、dental-viewer.js、dental-controls.css 与开发索引，保留两条历史记录。
+
+合并前逐项回读校验 archive/stage6_v1.9-before-home-health-1797861357307/ 的 407 份文件和 archive/stage6_v1.20-before-home-health-1797861339891/ 的 406 份文件。首页核心函数及 home.css 对照 566c6e2 一致，健康页核心函数、详情、模型适配与样式对照 7d81902 一致。
+
+Chrome 独立与并排 1440×900、390×844 验证首页五卡、牙刷与牙齿模型就绪、导航和健康摘要。独立页另查首页区域详情、14 与 26 号标记转向和牙面详情、英文儿童首页与乳牙健康页。通过的检查未见控制台或 HTTP 错误。并排直接加载 /design_preview/index.html#home，已打开的工作台用页面选择器切换，仅更改地址片段不会重载内页。未测真机和 Flutter，未合并 main 或部署。
+
+---
+
+# 健康页固定模型中心 · HTML stage6_v1.19 → stage6_v1.20
+
+定位时原先将相机目标插值到单颗牙，且双指缩放可附带平移。design_preview/dental-viewer.js 的 healthFocus 改为保留每套模型初始全口中心，关闭平移和指针中心缩放，定位仅改变视角。dental-controls.css 缩小标记光晕，保持点击范围，index.html 刷新缓存。改前 archive/stage6_v1.19-before-pivot-1797860466529/ 已逐项回读核验 406 份。
+
+Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。定位 26、点牙面查看详情、鼠标旋转、滚轮放大缩小及复位通过。成人、儿童、无记录成员模拟双指缩放前后目标坐标一致。未见控制台或 HTTP 错误。未测真机和 Flutter。
+
+---
+
+# 蓝色圆形定位标记 · HTML stage6_v1.18 → stage6_v1.19
+
+原编号标记通过 data-tooth 进入详情，转向后定时弹窗。design_preview/dental-viewer.js 将标记改为独立 data-locate 按钮，取消延迟弹窗。dental-controls.css 用蓝色同心圆替代编号与引线，定位后空心圈允许直接点牙面。app.js 的 toothDetail 直接显示详情，原下拉选择和摘要详情入口保留。stage6-messages.js 同步中英提示，index.html 更新缓存。
+
+改前 archive/stage6_v1.18-before-targets-1797860099104/ 已逐项回读核验 406 份。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。点击 14、26 号标记只转向，点对应牙面打开详情。临时数据验证鼠标和模拟触控点击 16、75，另查复位、成员切换与空记录。未见控制台或 HTTP 错误。密集投影可能重叠，定位时暂隐紧邻选中牙位的标记。未测真机或 Flutter。
+
+---
+
+# 牙位定位图标 · HTML stage6_v1.17 → stage6_v1.18
+
+原蓝色光晕在浅色牙面不明显。design_preview/dental-viewer.js 改为投影牙齿中心，显示带 FDI 编号的定位按钮和引线。沿用 data-tooth 选牙、转向与详情。dental-controls.css、stage6-messages.js 更新图标和中英图例，index.html 更新缓存。高亮筛选规则不变。图标属于网页层，模型截图不含标记。
+
+改前 archive/stage6_v1.17-before-pins-1797824311882/ 已回读核验 406 份文件。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。验证定位按钮、张口、缩放、下颌筛选、复位、成员切换和空记录。临时数据核对 16、26 左右转向、乳牙 75 和 360×640 下全部 32 颗同时标记的点击中心。极密集时仍可能出现引线交叉。未见控制台或 HTTP 错误。未测真机或 Flutter。
+
+---
+
+# 牙位蓝光和详情弹窗 · HTML stage6_v1.16 → stage6_v1.17
+
+design_preview/dental-viewer.js 及 dental-controls.css、stage6-messages.js 将橙光和图例改为蓝色。原手机弹窗标题栏为不透明白底，自动聚焦关闭按钮时焦点圈超出白底。app.js 与 dental-controls.css 让牙位弹窗先接收焦点，标题栏透明，正文独立滚动，保留键盘焦点提示。index.html 更新缓存。修改前 archive/stage6_v1.16-before-blue-1797824067442/ 已逐项回读校验 406 份文件。
+
+Chrome 独立与并排 1440×900、390×844 验证蓝光图例与弹窗。另查独立 360、430、短屏、横屏、点击 22 号牙、英文、头部固定、关闭、Tab、Shift+Tab 和 Escape。未见控制台或 HTTP 错误。未测真机与 Flutter。
+
+---
+
+# 牙齿健康高亮与转向 · HTML stage6_v1.15 → stage6_v1.16
+
+原模型只显示菌斑着色，选牙直接弹窗。仅在 #health 就绪后由 design_preview/dental-viewer.js 按有效覆盖率添加橙色发光轮廓。优先所有 >60% 的牙位，否则取全部并列最高非零值。未观测及全零不高亮，摘要仍只列 >60%。app.js 从模型、牙位选择器和摘要共用 toothDetail，发光牙先依据实际坐标转向，再打开详情。dental-controls.css 和 stage6-messages.js 增加中英图例，index.html 更新缓存。共享模型和演示记录不变。
+
+改前 archive/stage6_v1.15-before-glow-1797823006407/ 已逐项核验 406 个文件。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏与横屏。默认 36% 并列高亮，直接点击 22、下拉选择 26 验证转向。浏览器临时数据检查超过 60%、60% 并列、全零、无记录、16/26 左右转向和乳牙 75、成员切换、复位、截图、英文、档案详情隔离。未见控制台或 HTTP 错误。未测真机和 Flutter。
+
+---
+
+# 健康评级文案 · HTML stage6_v1.13 → stage6_v1.15
+
+按要求将 design_preview/stage6-messages.js 的 careRating 中文改为“健康评级”，保留原样式、英文及计算规则。index.html 更新缓存版本，避开已回退的 v1.14。改前 archive/stage6_v1.13-before-health-label-1797822494903/ 已逐项核验 406 个文件。Chrome 并排与独立 1440×900、390×844 以及独立 360、430、短屏和横屏均显示新标签及原评级结果，无控制台或 HTTP 错误。未测真机及 Flutter。
+
+---
+
+# 牙齿健康页恢复 stage6_v1.13
+
+按用户要求撤销 v1.14 的评级放大及文案调整。app.js、stage6-messages.js、typography.css、index.html 与开发索引恢复到 73b6898，评级计算不变。回退前 archive/stage6_v1.14-before-revert-1797790257438/ 的 406 个文件均已回读校验。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏及横屏。已核对旧版评级、三项模型操作入口与版本，无控制台或 HTTP 错误。未测真机及 Flutter。
+
+---
+
+# 健康页评级字号 · HTML stage6_v1.13 → stage6_v1.14
+
+原评级使用普通标题和小标签，弱于统计数字。design_preview/app.js 改用独立 care-rating，stage6-messages.js 去除总括点评前缀，typography.css 局部放大标签和结果，index.html 更新缓存版本。评级规则未变。改前 archive/stage6_v1.13-before-rating-1797790083803/ 共 406 份已逐项回读校验。
+
+Chrome 独立和并排 1440×900、390×844，独立另查 360、430、短屏、横屏及英文。评级标签 38px、结果 42px、统计数字 36px，摘要无横向溢出，未见控制台及 HTTP 错误。未测真机和 Flutter。
+
+---
+
+# 牙齿健康页 · HTML stage6_v1.13 · 2026-12-21
+
+以 main 2000345（stage6_v1.4）为基线，版本号避开独立工作区的 v1.5–v1.12，不包含五卡首页及刷牙日历。改前 archive/stage6_v1.4-before-health-1797789666834/ 已存档 406 个受控文件并逐项回读比对 SHA256。
+
+健康页与记录详情共用模板，模型工具栏还用于检测结果。design_preview/app.js 仅在 #health 精简为截图、复位、查看截图，将来源许可移至下一步卡片，合并页尾提示。护理摘要按当前牙列有效观测计算，均值不超过 20%、40%、60% 依次为优秀、良好、合格，超过 60% 显示需就医，仅为演示分档。正值计数，超过 60% 的牙位按区域分组，未观测不评级。stage6-messages.js 增加中英文，index.html 更新缓存版本。
+
+Chrome 独立和并排 1440×900、390×844，独立另查 360、430、短屏与横屏。验证模型就绪、截图和复位、成员切换、空数据、英文、刷新、记录详情。临时数据覆盖分档边界、60% 排除和牙位详情。未见控制台错误或 HTTP 错误。未测真机和 Flutter，未发布。
+
+---
+
 # HTML stage6_v1.9 五卡首页验收 · 2026-12-20
 
 - 从 main 的 stage6_v1.4 汇总五次首页迭代。将刷牙和检测操作放进主卡，保留今日刷牙、模式与刷头状态，新增重点护理区域。用墨绿区域名、成人或儿童牙弓和区域峰值替代编号提示。

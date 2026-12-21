@@ -10,7 +10,118 @@
   })));
   try{return await assets.get(key);}catch(e){assets.delete(key);throw e;}
  }
- window.DentalViewer={mount(stage,snapshot,onSelect,onCapture){
+ // Only the health page opts in. Keep the original plaque shader and percentages.
+ function healthFocus(stage,m,teeth){
+  // Keep each dentition's initial full-mouth pivot, even without markers.
+  const v=m.viewer,controls=v.controls,center=controls.target.clone();
+  controls.enablePan=false;
+  controls.zoomToCursor=false;
+  const peak=Math.max(0,...teeth.map(t=>t.coverage??0));
+  const ids=new Set(teeth.filter(({coverage:v})=>peak>60?v>60:peak>0&&v===peak).map(t=>t.fdi));
+  if(!ids.size)return;
+  const legend=stage.parentElement.querySelector('.dental-legend');
+  if(legend){
+   const label=document.createElement('span');
+   label.className='focus-legend';
+   label.textContent=window.Stage6I18n.t(peak>60?'pinAbove':'pinPeak');
+   legend.appendChild(label);
+  }
+  const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
+  const viewport=stage.querySelector('.dental-viewport');
+  const layer=document.createElement('div');
+  layer.className='tooth-pins';
+  // Reuse the camera and the enamel mesh transform after each model frame.
+  let activeId=null;
+  const pins=entries.map(({fdi,meshes})=>{
+   const mesh=meshes[0];
+   if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+   const button=document.createElement('button');
+   button.type='button';
+   button.hidden=true;
+   button.className='tooth-pin';
+   button.dataset.locate=fdi;
+   button.setAttribute('aria-label',window.Stage6I18n.t('pinTooth',{id:fdi}));
+   button.addEventListener('click',()=>focus(fdi));
+   layer.append(button);
+   return {mesh,button,fdi,point:center.clone()};
+  });
+  viewport.append(layer);
+  function project(){
+   const w=viewport.clientWidth,h=viewport.clientHeight;
+   if(!w||!h)return;
+   let changed=false;
+   for(const pin of pins){
+    const {mesh,point}=pin;
+    point.copy(mesh.geometry.boundingSphere.center).applyMatrix4(mesh.matrixWorld).project(v.camera);
+    let visible=Math.max(Math.abs(point.x),Math.abs(point.y),Math.abs(point.z))<=1;
+    for(let node=mesh;visible&&node;node=node.parent)visible=node.visible;
+    const x=Math.round((point.x+1)*w/2),y=Math.round((1-point.y)*h/2);
+    if(pin.x===x&&pin.y===y&&pin.visible===visible&&pin.active===activeId)continue;
+    Object.assign(pin,{x,y,visible,active:activeId});
+    changed=true;
+   }
+   if(!changed)return;
+   const active=pins.find(p=>p.fdi===activeId&&p.visible);
+   for(const pin of pins){
+    const {button,x,y}=pin;
+    // Leave the focused tooth accessible to the model's own ray picker.
+    button.hidden=!pin.visible||!!(active&&pin!==active&&Math.hypot(x-active.x,y-active.y)<15);
+    if(button.hidden)continue;
+    button.classList.toggle('located',pin===active);
+    button.style.left=x+'px';
+    button.style.top=y+'px';
+   }
+  }
+  let frameId;
+  function cancel(){
+   cancelAnimationFrame(frameId);
+   activeId=null;
+  }
+  function focus(id){
+   cancel();
+   const tooth=entries.find(t=>t.fdi===id);
+   if(!tooth)return false;
+   const region=stage.querySelector('[data-dental-region]');
+   if(region.value!=='all'&&(!tooth.node.visible||!tooth.meshes.some(x=>x.visible))){
+    region.value='all';
+    region.dispatchEvent(new Event('input',{bubbles:true}));
+    region.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   activeId=id;
+   const mesh=tooth.meshes[0];
+   if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+   const point=mesh.localToWorld(mesh.geometry.boundingSphere.center.clone());
+   const offset=v.camera.position.clone().sub(controls.target);
+   const start=Math.atan2(offset.x,offset.z);
+   // Use the actual arch orientation and avoid looking from behind the molars.
+   const end=Math.atan2(point.x-center.x,Math.max(2,point.z-center.z));
+   const delta=Math.atan2(Math.sin(end-start),Math.cos(end-start));
+   const radius=offset.length();
+   const elevation=Math.atan2(offset.y,Math.hypot(offset.x,offset.z));
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const began=performance.now();
+   stage.querySelector('.dental-viewport').scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'});
+   function turn(now){
+    const t=reduced?1:Math.min(1,Math.max(0,(now-began)/480));
+    const k=t*t*(3-2*t),angle=start+delta*k,pitch=elevation*(1-k)+.1*k;
+    controls.target.copy(center);
+    offset.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch));
+    v.camera.position.copy(controls.target).addScaledVector(offset,radius);
+    controls.update();
+    if(t<1)frameId=requestAnimationFrame(turn);
+   }
+   turn(began);
+   return true;
+  }
+  controls.addEventListener('start',cancel);
+  return {cancel,project,dispose(){
+   cancel();
+   controls.removeEventListener('start',cancel);
+   layer.remove();
+  }};
+ }
+ window.DentalViewer={mount(stage,snapshot,onSelect,onCapture,enableFocus=false){
+  let focus;
   const captureKey=JSON.stringify([snapshot.memberId,snapshot.dentition,snapshot.recordId??'unknown']);
   const frame=stage.querySelector('iframe'),status=stage.querySelector('.dental-status');
   const controls=[...stage.querySelectorAll('button:not([data-action]),input,select')];
@@ -37,8 +148,9 @@
     const win=frame.contentWindow;if(win?.__careBridgeError)throw Error(win.__careBridgeError);
     if(win?.__lite?.ready===true&&typeof win.__careReset==='function'){
      clearInterval(poll);clearTimeout(timeout);child=win;child.addEventListener('care-model-message',selected);apply();
+     if(enableFocus)focus=healthFocus(stage,child.__lite,snapshot.teeth);
      stage.dataset.dentalState='ready';status.hidden=true;controls.forEach(c=>c.disabled=false);
-     observer=new IntersectionObserver(entries=>{if(!disposed)child.__lite.viewer.renderer.setAnimationLoop(entries.some(e=>e.isIntersecting)?()=>child.__lite.viewer.step():null);});observer.observe(stage);
+     observer=new IntersectionObserver(entries=>{if(!disposed)child.__lite.viewer.renderer.setAnimationLoop(entries.some(e=>e.isIntersecting)?()=>{child.__lite.viewer.step();focus?.project();}:null);});observer.observe(stage);
     } else if(performance.now()-started>30000){clearInterval(poll);fail();}
    }catch(error){clearInterval(poll);fail();}},40);
   }).catch(fail);
@@ -55,11 +167,11 @@
     case 'fit':m.viewer.resize();break;case 'view':onCapture?.(captures.get(captureKey)??null);break;
     case 'clear':m.plaque.clearAll();break;case 'restore':apply();break;
     case 'in':m.zoom(.82);break;case 'out':m.zoom(1.22);break;
-    case 'reset':child.__careReset();m.setRegion('all');m.model.setJawOpen(.25);stage.querySelector('[data-dental-jaw]').value='25';stage.querySelector('[data-dental-region]').value='all';break;
+    case 'reset':focus?.cancel();child.__careReset();m.setRegion('all');m.model.setJawOpen(.25);stage.querySelector('[data-dental-jaw]').value='25';stage.querySelector('[data-dental-region]').value='all';break;
    }
   };
-  const change=event=>{if(!child)return;const m=child.__lite;if(event.target.matches('[data-dental-region]'))m.setRegion(event.target.value);if(event.target.matches('[data-dental-jaw]'))m.model.setJawOpen(Number(event.target.value)/100);};
+  const change=event=>{if(!child)return;const m=child.__lite;if(event.target.matches('[data-dental-region]')){focus?.cancel();m.setRegion(event.target.value);}if(event.target.matches('[data-dental-jaw]'))m.model.setJawOpen(Number(event.target.value)/100);};
   stage.addEventListener('click',click);stage.addEventListener('input',change);
-  return ()=>{disposed=true;clearTimeout(timeout);clearInterval(poll);observer?.disconnect();stage.removeEventListener('click',click);stage.removeEventListener('input',change);if(child){child.removeEventListener('care-model-message',selected);child.__careDispose?.();}};
+  return ()=>{disposed=true;focus?.dispose();clearTimeout(timeout);clearInterval(poll);observer?.disconnect();stage.removeEventListener('click',click);stage.removeEventListener('input',change);if(child){child.removeEventListener('care-model-message',selected);child.__careDispose?.();}};
  }};
 })();
