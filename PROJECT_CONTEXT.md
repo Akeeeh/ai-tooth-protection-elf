@@ -1,3 +1,11 @@
+# 健康页固定模型中心 · HTML stage6_v1.19 → stage6_v1.20
+
+定位时原先将相机目标插值到单颗牙，且双指缩放可附带平移。design_preview/dental-viewer.js 的 healthFocus 改为保留每套模型初始全口中心，关闭平移和指针中心缩放，定位仅改变视角。dental-controls.css 缩小标记光晕，保持点击范围，index.html 刷新缓存。改前 archive/stage6_v1.19-before-pivot-1797860466529/ 已逐项回读核验 406 份。
+
+Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。定位 26、点牙面查看详情、鼠标旋转、滚轮放大缩小及复位通过。成人、儿童、无记录成员模拟双指缩放前后目标坐标一致。未见控制台或 HTTP 错误。未测真机和 Flutter。
+
+---
+
 # 蓝色圆形定位标记 · HTML stage6_v1.18 → stage6_v1.19
 
 原编号标记通过 data-tooth 进入详情，转向后定时弹窗。design_preview/dental-viewer.js 将标记改为独立 data-locate 按钮，取消延迟弹窗。dental-controls.css 用蓝色同心圆替代编号与引线，定位后空心圈允许直接点牙面。app.js 的 toothDetail 直接显示详情，原下拉选择和摘要详情入口保留。stage6-messages.js 同步中英提示，index.html 更新缓存。

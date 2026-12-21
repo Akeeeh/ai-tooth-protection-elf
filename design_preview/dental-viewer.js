@@ -12,6 +12,10 @@
  }
  // Only the health page opts in. Keep the original plaque shader and percentages.
  function healthFocus(stage,m,teeth){
+  // Keep each dentition's initial full-mouth pivot, even without markers.
+  const v=m.viewer,controls=v.controls,center=controls.target.clone();
+  controls.enablePan=false;
+  controls.zoomToCursor=false;
   const peak=Math.max(0,...teeth.map(t=>t.coverage??0));
   const ids=new Set(teeth.filter(({coverage:v})=>peak>60?v>60:peak>0&&v===peak).map(t=>t.fdi));
   if(!ids.size)return;
@@ -23,7 +27,6 @@
    legend.appendChild(label);
   }
   const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
-  const v=m.viewer,controls=v.controls,center=controls.target.clone();
   const viewport=stage.querySelector('.dental-viewport');
   const layer=document.createElement('div');
   layer.className='tooth-pins';
@@ -93,7 +96,7 @@
    // Use the actual arch orientation and avoid looking from behind the molars.
    const end=Math.atan2(point.x-center.x,Math.max(2,point.z-center.z));
    const delta=Math.atan2(Math.sin(end-start),Math.cos(end-start));
-   const radius=offset.length(),from=controls.target.clone();
+   const radius=offset.length();
    const elevation=Math.atan2(offset.y,Math.hypot(offset.x,offset.z));
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const began=performance.now();
@@ -101,7 +104,7 @@
    function turn(now){
     const t=reduced?1:Math.min(1,Math.max(0,(now-began)/480));
     const k=t*t*(3-2*t),angle=start+delta*k,pitch=elevation*(1-k)+.1*k;
-    controls.target.copy(from).lerp(point,k);
+    controls.target.copy(center);
     offset.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch));
     v.camera.position.copy(controls.target).addScaledVector(offset,radius);
     controls.update();
