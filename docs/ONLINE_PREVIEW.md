@@ -3,7 +3,11 @@
 - [打开自适应首页](https://akeeeh.github.io/ai-tooth-protection-elf/)
 - [电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)
 
-无需安装 Node.js 或下载源码。网站使用当前 HTML stage6_v1.4 原型，保留 Demo 标识；不是 Flutter Web 构建，不代表 Android 真机效果。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
+无需安装 Node.js 或下载源码。站点展示带 Demo 标识的 HTML 原型，具体版本以成功部署的提交为准。Flutter Web 与 Android 需独立验收。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
+
+## 五卡首页验收版本
+
+2026-12-20 验收的是分支中的 HTML `stage6_v1.9`。本地运行 `node design_preview/serve.cjs`，打开 `/design_preview/index.html#home` 或 `/design_preview/index.html?app=1#home`。提交 PR 不会更新线上页面。后续部署时核对工作流提交、`preview-revision`、`home.css` 请求和重点护理区域的墨绿标题。
 
 ## 发布与维护
 

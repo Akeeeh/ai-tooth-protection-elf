@@ -1,3 +1,11 @@
+# 迭代维护 · HTML stage6_v1.22 · 2026-12-22
+
+先读 PROJECT_CONTEXT.md 最新段落和 docs/DEVELOPMENT.md 牙刷页五卡、日历与牙齿健康页索引。五卡首页已验收，旧首页卡片映射及下方发布指令属于历史记录。默认维护 HTML，保留 Flutter stage6_v2.0 和冻结交付。映射变化时同步更新索引。
+
+修改前核对 main，保留本地工作，在独立分支操作。将完整受控文件和有关未提交内容保存到唯一的 archive/<基线标签>/，排除旧快照、缓存、密钥和个人数据。生成 ARCHIVE_MANIFEST.md 与 SHA256SUMS.txt，逐项回读一致后再改。更新两份交接和变更记录。仅本地任务不推送，常规同步在验证后推送独立分支并创建或更新指向 main 的 PR。合并与上线需要当次明确指令。
+
+---
+
 # HTML 在线原型部署 · 2026-12-19
 
 用户明确要求在仓库主页添加可直接打开的预览网页，授权本轮 GitHub Pages 公网发布和首页链接。新增 Actions 工作流、静态构建脚本、根地址跳转及 docs/ONLINE_PREVIEW.md；README 提供自适应与并排预览入口。仅发布 design_preview/、assets/ 与根入口；构建时将本地 APK 链接转换为现有 Release 链接，不改冻结 APK。业务版本仍 HTML stage6_v1.4 / Flutter stage6_v2.0。牙刷资源公开分发授权待确认的说明保留。
