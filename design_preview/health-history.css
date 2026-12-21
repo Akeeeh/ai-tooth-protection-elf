@@ -1,11 +1,9 @@
 /* Scoped additions; color and type values come from the existing design tokens. */
-.health-entry { position:relative; }
+.health-entry { display:block; width:100%; min-width:0; text-align:left; color:inherit; cursor:pointer; }
 .health-entry .card-head { gap:12px; }
-.health-entry .card-head h2 { flex:1; margin:0; }
-.health-card-link { padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
-.health-card-link::after { content:""; position:absolute; inset:0; border-radius:inherit; }
-.health-entry:focus-within { outline:2px solid var(--deep); outline-offset:4px; }
-.health-card-link:focus-visible { outline:none; }
+.health-entry .health-card-title { flex:1; font:var(--fw-medium) var(--fs-section)/var(--lh-section) var(--font-zh); }
+.health-entry .section-caption, .health-entry .health-history-empty { display:block; }
+.health-entry:focus-visible { outline:2px solid var(--deep); outline-offset:4px; }
 .health-entry:hover { border-color:var(--green); }
 .health-assistant-card .section-caption { margin:12px 0; }
 .health-history-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); }

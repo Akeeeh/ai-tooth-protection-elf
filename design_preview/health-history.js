@@ -6,21 +6,21 @@
   const percent = value => value === null ? '—' : `${value}%`;
   const scoped = ({records, memberId, dentition}) => records.filter(r => r.memberId === memberId && r.dentition === dentition);
   function chart(analysis, tr, language, compact = false) {
-    if (!analysis.validRecords) return `<div class="health-history-empty"><p>${tr('historyEmpty')}</p><small>${tr('historyEmptyNote')}</small></div>`;
+    if (!analysis.validRecords) return `<span class="health-history-empty"><span>${tr('historyEmpty')}</span><small>${tr('historyEmptyNote')}</small></span>`;
     return window.Stage5View.coverageChart(analysis, language === 'en', {allowSingle:true, compact:compact || window.innerWidth < 600});
   }
   function cards(options) {
     const {memberId, tr, icon, language} = options;
     const analysis = D.analyze(scoped(options), memberId, 7);
-    return `<section class="card health-entry health-assistant-card">
-      <div class="card-head"><span class="tile-icon">${icon('chat')}</span><h2><button type="button" class="health-card-link" data-route="assistant">${tr('historyAssistant')}</button></h2>${icon('arrow')}</div>
-      <p class="section-caption">${tr('historyAssistantNote')}</p><span class="pill demo">${tr('historyAssistantDemo')}</span>
-    </section><section class="card health-entry health-history-card">
-      <div class="card-head"><h2><button type="button" class="health-card-link" data-route="coverage">${tr('historyTitle')}</button></h2>${icon('arrow')}</div>
-      <div class="health-history-caption"><span>${tr('historyWeek')}</span><strong class="plaque-ink">${percent(analysis.coverage)}</strong></div>
+    return `<button type="button" class="card health-entry health-assistant-card" data-route="assistant">
+      <span class="card-head"><span class="tile-icon">${icon('chat')}</span><span class="health-card-title">${tr('historyAssistant')}</span>${icon('arrow')}</span>
+      <span class="section-caption">${tr('historyAssistantNote')}</span><span class="pill demo">${tr('historyAssistantDemo')}</span>
+    </button><button type="button" class="card health-entry health-history-card" data-route="coverage">
+      <span class="card-head"><span class="health-card-title">${tr('historyTitle')}</span>${icon('arrow')}</span>
+      <span class="health-history-caption"><span>${tr('historyWeek')}</span><strong class="plaque-ink">${percent(analysis.coverage)}</strong></span>
       ${chart(analysis, tr, language, true)}
-      <p class="section-caption">${tr('historyOpen')}</p>
-    </section>`;
+      <span class="section-caption">${tr('historyOpen')}</span>
+    </button>`;
   }
   function page(options) {
     const {memberId, name, dentition, tr, icon, language} = options;

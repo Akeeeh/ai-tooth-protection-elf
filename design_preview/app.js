@@ -61,11 +61,29 @@ const fixtures = members.flatMap(m => m.values.length ? [0,1,3,9,25,55].map((day
 }) : []);
 let storageWarning='';
 try{fixtures.unshift(...window.Stage4Demo.load());}catch(e){storageWarning=e.message;}
-const state = {session:null,draft:null,scanBusy:false,memberId:'lin',language:I.language,route:validRoute(location.hash.slice(1)),range:7,recordId:'lin-0',archiveRange:30,brushMode:'日常清洁',connected:true,brushSeconds:120,brushRunning:false,brushDone:false,scanStep:0,reportMember:'lin',reportRange:30,reportLanguage:I.language};
+// Fill only missing local dates. Keep dated samples and saved observations intact.
+function fillDemoMonth(now){
+ const D=window.Stage5Data;
+ for(const m of members){
+  const dentition=m.age<12?'primary':'permanent';
+  const existing=D.analyze(fixtures.filter(r=>r.dentition===dentition),m.id,30,now);
+  for(const day of existing.daily){
+   if(day.coverage!==null)continue;
+   const stamp=Date.parse(day.date+'T00:00:00Z')/86400000;
+   const phase=stamp+(m.age<12?3:m.id==='chen'?6:0);
+   const mean=19+8*Math.sin(phase*.87)+4*Math.cos(phase*.33);
+   const values=m.inventory.map((_,i)=>i%5===0?0:Math.round(mean*(.65+(i*7+phase)%13/10)));
+   fixtures.push({id:'daily-'+m.id+'-'+day.date,memberId:m.id,dentition,date:day.date,
+    time:day.date===D.dayKey(now)&&now.getHours()<8?'00:00':'07:'+String(10+phase%45),inventory:m.inventory,values,demo:true});
+  }
+ }
+}
+fillDemoMonth(new Date());
+const state = {session:null,draft:null,scanBusy:false,memberId:'lin',language:I.language,route:validRoute(location.hash.slice(1)),range:7,recordId:null,archiveRange:30,brushMode:'日常清洁',connected:true,brushSeconds:120,brushRunning:false,brushDone:false,scanStep:0,reportMember:'lin',reportRange:30,reportLanguage:I.language};
 let scanTimer=null, cleanReportSnapshots=null;
 let timer = null, toastTimer = null, cleanModel = null, cleanDental = null, lastFocus = null;
 const member = () => members.find(m=>m.id===state.memberId);
-const currentRecord = () => fixtures.find(r=>r.id===state.recordId && r.memberId===state.memberId) || fixtures.find(r=>r.memberId===state.memberId);
+const currentRecord = () => fixtures.find(r=>r.id===state.recordId && r.memberId===state.memberId) || latestRecord();
 const latestRecord = () => fixtures.filter(r=>r.memberId===state.memberId).sort((a,b)=>recordTime(b)-recordTime(a))[0];
 const recordTime=r=>Date.parse(r.detectionTime||r.date+'T'+r.time+':00');
 const activeRecord=()=>state.route==='result'?state.draft:state.route==='record'?currentRecord():latestRecord();
@@ -272,7 +290,7 @@ function go(route){
  history.replaceState(null,'',`#${route}`);render(true,back?'back':'forward');
 }
 function toast(message){const t=$('.toast');if(!t)return;t.textContent=I.text(message);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(t.isConnected)t.hidden=true;},3200);}
-function changeMember(id){if(!members.some(m=>m.id===id))return;pauseTimer();clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=`${id}-0`;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;state.brushSeconds=120;state.brushDone=false;render(false,'refresh');toast(`已切换到${member().name} · Demo`);}
+function changeMember(id){if(!members.some(m=>m.id===id))return;pauseTimer();clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;state.brushSeconds=120;state.brushDone=false;render(false,'refresh');toast(`已切换到${member().name} · Demo`);}
 function closeModal(restore=true){
  const layer=$('.modal-layer');if(!layer)return;
  $('.app-shell')?.removeAttribute('inert');if(restore&&lastFocus?.isConnected)lastFocus.focus();
