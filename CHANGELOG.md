@@ -1,3 +1,11 @@
+# 牙位定位图标 · HTML stage6_v1.17 → stage6_v1.18
+
+原蓝色光晕在浅色牙面不明显。design_preview/dental-viewer.js 改为投影牙齿中心，显示带 FDI 编号的定位按钮和引线。沿用 data-tooth 选牙、转向与详情。dental-controls.css、stage6-messages.js 更新图标和中英图例，index.html 更新缓存。高亮筛选规则不变。图标属于网页层，模型截图不含标记。
+
+改前 archive/stage6_v1.17-before-pins-1797824311882/ 已回读核验 406 份文件。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏和横屏。验证定位按钮、张口、缩放、下颌筛选、复位、成员切换和空记录。临时数据核对 16、26 左右转向、乳牙 75 和 360×640 下全部 32 颗同时标记的点击中心。极密集时仍可能出现引线交叉。未见控制台或 HTTP 错误。未测真机或 Flutter。
+
+---
+
 # 牙位蓝光和详情弹窗 · HTML stage6_v1.16 → stage6_v1.17
 
 design_preview/dental-viewer.js 及 dental-controls.css、stage6-messages.js 将橙光和图例改为蓝色。原手机弹窗标题栏为不透明白底，自动聚焦关闭按钮时焦点圈超出白底。app.js 与 dental-controls.css 让牙位弹窗先接收焦点，标题栏透明，正文独立滚动，保留键盘焦点提示。index.html 更新缓存。修改前 archive/stage6_v1.16-before-blue-1797824067442/ 已逐项回读校验 406 份文件。
