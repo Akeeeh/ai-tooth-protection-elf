@@ -25,14 +25,14 @@
   const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
   const v=m.viewer,controls=v.controls,center=controls.target.clone();
   const outline=v.outline;
-  outline.visibleEdgeColor.set(0xff931d);
+  outline.visibleEdgeColor.set(0x167aff);
   outline.hiddenEdgeColor.set(0x000000);
   outline.edgeGlow=1.1;
   outline.edgeStrength=3;
   outline.edgeThickness=1.4;
   for(const t of entries){
    for(const mat of Object.values(t.materials)){
-    mat.emissive.set(0xff6100);
+    mat.emissive.set(0x0053ff);
     mat.userData.baseEmissive=mat.emissive.clone();
    }
   }

@@ -29,6 +29,33 @@
   height: 9px;
   margin-right: 5px;
   border-radius: 50%;
-  background: #ff931d;
-  box-shadow: 0 0 5px #ff931d;
+  background: #167aff;
+  box-shadow: 0 0 5px #167aff;
+}
+
+/* Keep the tooth title and close button above the scrolling detail panel. */
+.modal.tooth-dialog {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tooth-dialog > .card-head {
+  position: static;
+  flex: none;
+  background: transparent;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.tooth-dialog .modal-close {
+  flex: 0 0 44px;
+  background: rgba(255,255,255,.55);
+  color: var(--deep);
+}
+.tooth-dialog .modal-close:hover { background: #e8f3e9; }
+.tooth-detail-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 5px;
+  margin: -5px;
 }

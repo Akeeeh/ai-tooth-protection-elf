@@ -1,3 +1,11 @@
+# 牙位蓝光和详情弹窗 · HTML stage6_v1.16 → stage6_v1.17
+
+design_preview/dental-viewer.js 及 dental-controls.css、stage6-messages.js 将橙光和图例改为蓝色。原手机弹窗标题栏为不透明白底，自动聚焦关闭按钮时焦点圈超出白底。app.js 与 dental-controls.css 让牙位弹窗先接收焦点，标题栏透明，正文独立滚动，保留键盘焦点提示。index.html 更新缓存。修改前 archive/stage6_v1.16-before-blue-1797824067442/ 已逐项回读校验 406 份文件。
+
+Chrome 独立与并排 1440×900、390×844 验证蓝光图例与弹窗。另查独立 360、430、短屏、横屏、点击 22 号牙、英文、头部固定、关闭、Tab、Shift+Tab 和 Escape。未见控制台或 HTTP 错误。未测真机与 Flutter。
+
+---
+
 # 牙齿健康高亮与转向 · HTML stage6_v1.15 → stage6_v1.16
 
 原模型只显示菌斑着色，选牙直接弹窗。仅在 #health 就绪后由 design_preview/dental-viewer.js 按有效覆盖率添加橙色发光轮廓。优先所有 >60% 的牙位，否则取全部并列最高非零值。未观测及全零不高亮，摘要仍只列 >60%。app.js 从模型、牙位选择器和摘要共用 toothDetail，发光牙先依据实际坐标转向，再打开详情。dental-controls.css 和 stage6-messages.js 增加中英图例，index.html 更新缓存。共享模型和演示记录不变。
