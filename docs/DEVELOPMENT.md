@@ -31,7 +31,7 @@ HTML 使用独立的本地演示仓储。两套界面沿用相同的数据语义
 
 ## 想修改某个功能，从哪里开始
 
-HTML stage6_v1.22 已整合下方五卡首页、刷牙日历和牙齿健康页。用 #home 进入首页，点击牙齿健康验证跨页切换。
+HTML stage6_v1.23 在五卡首页、刷牙日历与牙齿健康页上新增健康历史入口。用 #health 查看助手、周覆盖率卡，点击健康历史进入 #coverage；#home 仍为首页。
 
 | 修改目标 | 优先查看的文件 / 目录 |
 | --- | --- |
@@ -67,7 +67,7 @@ HTML stage6_v1.22 已整合下方五卡首页、刷牙日历和牙齿健康页�
 
 本版首页取消独立的周趋势、菌斑摘要、早晚日记和三个快捷入口。家庭、助手和牙齿健康仍可经原导航访问。旧版首页映射仅适用于 stage6_v1.4。验收时切换林沐、悠悠、陈宇，依次核对恒牙、乳牙与空状态。390×844 首屏可读墨绿标题，向下滚动查看完整牙弓。
 
-### 牙齿健康页（HTML stage6_v1.20）
+### 牙齿健康页（HTML stage6_v1.23）
 
 | 用户叫法与路由 | UI 与事件 | 数据、样式与验证 |
 | --- | --- | --- |
@@ -75,8 +75,13 @@ HTML stage6_v1.22 已整合下方五卡首页、刷牙日历和牙齿健康页�
 | 牙位定位图标与点击转向 #health | dental-viewer.js 的 healthFocus 在 project 中投影蓝点，data-locate 按钮只执行 focus。定位、旋转和缩放共用初始全口中心，不允许平移。模型选牙经 selected 进入 app.js 的 toothDetail | dental-controls.css 的 .tooth-pin、stage6-messages.js 图例。点蓝点只转向，点空心圈里的牙面才打开详情。检查左右后牙、复位、切换牙列和无记录。 |
 | 牙位详情弹窗 | app.js 的 toothDetail → modal | dental-controls.css 的 .tooth-dialog 与 .tooth-detail-body。短屏滚动时检查关闭按钮、键盘焦点。 |
 | 护理摘要、重点护理区域 #health | healthSummary → data-tooth → toothDetail | modelInventory、modelValue、summary 与 stage6-messages.js。复用 health-stats 和 flow-actions。检查 0%、未观测、60% 及超过 60% 的牙位。 |
+| 口腔助手卡 #health → #assistant | health → healthEntries → HealthHistory.cards；整卡按钮 data-route="assistant" | health-history.js/.css、现有 assistant-view.js 和 assistant-service.js。进入本地 Mock 对话；切换成员核对当前对话及数据。 |
+| 健康历史卡 #health → #coverage | healthEntries → HealthHistory.cards；整卡按钮 data-route="coverage" | Stage5Data.analyze(...,7) 与 Stage5View.coverageChart。仅当前成员、当前牙列已保存记录；近 7 天有效检测均值，按日绘点，缺测留空、0% 保留。 |
+| 覆盖率变化页 #coverage | coverage → HealthHistory.page；data-record → 现有 #record 详情，返回按钮 → #health | Stage5Data.analyze(...,30)、health-history.js/.css、stage6-messages.js；近 30 天曲线、首末有效日期百分点差、最多 5 次近期检测、每日数值。无有效观测显示 —；单日只显示点、不计算变化。刷新、中英、成人/儿童、空成员、键盘与宽窄屏复核。 |
 
 根目录运行 node design_preview/serve.cjs，分别打开 /design_preview/index.html#health 与 /design_preview/index.html?app=1#health。
+
+v1.23 的新卡片仅替换 #health 上的“下一步，轻松一点”；单次检测详情原有操作区不变。近一周没有检测时显示空状态，不将固定日期演示样例挪到今天；月曲线表示覆盖率百分数随日期变化，首末差使用百分点，避免与相对变化率混淆。共享 coverageChart 的默认行为保留，仅新视图启用单点和紧凑绘制。
 
 ### 修改数据或模型时必须保留的约定
 
