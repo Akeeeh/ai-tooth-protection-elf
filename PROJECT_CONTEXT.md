@@ -1,3 +1,9 @@
+# 健康评级文案 · HTML stage6_v1.13 → stage6_v1.15
+
+按要求将 design_preview/stage6-messages.js 的 careRating 中文改为“健康评级”，保留原样式、英文及计算规则。index.html 更新缓存版本，避开已回退的 v1.14。改前 archive/stage6_v1.13-before-health-label-1797822494903/ 已逐项核验 406 个文件。Chrome 并排与独立 1440×900、390×844 以及独立 360、430、短屏和横屏均显示新标签及原评级结果，无控制台或 HTTP 错误。未测真机及 Flutter。
+
+---
+
 # 牙齿健康页恢复 stage6_v1.13
 
 按用户要求撤销 v1.14 的评级放大及文案调整。app.js、stage6-messages.js、typography.css、index.html 与开发索引恢复到 73b6898，评级计算不变。回退前 archive/stage6_v1.14-before-revert-1797790257438/ 的 406 个文件均已回读校验。Chrome 独立与并排 1440×900、390×844，独立另查 360、430、短屏及横屏。已核对旧版评级、三项模型操作入口与版本，无控制台或 HTTP 错误。未测真机及 Flutter。
