@@ -83,6 +83,18 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 
 v1.24 的原生整卡按钮仅替换 #health 上的“下一步，轻松一点”；单次检测详情原有操作区不变。app.js 的 fillDemoMonth 为三位成员补齐近 30 天缺少有效观测的日期，保留原始日期和本地记录。验证正文、箭头和图表点击以及 7/30 个连续点；月曲线表示覆盖率百分数随日期变化，首末差使用百分点，避免与相对变化率混淆。共享 coverageChart 的默认行为保留，仅新视图启用单点和紧凑绘制。
 
+### 我的、设备与设置（HTML stage6_v1.25）
+
+从 design_preview/index.html 并排模式与 ?app=1#profile 独立模式核对。以下函数在 app.js，新增样式见 profile.css，文案见 stage6-messages.js。
+
+| 用户叫法与路由 | UI、事件与数据 | 样式、资源与验证 |
+| --- | --- | --- |
+| 导航、我的 #profile | primaryNav、navItems、sectionRoute、profile() | styles.css 底栏三列，.account-grid 四卡。档案及下级路由高亮我的。 |
+| 头像、用户名、年龄、性别 #editProfile | editProfile → loadPhoto / saveProfile → applyProfile。profileKey 按成员存储，图片本地居中裁为 192px JPEG。 | .account-form。切换 #family → changeMember，验证刷新、年龄跨 12 岁与 visibleRecords 成员牙列隔离。 |
+| 健康档案 #archive | archive → Stage5View.archive，沿用 record、trends、report | stage5-view.js、stage5.css。点击卡片检查成员和记录。 |
+| 设备管理 #devices、牙刷详情 #device | deviceList、deviceDetail、rename-device、pair、pair-confirm、connect。deviceKey 保存共用 V6 名称。 | .account-device、model-viewer.js。核对模型 ready、改名刷新、当前成员、连接状态。 |
+| 设置 #settings、语言 #language | settings、previewRevision、setLanguage、about、logout | .account-line。检查模拟绑定、双语、版本和退出到 #login。 |
+
 ### 修改数据或模型时必须保留的约定
 
 - **未知与0不同**：`null` / 未观测不能改成 `0%`；只有有效观测参与均值，0是有效值。
