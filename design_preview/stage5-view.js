@@ -14,9 +14,9 @@
   const memberSelect=(id,current,members)=>select(id,current,members.map(m=>[m.id,m.name]));
   const legend=en=>`<div class="s5-legend">${D.bands.map(b=>`<span><i style="background:${colors[b]}"></i>${label(b,en)}</span>`).join('')}</div>`;
   const rules=en=>en?'Demo bands: 0% = zero; (0,12] = low; (12,24] = medium; (24,100] = high. These are visualization categories, not clinical severity.':'演示分档：0% 零值；(0,12] 轻；(12,24] 中；(24,100] 高。未观测不分档。这是数值分组，不是医学严重程度。';
-  function coverageChart(a,en=false) {
-    if(!a.chartReady)return `<p class="s5-empty">${en?'At least two days with valid observations are needed for a trend.':'至少需要两个日期的有效观测，才能展示变化趋势。'}</p>`;
-    const w=680,h=240,left=45,right=22,top=20,bottom=42;
+  function coverageChart(a,en=false,{allowSingle=false,compact=false}={}) {
+    if(!a.chartReady&&!(allowSingle&&a.daily.some(d=>D.observed(d.coverage))))return `<p class="s5-empty">${en?'At least two days with valid observations are needed for a trend.':'至少需要两个日期的有效观测，才能展示变化趋势。'}</p>`;
+    const w=compact?420:680,h=compact?180:240,left=compact?62:45,right=compact?38:22,top=20,bottom=42;
     const x=i=>left+i*(w-left-right)/Math.max(1,a.daily.length-1),y=v=>top+(100-v)/100*(h-top-bottom);
     const segments=[];let segment=[];
     a.daily.forEach((d,i)=>{if(d.coverage===null){if(segment.length)segments.push(segment);segment=[];}else segment.push(`${x(i)},${y(d.coverage)}`);});
@@ -64,5 +64,5 @@
     <section class="report-section s5-long-section"><h3>${t('未观测区域说明','Unobserved regions')}</h3><p>${t('以下逐次列出未观测牙位；已观测 0% 不在此列。不同牙列按记录自身牙位集合统计，不按当前年龄改写。','Unobserved FDI positions are listed per detection below. Observed 0% values are excluded. Each record retains its own dentition inventory.')}</p>${a.items.length?table([t('时间','Time'),t('未观测 / 总数','Unobserved / Total'),t('未观测 FDI','Unobserved FDI')],a.items.map(i=>[dateTime(i.record),`${i.counts.unknown}/${i.total}`,i.teeth.filter(t=>t.value===null).map(t=>t.fdi).join(', ')||t('无','None')])):`<p>${t('无检测记录，不能判断任何牙位状态。','No records; no position can be assessed.')}</p>`}</section>
     <section class="report-section"><h3>${t('统计口径与数据边界','Calculation notes and limitations')}</h3><p>${t('单次覆盖率为已观测牙位百分数的算术平均；未观测排除，0% 保留。报告均值对有效检测等权；没有有效观测时显示 —。这些数值不是实测全口牙面面积。','Each detection averages observed tooth-position percentages, excluding missing values and retaining 0%. The report mean weights valid detections equally; no valid observations is shown as —. Values are not measured whole-mouth surface area.')}</p><p>${t('菌斑覆盖率不是龋齿、牙周炎等疾病诊断。报告仅列客观演示数据，不生成护理建议或诊断。','Plaque coverage is not a diagnosis of caries or periodontal disease. This report contains objective simulated data only, with no care recommendations or diagnoses.')}</p><p>Demo / ${t('演示数据 · 仅供参考，不替代专业牙医检查。','Simulated data · For reference only; not a substitute for a professional dental examination.')}</p></section><footer class="s5-report-footer">AI Tooth Care Elf · Demo / 演示数据 · stage6_v1.0</footer></article><p class="notice space report-hint">${window.Stage6I18n.t('reportNote')}</p>`;
   }
-  window.Stage5View={archive,trends,report};
+  window.Stage5View={archive,trends,report,coverageChart};
 })();

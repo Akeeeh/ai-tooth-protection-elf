@@ -2,6 +2,31 @@
  * Legacy entries keep Stage1–5 templates stable; new UI uses semantic keys. */
 (() => {
   const messages = {
+    historyAssistant:['口腔助手','Oral care assistant'],
+    historyAssistantNote:['聊聊刷牙与口腔护理，了解你的演示记录。','Ask about brushing, oral care and your demo records.'],
+    historyAssistantDemo:['本地对话 · 演示回复','Local chat · Demo replies'],
+    historyTitle:['健康历史','Health history'],
+    historyWeek:['近 7 天 · 牙菌斑平均覆盖率','Last 7 days · Mean plaque coverage'],
+    historyOpen:['查看近一个月的覆盖率变化与检测记录','View monthly coverage and recent detections'],
+    historyCoverage:['覆盖率变化','Coverage trend'],
+    historyMonth:['近一个月的覆盖率','Coverage over the last 30 days'],
+    historyBack:['返回牙齿健康','Back to dental health'],
+    historyPrimary:['乳牙记录','Primary teeth records'],
+    historyPermanent:['恒牙记录','Permanent teeth records'],
+    historyMean:['有效检测平均覆盖率','Mean of valid detections'],
+    historyChange:['首末有效日期变化','First-to-last observed day'],
+    historyPoints:['{n} 个百分点','{n} percentage points'],
+    historyValid:['有效检测次数','Valid detections'],
+    historyChartNote:['每日点为当日有效检测均值的平均。纵轴 0–100%，未观测与缺测留空，不跨缺口连线。','Daily points average valid detection means. Axis: 0–100%. Unobserved and missing dates remain gaps; lines do not cross gaps.'],
+    historyOneDay:['当前仅有一个有效日期，先显示数据点，暂不计算变化。','Only one observed date is available. Its point is shown; change is not calculated yet.'],
+    historyDaily:['查看每日覆盖率数值','View daily coverage values'],
+    historySamples:['{n} 次检测','{n} detections'],
+    historyRecent:['最近检测','Recent detections'],
+    historyRecentNote:['近 30 天，最多展示最近 5 次检测。','Up to the 5 latest detections in the last 30 days.'],
+    historyObserved:['有效观测 {n} / {total} 颗','Observed {n} / {total} teeth'],
+    historyEmpty:['此时段暂无有效检测数据','No valid observations in this period'],
+    historyEmptyNote:['完成并保存检测后查看；无数据不代表 0%。','Save a detection to see it here. No data does not mean 0%.'],
+    historyDataNote:['Demo / 演示数据。包含当前成员和牙列的每日模拟检测与本地保存记录。单次覆盖率为已观测牙位的算术平均，保留 0%，排除未观测；不是全口真实牙面面积。','Demo data. Includes daily demo checks and locally saved records for this member and dentition. Each detection averages observed tooth positions, retaining 0% and excluding unobserved positions; this is not measured whole-mouth surface area.'],
     calTitle:["刷牙日历","Brushing calendar"],
     calWeek:["周","Week"],
     calMonth:["月","Month"],
@@ -561,7 +586,7 @@ HTML 报告原型 · 浏览器打印 / 另存为 PDF|HTML report prototype · Pr
 切换手机竖屏预览|Switch to portrait
 横屏|Landscape
 竖屏|Portrait
-展开完整页面目录 · 18 个页面 + 牙位详情弹层 + 统一菌斑显示|All 18 pages + tooth details + shared plaque visualization
+展开完整页面目录 · 19 个页面 + 牙位详情弹层 + 统一菌斑显示|All 19 pages + tooth details + shared plaque visualization
 牙位详情：进入健康页后点任意牙齿|Tooth details: select a tooth on the dental health page
 直接打开可看页面；真实 3D 需本地 HTTP。请运行 start-preview.cmd。|Pages can open directly; 3D needs local HTTP. Run start-preview.cmd.
 `;

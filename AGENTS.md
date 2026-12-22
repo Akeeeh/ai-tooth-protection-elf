@@ -1,4 +1,6 @@
-# 迭代维护 · HTML stage6_v1.22 · 2026-12-22
+# 迭代维护 · HTML stage6_v1.24 · 2026-12-22
+
+牙齿健康页的口腔助手、健康历史卡和 #coverage 入口见 docs/DEVELOPMENT.md 健康页索引；周/月统计沿用 Stage5Data，并按成员及当前牙列过滤。维护源码为 design_preview/health-history.js/.css，助手沿用本地 Mock 会话。继续先完整存档并核验，默认验证后推独立分支、建指向 main 的 PR，合并及上线需当次明确授权。
 
 先读 PROJECT_CONTEXT.md 最新段落和 docs/DEVELOPMENT.md 牙刷页五卡、日历与牙齿健康页索引。五卡首页已验收，旧首页卡片映射及下方发布指令属于历史记录。默认维护 HTML，保留 Flutter stage6_v2.0 和冻结交付。映射变化时同步更新索引。
 

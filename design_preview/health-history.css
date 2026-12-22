@@ -1,0 +1,39 @@
+/* Scoped additions; color and type values come from the existing design tokens. */
+.health-entry { display:block; width:100%; min-width:0; text-align:left; color:inherit; cursor:pointer; }
+.health-entry .card-head { gap:12px; }
+.health-entry .health-card-title { flex:1; font:var(--fw-medium) var(--fs-section)/var(--lh-section) var(--font-zh); }
+.health-entry .section-caption, .health-entry .health-history-empty { display:block; }
+.health-entry:focus-visible { outline:2px solid var(--deep); outline-offset:4px; }
+.health-entry:hover { border-color:var(--green); }
+.health-assistant-card .section-caption { margin:12px 0; }
+.health-history-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); }
+.health-history-caption strong { font-size:var(--fs-section); }
+.health-history-card .s5-chart { margin:8px 0 0; }
+.health-history-card .section-caption { margin-bottom:0; }
+.health-history-empty { padding:24px 0; color:var(--muted); }
+.health-history-empty p { margin:0 0 8px; }
+.health-history-empty small { display:block; font-size:var(--fs-caption); }
+.health-history-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr); gap:24px; align-items:start; }
+.health-history-layout > .card { min-width:0; }
+.health-history-stats { display:flex; flex-wrap:wrap; gap:24px; margin:24px 0; }
+.health-history-stats > div { flex:1 1 120px; }
+.health-history-stats strong { display:block; font-size:var(--fs-section); font-weight:var(--fw-bold); }
+.health-history-stats small { display:block; margin-top:6px; color:var(--muted); font-size:var(--fs-caption); }
+.health-daily-values { border-top:1px solid var(--line); margin-top:20px; padding-top:16px; }
+.health-daily-values summary { cursor:pointer; min-height:44px; }
+.health-daily-list > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+.health-recent-record { display:flex; width:100%; min-height:72px; padding:16px 0; gap:12px; align-items:center; border:0; border-bottom:1px solid var(--line); background:transparent; color:inherit; text-align:left; cursor:pointer; }
+.health-recent-record > span { flex:1; min-width:0; }
+.health-recent-record strong { display:block; font-weight:var(--fw-medium); }
+.health-recent-record small { display:block; margin-top:6px; color:var(--muted); font-size:var(--fs-caption); }
+.health-recent-record:hover { color:var(--deep); }
+.health-recent-record:focus-visible { outline:2px solid var(--deep); outline-offset:3px; }
+@media(max-width:1050px) {
+  .health-history-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
+}
+@media(max-width:599px) {
+  .health-history-card .s5-chart text, .health-month-card .s5-chart text { font-size:var(--fs-section); }
+  .health-history-stats { gap:16px; margin:20px 0; }
+  .health-history-stats > div { flex-basis:100px; }
+  .health-recent-record { gap:8px; }
+}

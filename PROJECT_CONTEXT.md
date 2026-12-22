@@ -1,3 +1,27 @@
+# HTML stage6_v1.23 → stage6_v1.24 · 每日检测和整卡跳转
+
+原样例仅有六个固定检测日，周月曲线会缺点。app.js 在读取本地记录后为三个成员各自的当前牙列补齐近 30 个本地日期，使用日期和成员生成稳定的演示数值。保留原有数据与有效零值，补充记录不写入本地存储。陈宇现在也有演示数据。档案、助手和报告共用这些记录。
+旧卡片仅标题是按钮，依赖伪元素扩展点击区。未稳定复现用户环境中的失效。health-history.js/.css 改为原生整卡按钮，stage6-messages.js 更新说明，index.html 更新缓存版本。
+基线 87b5be8，archive/stage6_v1.23-before-daily-1797873197606/ 共 412 份 SHA256 回读一致。Chrome 验证独立 1440×900、390×844、360×740、430×932、390×640、844×390，工作台 1440 和 390 宽可见预览，鼠标、模拟触屏、键盘、7/30 日连续曲线、成员切换、刷新、详情、英文与隔离保存样例。未测用户内置浏览器、真机、打印或 Flutter。沿用 PR #5，未合并或部署。
+
+---
+
+# 牙齿健康入口与覆盖率历史 · HTML stage6_v1.22 → stage6_v1.23
+
+旧 #health 将检测、助手、趋势合在“下一步，轻松一点”操作卡内，缺少周覆盖率预览。现仅在牙齿健康主页移除该卡，新增口腔助手和健康历史两张可整卡点击的卡片。助手进入原有 #assistant 本地 Mock 会话；健康历史显示近 7 天每日有效检测均值及该期检测平均，进入 #coverage 查看近 30 天曲线、首末有效日期百分点差、最多 5 次近期检测和可展开每日数值。近期检测可进入原 #record 详情，返回按钮进入 #health。单次详情原操作区保留。
+
+实现：app.js 接入路由与入口，health-history.js/.css 提供隔离视图，stage5-view.js 导出既有 coverageChart 并增加可选紧凑/单点绘制，默认报告与趋势行为保留；stage6-messages.js 提供双语；index.html 更新资源加载和缓存标识。Stage5Data 统计逻辑不改，按当前成员与当前牙列过滤已保存记录，保留有效 0%，未观测不计平均，缺测不跨线，单日期不计算变化。旧演示检测日期不挪到今天，近一周无记录时显示空状态。
+
+工作副本：F:/GPTworkplace/re_develop_app/health-history；分支 feat/health-history；基线 fetch 核对的 origin/main bcc773c39969da9e01c76c93f78d509748334b75。原 ai_tooth_protection_elf 日历工作区及 health-care-summary worktree 保留，未带入它们的改动。修改前 archive/stage6_v1.22-before-health-history-1797872072787/ 保存 409 个受控文件及外层交接，共 410 份，SHA256SUMS.txt 逐项回读一致，ARCHIVE_MANIFEST.md 可读；存档仅本机。
+
+本次验证：Node 语法与 git diff --check；9 类数据检查覆盖零值/未知、同日均值、缺测断点、成员与牙列隔离、全未知、单日、原图表默认行为及周边界。隔离 Chrome 在 4399 验证独立 #health/#coverage 的 1440×900、390×844、360×740、430×932、390×640、844×390，未横向溢出；并排入口在 1440×900 与 390×844 核对预览及可见模型，窄屏隐藏电脑预览只检查已挂载。检查卡片/键盘跳转、助手预设回复、成人/儿童/空成员、英文、刷新、检测详情、每日数值；隔离测试数据验证真实保存格式下 0% 保留、全未知排除、不跨缺测连线。并排双卡与页面选择器、首页、日历、原趋势30天和档案入口通过，手机图表标签边界通过。
+
+本次未见页面或控制台错误及 HTTP 资源失败；既有模型仍有 THREE.Clock 与 PCFSoftShadowMap 两类弃用警告（修改前已复现）。截图与检查脚本仅本机 output/playwright/health-history/，不入公开仓库。测试数据仅隔离浏览器上下文，不写入源码或真实用户存储。未测真机、Flutter、浏览器打印/PDF导出；未构建 APK 或 Release。Flutter stage6_v2.0 / 0.6.0+20 不变。
+
+同步范围为验证后的独立分支和指向 main 的 PR，不合并或部署；线上仍按 main/Pages 的既有发布。本机启动 node design_preview/serve.cjs（本次 PREVIEW_PORT=4399），打开 /design_preview/index.html#health 或 /design_preview/index.html?app=1#health。最终提交、推送、PR结果见本轮回复及 GitHub 记录。
+
+---
+
 # 刷牙日历并入五卡首页与牙齿健康页 · HTML stage6_v1.21 → stage6_v1.22
 
 首页原先缺少刷牙日历入口。以 f267bd8 为基线接入本地 v1.12 的日历改动，design_preview/brush-calendar.js 仅规范文件末尾换行，brush-calendar.css 与原版逐字节一致。app.js 接入今日刷牙卡片、#calendar 和周月切换，stage6-messages.js 增加双语文案，index.html 更新资源与缓存。保留 v1.21 健康页。演示记录按本机日期生成，时间为模拟值，未新增持久化或设备接入。
