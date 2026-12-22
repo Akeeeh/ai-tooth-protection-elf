@@ -1,3 +1,7 @@
+# 迭代维护 · HTML stage6_v1.25 · 2026-12-22
+
+先读 PROJECT_CONTEXT.md 最新段与 docs/DEVELOPMENT.md 对应模块索引。“我的”、三项导航、设备和设置见该文档 v1.25 表。修改前在独立分支完整存档到唯一 archive/<原版本标签>/ 并逐项回读 SHA256。默认验证后推独立分支并建或更新指向 main 的 PR，仅本地任务不推送，合并和上线需当次明确授权。
+
 # 迭代维护 · HTML stage6_v1.24 · 2026-12-22
 
 牙齿健康页的口腔助手、健康历史卡和 #coverage 入口见 docs/DEVELOPMENT.md 健康页索引；周/月统计沿用 Stage5Data，并按成员及当前牙列过滤。维护源码为 design_preview/health-history.js/.css，助手沿用本地 Mock 会话。继续先完整存档并核验，默认验证后推独立分支、建指向 main 的 PR，合并及上线需当次明确授权。
