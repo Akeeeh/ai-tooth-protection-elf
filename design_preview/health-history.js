@@ -14,7 +14,7 @@
     const analysis = D.analyze(scoped(options), memberId, 7);
     return `<button type="button" class="card health-entry health-assistant-card" data-route="assistant">
       <span class="card-head"><span class="tile-icon">${icon('chat')}</span><span class="health-card-title">${tr('historyAssistant')}</span>${icon('arrow')}</span>
-      <span class="section-caption">${tr('historyAssistantNote')}</span><span class="pill demo">${tr('historyAssistantDemo')}</span>
+      <span class="section-caption">${tr('historyAssistantNote')}</span>
     </button><button type="button" class="card health-entry health-history-card" data-route="coverage">
       <span class="card-head"><span class="health-card-title">${tr('historyTitle')}</span>${icon('arrow')}</span>
       <span class="health-history-caption"><span>${tr('historyWeek')}</span><strong class="plaque-ink">${percent(analysis.coverage)}</strong></span>
@@ -31,7 +31,7 @@
     const recent = analysis.items.slice(0, 5);
     return `<div class="page-heading"><div><h1 tabindex="-1">${tr('historyCoverage')}</h1><p>${esc(name)} · ${tr(dentition === 'primary' ? 'historyPrimary' : 'historyPermanent')} · ${analysis.period.startLabel} — ${analysis.period.endLabel}</p></div><div class="heading-actions"><button type="button" class="btn" data-route="health">${icon('back')}${tr('historyBack')}</button></div></div>
       <div class="health-history-layout">
-        <section class="card health-month-card"><div class="card-head"><h2>${tr('historyMonth')}</h2><span class="pill demo">Demo</span></div>
+        <section class="card health-month-card"><div class="card-head"><h2>${tr('historyMonth')}</h2></div>
           <div class="health-history-stats"><div><strong class="plaque-ink">${percent(analysis.coverage)}</strong><small>${tr('historyMean')}</small></div><div><strong>${change}</strong><small>${tr('historyChange')}</small></div><div><strong>${analysis.validRecords}</strong><small>${tr('historyValid')}</small></div></div>
           ${chart(analysis, tr, language)}
           <p class="section-caption">${tr('historyChartNote')}</p>

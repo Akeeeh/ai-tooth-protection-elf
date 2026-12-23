@@ -3,7 +3,7 @@
 - [打开自适应首页](https://akeeeh.github.io/ai-tooth-protection-elf/)
 - [电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)
 
-无需安装 Node.js 或下载源码。站点展示带 Demo 标识的 HTML 原型，具体版本以成功部署的提交为准。Flutter Web 与 Android 需独立验收。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
+无需安装 Node.js 或下载源码。站点展示 HTML 原型。v1.27 起页面不再反复标注 Demo，连接、检测与助手仍使用本地模拟逻辑，具体版本以成功部署的提交为准。Flutter Web 与 Android 需独立验收。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
 
 ## 五卡首页验收版本
 

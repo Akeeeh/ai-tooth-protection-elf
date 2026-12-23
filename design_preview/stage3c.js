@@ -17,7 +17,7 @@
     const m = frame.contentWindow.__lite;
     m.plaque.clearAll();
     for (const [fdi, percent] of Object.entries(record)) if (percent !== null) m.plaque.setFDI(Number(fdi), percent / 100);
-    status.textContent = 'Demo / 演示数据 · 本地模型已就绪，记录已恢复';
+    status.textContent = '本地模型已就绪，记录已恢复';
   }
   function load() {
     enable(false);
@@ -43,7 +43,7 @@
   document.querySelector('#reload').onclick = load;
   document.querySelector('#capture').onclick = () => {
     const png = frame.contentWindow.__lite.viewer.capture();
-    try {localStorage.setItem('stage3c-preview-capture', png); showCapture(png);status.textContent='截图已保存到此浏览器 · Demo';}
+    try {localStorage.setItem('stage3c-preview-capture', png); showCapture(png);status.textContent='截图已保存到此浏览器';}
     catch {status.textContent='截图保存失败，存储空间可能不足';}
   };
   function showCapture(png) { const img = document.querySelector('#saved'); img.src = png; img.hidden = false; }

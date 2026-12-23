@@ -22,12 +22,12 @@
     if (exact.has(trimmed)) return source.replace(trimmed, exact.get(trimmed));
     // Preserve names and source attributions; translated copy is never used as an identifier.
     let result = source.replace(replacePattern, match => exact.get(match));
-    result = result.replace(/第 (\d+) \/ 6 步/g, 'Step $1 / 6').replace(/已切换到(.+?) · Demo/g, 'Switched to $1 · Demo')
+    result = result.replace(/第 (\d+) \/ 6 步/g, 'Step $1 / 6')
       .replace(/(\d+)\s*天/g, '$1 days').replace(/(\d+)\s*岁/g, '$1 years')
       .replace(/(^|[ /·])([轻中高])(?=\s|band|档|$)/g, (_, before, band) => before + ({轻:'Low',中:'Medium',高:'High'})[band])
       .replace(/^我(?=\s*·)/g, 'Me').replace(/([\d]+\/\d+) Observed · (\w+)band/g, '$1 observed · $2 band')
       .replace(/Permanent teethtemplate/g, 'Permanent teeth template').replace(/Primary teethtemplate/g, 'Primary teeth template')
-      .replace(/(Demo trend:|，)([一二三四五六日])(?=\s)/g, (_, before, day) => (before === '，' ? ', ' : before) + exact.get(day));
+      .replace(/(Trend:|，)([一二三四五六日])(?=\s)/g, (_, before, day) => (before === '，' ? ', ' : before) + exact.get(day));
     return result;
   }
   function localeFor(element) {

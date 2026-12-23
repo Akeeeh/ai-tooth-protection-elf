@@ -104,6 +104,10 @@ v1.24 的原生整卡按钮仅替换 #health 上的“下一步，轻松一点�
 - **页面加载不等于模型就绪**：等待 `window.__lite.ready === true` 再调用模型API，重载后从仓储重放状态。
 - **保留原始资源**：当前牙齿单文件是构建产物。若需改动模型本身，先查[资产清单](../docs/3d_asset_inventory.md)，取得对应维护源码，在项目副本修改、构建和验证；不直接修改外部原资源目录。
 
+### 页面文案（HTML v1.27）
+
+公共页头、导航、弹窗和检测在 app.js，助手在 assistant-view.js，报告在 stage5-view.js。中英文对照检查 stage6-messages.js、stage6-report-messages.js 和 stage6-i18n.js。页面不再显示演示徽标和通用免责声明，保留存储状态、数据定义与授权信息。内部 demo 字段、设备 ID 和记录 ID 用于兼容既有记录。
+
 ## 验证修改
 
 常规 Flutter 检查：

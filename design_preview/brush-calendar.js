@@ -57,7 +57,7 @@ window.BrushCalendar = (() => {
    const comparison=data.known&&prev.known?t(week?'calVsWeek':'calVsMonth',{n:(delta>0?'+':'')+delta}):t('calNoCompare');
    return `<div class="bc" data-i18n-skip>
     <section class="card bc-sheet">
-     <header>${action('back',icon('back'),t('calBack'))}<h1 tabindex="-1">${t('calTitle')}</h1><span class="pill demo">Demo</span></header>
+     <header>${action('back',icon('back'),t('calBack'))}<h1 tabindex="-1">${t('calTitle')}</h1></header>
      <div class="bc-tabs">${['week','month'].map((v,i)=>{const name=t(i?'calMonth':'calWeek');return action(v,name,name,'aria-pressed="'+(week===(i===0))+'"')}).join('')}</div>
      <div class="bc-period">${action('prev',icon('back'),t('calPrev'))}
        <details><summary>${label} ▾</summary><div>${action('today',t('calToday'),t('calToday'))}
