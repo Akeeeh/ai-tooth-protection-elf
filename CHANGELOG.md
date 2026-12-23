@@ -1,3 +1,7 @@
+# Pages 根入口图标 · HTML stage6_v1.27 不变
+
+PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。
+
 # HTML stage6_v1.26 → stage6_v1.27 · 统一中英文页面文案
 
 PR #7 合并后的 d87f1de 为基线，archive/stage6_v1.26-before-copy/ 共 412 个受控文件逐项 SHA-256 回读一致。
