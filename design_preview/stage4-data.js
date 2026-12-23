@@ -1,4 +1,4 @@
-/* Stage4 Demo repository. Local simulated observations only; no network. */
+/* Stage4 repository. Shared validation and local fallback. */
 (() => {
 'use strict';
 const key='tooth_elf_stage4_demo_records_v1';
@@ -12,8 +12,22 @@ function create({memberId,age,mode},now=new Date()){
  const detectionTime=now.toISOString();
  return {id:recordId,recordId,memberId,deviceId:'v6-demo',detectionTime,date:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),dentition,inventory:[...ids],values,...metrics(values),mode,isDemo:true,demo:true,toothStates:ids.map((fdi,i)=>({fdi,coverageRate:values[i],observedStatus:observed(values[i])?'observed':'unobserved',severity:band(values[i])}))};
 }
-function valid(r){const ids=inventory[r?.dentition];return !!ids&&/^demo-[a-f0-9-]+$/i.test(r.recordId)&&r.id===r.recordId&&['lin','you','chen'].includes(r.memberId)&&r.deviceId==='v6-demo'&&r.isDemo===true&&r.demo===true&&typeof r.detectionTime==='string'&&Number.isFinite(Date.parse(r.detectionTime))&&Array.isArray(r.values)&&r.values.length===ids.length&&JSON.stringify(r.inventory)===JSON.stringify(ids)&&r.values.every(v=>v===null||observed(v))&&Object.entries(metrics(r.values)).every(([k,v])=>r[k]===v)&&JSON.stringify(r.toothStates)===JSON.stringify(ids.map((fdi,i)=>({fdi,coverageRate:r.values[i],observedStatus:observed(r.values[i])?'observed':'unobserved',severity:band(r.values[i])})))&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.time==='string'&&/^\d{2}:\d{2}$/.test(r.time);}
+function valid(r){
+ const ids=inventory[r?.dentition],safe=v=>typeof v==='string'&&/^[a-z0-9_.:-]{1,128}$/i.test(v);
+ if(!Array.isArray(ids)||typeof r.isDemo!=='boolean'||r.demo!==r.isDemo||r.id!==r.recordId)return false;
+ if(r.isDemo && !r.teeth){
+  if(!/^demo-[a-f0-9-]+$/i.test(r.recordId)||r.deviceId!=='v6-demo')return false;
+ }else if(!safe(r.recordId)||!safe(r.deviceId))return false;
+ return ['lin','you','chen'].includes(r.memberId)&&typeof r.detectionTime==='string'&&Number.isFinite(Date.parse(r.detectionTime))
+  &&Array.isArray(r.values)&&r.values.length===ids.length&&JSON.stringify(r.inventory)===JSON.stringify(ids)
+  &&r.values.every(v=>v===null||observed(v))&&Object.entries(metrics(r.values)).every(([k,v])=>r[k]===v)
+  &&Array.isArray(r.toothStates)&&r.toothStates.length===ids.length&&ids.every((fdi,i)=>{
+   const t=r.toothStates[i],v=r.values[i];
+   return (!r.teeth||r.teeth[fdi]===v)&&t?.fdi===fdi&&t.coverageRate===v&&t.severity===band(v)
+    &&t.observedStatus===(observed(v)?'observed':'unobserved');
+  })&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&/^\d{2}:\d{2}$/.test(r.time);
+}
 function load(){const raw=localStorage.getItem(key);if(!raw)return [];const data=JSON.parse(raw);if(data.schema!==1||!Array.isArray(data.records)||data.records.some(r=>!valid(r)))throw Error('本地记录格式异常，未覆盖原数据');return data.records;}
 function save(record){if(!valid(record))throw Error('记录校验失败');const records=load();if(!records.some(r=>r.recordId===record.recordId)){records.unshift(record);localStorage.setItem(key,JSON.stringify({schema:1,records}));}return records;}
-window.Stage4Demo={key,create,load,save,metrics,band};
+window.Stage4Demo={inventory,valid,key,create,load,save,metrics,band};
 })();
