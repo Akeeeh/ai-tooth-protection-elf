@@ -45,7 +45,7 @@ window.ToothbrushViewer = (() => {
    mirror.globalCompositeOperation='destination-in';const fade=mirror.createLinearGradient(0,plane,0,h*.99);fade.addColorStop(0,'rgba(0,0,0,.8)');fade.addColorStop(1,'rgba(0,0,0,0)');mirror.fillStyle=fade;mirror.fillRect(0,0,w,h);mirror.globalCompositeOperation='source-over';
   }
   stage.dataset.modelState='loading';status.hidden=false;
-  const fail=()=>{if(disposed)return;status.hidden=false;status.className='model-status error';status.innerHTML='牙刷 3D 模型暂时无法显示<br><small>请检查浏览器图形支持后重试。<br>页面其他演示功能仍可使用。</small>';stage.dataset.modelState='error';};
+  const fail=()=>{if(disposed)return;status.hidden=false;status.className='model-status error';status.innerHTML='牙刷 3D 模型暂时无法显示<br><small>请检查浏览器图形支持后重试。<br>页面其他功能仍可使用。</small>';stage.dataset.modelState='error';};
   const requestDraw=()=>{if(!disposed&&!scheduled)scheduled=requestAnimationFrame(()=>{scheduled=0;if(draw)draw();});};
   const setZoom=value=>{zoom=Math.max(.8,Math.min(1.15,value));requestDraw();};
   const reset=()=>{yaw=0;tilt=0;zoom=1;drag=null;pinch=null;lastTap=null;requestDraw();};

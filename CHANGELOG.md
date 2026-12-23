@@ -1,3 +1,11 @@
+# HTML stage6_v1.26 → stage6_v1.27 · 统一中英文页面文案
+
+PR #7 合并后的 d87f1de 为基线，archive/stage6_v1.26-before-copy/ 共 412 个受控文件逐项 SHA-256 回读一致。
+
+演示备注分散在 app.js 模板、助手、日历、健康历史、记录、打印和翻译资源。按本次要求移除页面演示标签、重复免责声明与开发备注，保留未观测和零值区别、保存状态、症状求助回复与模型许可。同步网页入口、旧独立预览文案和图标。旧页面默认请求 favicon.ico 返回 403，改用现有 mark.svg。没有修改模型包、检测算法、内部存储标识、Flutter 或 APK。登录、连接、检测及助手仍为本地模拟。
+
+Chrome 检查中文 1440×900 和英文 390×844 各 21 个路由的正文，另测两种并排入口、两种语言的登录、检测、保存、牙位、打印视图、设备弹窗、儿童切换与助手。360×640、430×932、844×390 检查我的、助手、健康与首页。未测实体设备、实际打印或 Flutter。
+
 # HTML stage6_v1.25 → stage6_v1.26 · 桌面侧栏只保留三项
 
 design_preview/app.js 的 render() 在 navItems() 后额外渲染设备管理、口腔助手和分隔线。移除附加片段及 styles.css 的 .side-divider，index.html 更新缓存，docs/DEVELOPMENT.md 补充入口。基线 406dbfc，archive/stage6_v1.25-before-sidebar/ 共 412 文件逐项 SHA-256 回读一致。
