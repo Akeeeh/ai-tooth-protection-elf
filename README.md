@@ -49,8 +49,6 @@
 | --- | --- | --- |
 | <img src="docs/images/readme/health-html-v126.png" alt="牙齿健康页 3D 牙模" width="180"> | <img src="docs/images/readme/archive-html-v126.png" alt="健康档案页" width="180"> | <img src="docs/images/readme/assistant-html-v126.png" alt="本地 Mock 助手" width="180"> |
 
-早期截图仍保留在 `docs/images/readme/`（`home-html.png`、`health-html.png`、`assistant-html-en.png`、`home-flutter-web.png`），对应 Stage7 与 Flutter Web 历史基线，不代表当前版本。
-
 ## 3. 功能清单
 
 ### 已实现（HTML stage6_v1.26，纯 Mock 可用）
