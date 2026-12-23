@@ -89,7 +89,7 @@ v1.24 的原生整卡按钮仅替换 #health 上的“下一步，轻松一点�
 
 | 用户叫法与路由 | UI、事件与数据 | 样式、资源与验证 |
 | --- | --- | --- |
-| 导航、我的 #profile | primaryNav、navItems、sectionRoute、profile() | styles.css 底栏三列，.account-grid 四卡。档案及下级路由高亮我的。 |
+| 导航、我的 #profile | primaryNav、navItems、sectionRoute、profile() | v1.26 桌面侧栏与手机底栏共用三项。设备管理从我的进入，口腔助手从牙齿健康进入。.account-grid 四卡。档案及下级路由高亮我的。 |
 | 头像、用户名、年龄、性别 #editProfile | editProfile → loadPhoto / saveProfile → applyProfile。profileKey 按成员存储，图片本地居中裁为 192px JPEG。 | .account-form。切换 #family → changeMember，验证刷新、年龄跨 12 岁与 visibleRecords 成员牙列隔离。 |
 | 健康档案 #archive | archive → Stage5View.archive，沿用 record、trends、report | stage5-view.js、stage5.css。点击卡片检查成员和记录。 |
 | 设备管理 #devices、牙刷详情 #device | deviceList、deviceDetail、rename-device、pair、pair-confirm、connect。deviceKey 保存共用 V6 名称。 | .account-device、model-viewer.js。核对模型 ready、改名刷新、当前成员、连接状态。 |

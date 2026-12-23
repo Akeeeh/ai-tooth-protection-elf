@@ -1,3 +1,9 @@
+# HTML stage6_v1.25 → stage6_v1.26 · 桌面侧栏只保留三项
+
+design_preview/app.js 的 render() 在 navItems() 后额外渲染设备管理、口腔助手和分隔线。移除附加片段及 styles.css 的 .side-divider，index.html 更新缓存，docs/DEVELOPMENT.md 补充入口。基线 406dbfc，archive/stage6_v1.25-before-sidebar/ 共 412 文件逐项 SHA-256 回读一致。
+
+Chrome 独立页 1440×900、390×844、360×640、430×932、844×390 核对三项导航。前两种尺寸另测并排双框、中英文切换、我的进入设备管理和牙齿健康进入口腔助手，未见控制台或 HTTP 错误。未测真机，Flutter 和 APK 不变，未上线。
+
 # 2026-12-22 · 我的、设备与设置 · HTML stage6_v1.24 → stage6_v1.25
 
 原 profile() 混排多个列表，primaryNav 共用四项且手机固定四列，设备列表与详情共用完整模型页。design_preview/app.js 改为成员资料、健康档案、设备管理、设置四卡，导航改三项，档案保留原页面。profile.css 管理新布局，styles.css 调整底栏，stage6-messages.js 补双语，index.html 更新缓存。维护入口见 AGENTS.md 和 docs/DEVELOPMENT.md。
