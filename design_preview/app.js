@@ -450,12 +450,20 @@ function healthSummary(record){
 function historyOptions(){return {records:visibleRecords(),memberId:state.memberId,name:member().name,dentition:displayDentition(),tr,icon,language:state.language};}
 function healthEntries(){return window.HealthHistory.cards(historyOptions());}
 function coverage(){return window.HealthHistory.page(historyOptions())+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
+function detectionStamp(record){
+ if(!record)return '';
+ const instant=new Date(recordTime(record));
+ if(!Number.isFinite(instant.getTime()))return '';
+ const date=window.Stage5Data.dayKey(instant);
+ const time=instant.toTimeString().slice(0,record.detectionTime?8:5);
+ return `<p class="section-caption"><span>检测时间</span> <time datetime="${date}T${time}" data-i18n-skip>${date} ${time}</time></p>`;
+}
 function health(record=latestRecord(),detail=false){
  record=recordForModel(record);
  const m=member(),s=summary(record?.values),unknown=modelInventory().length-s.known;
  return heading(detail?'单次检测详情':'每一颗牙，都值得关心',`${m.name} · ${displayDentition()==='primary'?'乳牙':'恒牙'} · ${record?record.date+' '+record.time:'暂无记录'}`,detail?button('返回档案','route:archive','','back'):'')+
  `<div class="health-grid"><section class="card dental-card"><div class="card-head"><h2>牙菌斑分布</h2>${detail?`<span class="pill">${record?(unknown?'部分牙位':'全部牙位'):'牙齿模型'}</span>`:''}</div>${displayDentition()==='primary'?'<span class="pill">乳牙 · 按年龄自动展示</span>':''}${detail?`${dental(record)}${button('模型来源与许可','model-source')} `:dental3D(record,true)}${m.role==='孩子'?childCompanion(record):''}${detail?`<p class="section-caption" style="text-align:center">拖动旋转 · 缩放与张口 · 点选牙齿查看详情</p>`:''}</section>
- <div class="stack"><section class="card"><div class="card-head"><h2>这一次的护理摘要</h2></div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位的覆盖率。':'尚无记录，可以先体验检测流程。'}</p>${list('scan','体验一次检测','上牙定位 → 翻转 → 下牙定位','scan')}${list('chat','咨询口腔助手','了解刷牙与口腔护理','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?'':button("模型来源与许可","model-source")}</div></div>`;
+ <div class="stack"><section class="card"><div class="card-head"><div><h2>护理摘要</h2>${detectionStamp(record)}</div></div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位的覆盖率。':'尚无记录，可以先体验检测流程。'}</p>${list('scan','体验一次检测','上牙定位 → 翻转 → 下牙定位','scan')}${list('chat','咨询口腔助手','了解刷牙与口腔护理','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?'':button("模型来源与许可","model-source")}</div></div>`;
 }
 function archive(){return window.Stage5View.archive({records:visibleRecords(),members,memberId:state.memberId,days:state.archiveRange})+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
 function trends(){return window.Stage5View.trends({records:visibleRecords(),members,memberId:state.memberId,days:state.range});}
