@@ -204,7 +204,7 @@
 当前版本 |Current version: 
 AI 护牙精灵|AI Tooth Care Elf
 让每一次微笑，都被好好照顾|Care for every smile
-启动与语言选择|Welcome and language
+欢迎页|Welcome
 登录|sign-in
 首页|Home
 牙齿健康|Dental health
@@ -428,11 +428,11 @@ HTML 排版与打印预览|HTML layout and print preview
 把日常刷牙、牙齿观察与家庭关怀，轻轻放在一起。|Bring daily brushing, tooth observations and family care together.
 欢迎，开始今天的护理|Welcome to today’s care
 你好，欢迎来到护牙精灵|Welcome to Tooth Care Elf
-选择你习惯的语言，开始一段轻松的护理旅程。|Choose your language to begin a simple care routine.
+开始一段轻松的护理旅程。|Start a simple care routine.
 昵称|nickname
 填写任意昵称|Enter any nickname
 登录|Enter
-返回语言选择|Back to languages
+返回欢迎页|Back to welcome
 开始体验|Get started
 关闭弹层|Close dialog
 当前成员和记录暂无截图，请先点击截图预览。网页截图在本次会话内保留，刷新后清除。|No capture for this member and record yet. Capture a preview first. Captures remain for this session and clear on reload.
