@@ -368,12 +368,20 @@ function healthSummary(record){
 function historyOptions(){return {records:visibleRecords(),memberId:state.memberId,name:member().name,dentition:displayDentition(),tr,icon,language:state.language};}
 function healthEntries(){return window.HealthHistory.cards(historyOptions());}
 function coverage(){return window.HealthHistory.page(historyOptions())+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
+function detectionStamp(record){
+ if(!record)return '';
+ const instant=new Date(recordTime(record));
+ if(!Number.isFinite(instant.getTime()))return '';
+ const date=window.Stage5Data.dayKey(instant);
+ const time=instant.toTimeString().slice(0,record.detectionTime?8:5);
+ return `<p class="section-caption"><span>检测时间</span> <time datetime="${date}T${time}" data-i18n-skip>${date} ${time}</time></p>`;
+}
 function health(record=latestRecord(),detail=false){
  record=recordForModel(record);
  const m=member(),s=summary(record?.values),unknown=modelInventory().length-s.known;
  return heading(detail?'单次检测详情':'每一颗牙，都值得关心',`${m.name} · ${displayDentition()==='primary'?'乳牙':'恒牙'}示意 · ${record?record.date+' '+record.time:'暂无记录'}`,detail?button('返回档案','route:archive','','back'):demo)+
  `<div class="health-grid"><section class="card dental-card"><div class="card-head"><h2>牙菌斑分布示意</h2>${detail?`<span class="pill">${record?(unknown?'部分牙位演示':'全牙检测演示'):'模型外观演示'}</span>`:''}</div>${displayDentition()==='primary'?'<span class="pill">乳牙示意 · 按年龄自动展示</span>':''}${displayDentition()==='primary'?'<p class="notice">乳牙教学示意（约3岁完整乳牙列）。暂不支持混合牙列；不代表个人实际牙齿状态。</p>':''}${m.age>=6&&m.age<=12?'<p class="notice">6–12岁可能处于混合牙列。当前按年龄选择教学模型，不代表实际牙列；暂不支持混合牙列。</p>':''}${detail?`${dental(record)}<p class="section-caption">教学示意，不用于临床诊断或治疗。</p>${button('模型来源与许可','model-source')} `:dental3D(record,true)}${m.role==='孩子'?childCompanion(record):''}${detail?`<p class="section-caption" style="text-align:center">拖动旋转 · 缩放与张口 · 点选牙齿查看详情</p><div class="notice space">${record?'已接入当前牙列单文件教学模型。请以牙位详情确认检测状态；未检测项不计入均值，正常齿色不代表已检测。紫红 #a32178 为牙冠局部 Shader 模拟斑块，100% 参数仍可能保留白色牙尖，不是实测面积。':'此成员暂无检测记录；模型仅展示正常外观，不表示已检测或覆盖率为 0%。'}成人与儿童保留相同的紫红菌斑；儿童另有同数据提示伙伴。</div>`:''}</section>
- <div class="stack"><section class="card"><div class="card-head"><h2>这一次的护理摘要</h2>${demo}</div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现演示菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。不是全口真实面积覆盖率。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位，了解局部演示数据。':'尚无记录，可以先体验演示检测流程。'}</p>${list('scan','体验一次检测','上牙定位 → 翻转 → 下牙定位','scan')}${list('chat','咨询口腔助手','固定话术演示，非真实 AI','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?`<div class="notice warning">牙菌斑覆盖率不是龋齿、牙周炎等疾病诊断。未检测不能解释为未发现菌斑。仅供参考，不替代专业牙医检查。</div>`:button("模型来源与许可","model-source")}</div></div>`;
+ <div class="stack"><section class="card"><div class="card-head"><div><h2>护理摘要</h2>${detectionStamp(record)}</div>${demo}</div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现演示菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。不是全口真实面积覆盖率。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位，了解局部演示数据。':'尚无记录，可以先体验演示检测流程。'}</p>${list('scan','体验一次检测','上牙定位 → 翻转 → 下牙定位','scan')}${list('chat','咨询口腔助手','固定话术演示，非真实 AI','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?`<div class="notice warning">牙菌斑覆盖率不是龋齿、牙周炎等疾病诊断。未检测不能解释为未发现菌斑。仅供参考，不替代专业牙医检查。</div>`:button("模型来源与许可","model-source")}</div></div>`;
 }
 function archive(){return window.Stage5View.archive({records:visibleRecords(),members,memberId:state.memberId,days:state.archiveRange})+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
 function trends(){return window.Stage5View.trends({records:visibleRecords(),members,memberId:state.memberId,days:state.range});}
