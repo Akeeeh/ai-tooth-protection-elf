@@ -1,12 +1,14 @@
 /* stage1A-2_v1.1 — surface treatment only; no geometry or content changes. */
 :root {
-  --glass-fill: rgba(255, 255, 255, 0.64);
+  --mint: #f0faf4;
+  --bg: #fbfdfc;
+  --glass-fill: rgba(255, 255, 255, 0.80);
   --glass-fallback: rgba(255, 255, 255, 0.92);
   --glass-edge: rgba(255, 255, 255, 0.70);
   --glass-highlight: rgba(255, 255, 255, 0.35);
   --glass-lowlight: rgba(0, 0, 0, 0.05);
-  --glass-shadow: rgba(0, 0, 0, 0.10);
-  --glass-filter: blur(14px) saturate(160%);
+  --glass-shadow: rgba(39, 85, 64, 0.075);
+  --glass-filter: blur(14px) saturate(115%);
 }
 /* Explicit opt-in only: the current prototype remains a light theme. */
 [data-glass-theme="dark"] {
@@ -19,10 +21,10 @@
 /* Broad, static color fields provide depth without extra DOM or animation. */
 body.product, body.workbench {
   background:
-    radial-gradient(ellipse at 8% 8%, rgba(151, 203, 167, 0.36), rgba(151, 203, 167, 0) 52%),
-    radial-gradient(ellipse at 94% 44%, rgba(167, 204, 221, 0.30), rgba(167, 204, 221, 0) 55%),
-    radial-gradient(ellipse at 48% 100%, rgba(205, 220, 173, 0.23), rgba(205, 220, 173, 0) 50%),
-    linear-gradient(180deg, #e8f5ea, #f8fbf8);
+    radial-gradient(ellipse at 8% 8%, rgba(183, 225, 199, 0.27), rgba(183, 225, 199, 0) 52%),
+    radial-gradient(ellipse at 94% 44%, rgba(204, 229, 235, 0.23), rgba(204, 229, 235, 0) 55%),
+    radial-gradient(ellipse at 48% 100%, rgba(221, 239, 205, 0.18), rgba(221, 239, 205, 0) 50%),
+    linear-gradient(180deg, var(--mint), var(--bg));
 }
 /* Existing 1px borders keep their width. Borderless cards use an inset outline
    instead of adding a border to their box, preserving all measured dimensions. */
@@ -54,25 +56,25 @@ body.product, body.workbench {
 /* Nested surfaces stay distinct and avoid repeatedly blurring the same pixels. */
 :is(.product, .workbench) :is(.stat-block, .flow-step, .companion-bubble, .notice, .bubble,
     .auth-art, .auth-form) {
-  background: rgba(248, 250, 252, 0.60);
+  background: rgba(248, 253, 250, 0.78);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-lowlight);
 }
 .flow-step.active, .language-option.selected, .member-card.selected {
-  background: rgba(225, 240, 229, 0.78);
+  background: rgba(235, 248, 240, 0.86);
   border-color: rgba(111, 155, 125, 0.50);
 }
 .notice.warning { background: rgba(250, 245, 231, 0.78); }
-.chat-message.user .bubble { background: rgba(225, 239, 230, 0.82); }
+.chat-message.user .bubble { background: rgba(238, 249, 242, 0.86); }
 .child-companion[data-level="attention"] .companion-bubble { border-color: rgba(163, 33, 120, 0.30); }
 .child-companion[data-level="moderate"] .companion-bubble { border-color: rgba(148, 112, 56, 0.32); }
-.child-companion[data-level="clear"] .companion-bubble { background: rgba(232, 245, 234, 0.78); }
+.child-companion[data-level="clear"] .companion-bubble { background: rgba(242, 251, 245, 0.78); }
 .child-companion[data-level="unknown"] .companion-bubble { background: rgba(235, 240, 237, 0.78); }
-.quick-link:hover { background: rgba(255, 255, 255, 0.78); }
+.quick-link:hover { background: rgba(255, 255, 255, 0.94); }
 /* Preview support surfaces are translucent; model pixels and data colors stay intact. */
 .device-card .model-stage, .dental-tools, .dental-jaw {
-  background: rgba(232, 245, 234, 0.48);
+  background: rgba(242, 251, 245, 0.48);
   border-color: rgba(255, 255, 255, 0.70);
 }
 /* A visible primary edge is retained for keyboard navigation. */
