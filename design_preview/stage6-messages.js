@@ -351,7 +351,7 @@ PDF 健康报告预览|PDF report preview
 已接入当前牙列单文件教学模型。请以牙位详情确认检测状态；未检测项不计入均值，正常齿色不代表已检测。紫红 #a32178 为牙冠局部 Shader 模拟斑块，100% 参数仍可能保留白色牙尖，不是实测面积。|This local teaching model uses the current dentition. Check tooth details for observation status. Unobserved values are excluded from means; normal tooth color does not mean observed. Magenta #a32178 shader patches are simulated; even 100% may leave white tips and is not measured area.
 此成员暂无检测记录；模型仅展示正常外观，不表示已检测或覆盖率为 0%。|This member has no detections. Normal model appearance does not imply observed teeth or 0% coverage.
 成人与儿童保留相同的紫红菌斑；儿童另有同数据提示伙伴。|Adults and children use the same magenta plaque data; children also have a friendly companion.
-这一次的护理摘要|This record at a glance
+护理摘要|Care summary
 已检测 / 模板牙位|Observed / Template positions
 发现演示菌斑牙位|Positions with simulated plaque
 未检测牙位|Unobserved positions
