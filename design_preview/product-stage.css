@@ -1,5 +1,5 @@
 /* Product presentation tokens: shared with the local Flutter model component. */
-:root{--product-backdrop:#f1f8f2;--product-glow:#66b17b;--product-deep:#3f7d58}
+:root{--product-backdrop:#f7fcf9;--product-glow:#66b17b;--product-deep:#3f7d58}
 :is(.product,.workbench) :is(.home-hero,.device-card){background:var(--product-backdrop);border:0;outline:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 :is(.home-hero,.device-card) .model-stage,.model-stage{background:var(--product-backdrop);border:0;outline:0;box-shadow:none;position:relative;isolation:isolate;overflow:hidden}
 .home-hero>.model-stage{height:320px;min-height:320px;flex:none;margin:0;width:100%}
