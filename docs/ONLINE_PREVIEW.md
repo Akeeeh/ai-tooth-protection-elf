@@ -1,7 +1,8 @@
 # HTML 在线原型
 
-- [打开自适应首页](https://akeeeh.github.io/ai-tooth-protection-elf/)
-- [电脑 / 手机并排预览](https://akeeeh.github.io/ai-tooth-protection-elf/design_preview/index.html)
+- [电脑 / 手机双端预览](https://akeeeh.github.io/ai-tooth-protection-elf/)
+
+每次打开或刷新都从首页开始。工作台提供独立电脑和手机预览，分别使用 desktop.html 和 mobile.html 进入。切换页面后可继续正常浏览。旧版自适应链接仍可用。
 
 无需安装 Node.js 或下载源码。站点展示 HTML 原型。v1.27 起页面不再反复标注 Demo，连接、检测与助手仍使用本地模拟逻辑，具体版本以成功部署的提交为准。Flutter Web 与 Android 需独立验收。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
 
@@ -15,7 +16,7 @@ GitHub Pages 使用 Actions 模式，工作流为 [.github/workflows/pages.yml](
 
 `node tools/build-pages.cjs` 将 design_preview/ 和 assets/ 复制到全新 output/github-pages-site/，添加根入口及 .nojekyll。构建不会把 Flutter 源码、archive/、历史交付、SDK 或本地输出放入网站。输出目录已存在时停止，避免覆盖之前的证据；重建应使用新的工作副本。
 
-网站根地址跳转至 design_preview/index.html?app=1#home，保留并排工作台入口。构建产物中的 APK 链接改为已有 stage6_v2.0 Release 下载链接，本地原型源文件与冻结 APK 不改动。
+网站根地址跳转至 design_preview/index.html#home，默认使用双端工作台。构建产物中的 APK 链接改为已有 stage6_v2.0 Release 下载链接，本地原型源文件与冻结 APK 不改动。
 
 上线失败时，先查看仓库 Actions 中的部署日志，再核对 Settings → Pages 是否使用 GitHub Actions。不要用更新 README 链接代替实际部署验证。
 
