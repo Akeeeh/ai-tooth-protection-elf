@@ -95,7 +95,7 @@ Stage 6 HTML · 牙齿 3D 集成 · 完整平台原型 · Demo / 演示数据。
 AI 护牙精灵|AI Tooth Care Elf
 让每一次微笑，都被好好照顾|Care for every smile
 Demo / 演示数据|Demo / Sample data
-启动与语言选择|Welcome and language
+欢迎页|Welcome
 演示登录|Demo sign-in
 首页|Home
 牙齿健康|Dental health
@@ -359,12 +359,12 @@ HTML 排版与打印预览|HTML layout and print preview
 欢迎，开始今天的护理|Welcome to today’s care
 你好，欢迎来到护牙精灵|Welcome to Tooth Care Elf
 此页面仅模拟登录，无需真实手机号或密码。|Demo sign-in only. No real phone number or password needed.
-选择你习惯的语言，开始一段轻松的护理旅程。|Choose your language to begin a simple care routine.
+开始一段轻松的护理旅程。|Start a simple care routine.
 演示昵称|Demo nickname
 填写任意演示昵称|Enter any demo nickname
 我了解此为 Demo，不会创建真实账户，也不会上传个人数据。|I understand this is a demo. No real account is created and no personal data is uploaded.
 进入演示|Enter demo
-返回语言选择|Back to languages
+返回欢迎页|Back to welcome
 开始体验|Get started
 所有连接、检测和助手回复均为 Demo / 演示数据|All connections, detections and assistant replies are simulated
 关闭弹层|Close dialog
