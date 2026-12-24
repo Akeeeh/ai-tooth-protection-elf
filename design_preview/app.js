@@ -254,8 +254,79 @@ function advanceScan(){if(state.scanBusy)return;if(!state.session){beginScan();r
 function result(){const r=state.draft;if(!r)return heading('暂无待保存的检测结果','请先完成演示检测流程',demo)+button('开始检测演示','scan-start','primary');const m=window.Stage4Demo.metrics(r.values),counts={none:0,mild:0,moderate:0,severe:0,unknown:0};r.values.forEach(v=>counts[window.Stage4Demo.band(v)]++);const saved=fixtures.some(x=>x.id===r.id),highest=r.toothStates.filter(t=>t.coverageRate>0).sort((a,b)=>b.coverageRate-a.coverageRate).slice(0,3);return heading('这一刻的牙齿护理摘要',member().name+' · '+r.date+' '+r.time,demo)+`<div class="health-grid stage4-result"><section class="card dental-card"><h2>同一份记录的 3D 示意</h2><p class="section-caption">${r.dentition==='primary'?'乳牙教学示意 20 颗':'成人恒牙教学示意 32 颗'} · Shader 模拟，不代表实际牙面面积</p>${dental(r)}</section><div class="stack"><section class="card"><span class="pill">${saved?'已保存到本地演示档案':'Mock 结果 · 尚未保存'}</span><p class="section-caption">牙菌斑覆盖率 · 已观测牙位算术平均</p><div class="metric plaque-ink">${percent(m.coverageRate)}</div><div class="health-stats">${stat(r.values.length-counts.unknown,'有效观测牙位数')}${stat(counts.unknown,'未观测牙位')}${stat(counts.none,'已观测 0%')}${stat(m.severity,'整体演示分档')}</div><p>mild：${counts.mild} · moderate：${counts.moderate} · severe：${counts.severe}</p><p class="section-caption">演示分档：0% 为 none；(0,12] mild；(12,24] moderate；(24,100] severe。未观测不分档、不参与均值。不是医学严重程度。</p><p class="section-caption">记录 ID：<code>${r.id}</code><br>设备：${r.deviceId} · 观测状态：${r.observedStatus}</p><div class="flow-actions">${saved?'<button class="btn primary" disabled>已保存</button>':button('保存演示记录','save-result','primary')}${button('查看健康档案','route:archive')}</div><p class="notice" id="save-status" role="status">${storageWarning?esc(storageWarning):saved?'本地保存成功，刷新后可在档案查看。':'保存前仅为本次页面草稿；离开或刷新不会自动写入档案。'}</p></section><section class="card"><h2>重点清洁建议 · Demo</h2><p>可以在日常护理中留意 ${highest.map(t=>t.fdi).join('、')||'各个'} 牙位周围的清洁习惯，保持轻柔并遵循设备说明。未观测牙位不能据此判断是否清洁。</p><p class="notice warning">仅供参考，不替代专业牙医检查。牙菌斑覆盖率不是龋齿或牙周炎诊断。</p></section></div></div><section class="card space stage4-result"><h2>牙位级数据 · 点击查看</h2><div class="stage4-teeth">${r.toothStates.map(t=>'<button class="stage4-tooth" data-tooth="'+t.fdi+'" data-band="'+t.severity+'">FDI '+t.fdi+'<small>'+(t.coverageRate===null?'未观测':t.coverageRate+'% · '+t.severity)+'</small></button>').join('')}</div></section>`;}
 function saveResult(){if(!state.draft||state.draft.memberId!==state.memberId)return;try{const rows=window.Stage4Demo.save(state.draft);for(const row of rows)if(!fixtures.some(r=>r.id===row.id))fixtures.unshift(row);state.recordId=state.draft.id;storageWarning='';render();toast('演示记录已保存到此浏览器');}catch(e){storageWarning='保存失败：'+e.message;render();toast('保存失败，草稿保留，请重试');}}
 function assistant(){return heading(esc(tr('assistantTitle')),esc(tr('assistantSubtitle',{name:member().name})),demo)+'<div class="assistant-root" data-i18n-skip>'+assistantChat.view()+'</div>';}
-function profile(){const m=member();return heading('你好，每一天的护理伙伴','个人与家庭设置',demo)+`<section class="profile-hero"><span class="avatar ${m.age<18?'child':''}">${m.initial}</span><div><h2>${m.name}</h2><p>${m.role} · ${m.age} 岁 · ${m.dentition}模板</p></div>${button('切换成员','route:family','')}</section><div class="split"><section class="card">${list('user','我的家庭','3 位演示成员，分别查看记录','family')}${list('device','设备管理','AI 护牙精灵 V6 · 模拟连接','devices')}${list('archive','健康档案','回看每一次演示检测','archive')}${list('report','健康报告','HTML 排版与打印预览','report')}</section><section class="card">${list('globe','语言设置',state.language==='zh'?'简体中文':'English','language')}${list('chat','口腔助手','仅供参考，不替代牙医检查','assistant')}<button class="list-row" data-action="about"><span class="tile-icon">${icon('shield')}</span><span class="grow">关于此原型<br><small class="muted">${esc(tr('stage6Label'))}</small></span>${icon('arrow')}</button><button class="list-row" data-action="logout"><span class="tile-icon">${icon('back')}</span><span class="grow">退出演示</span>${icon('arrow')}</button></section></div>`;}
-function family(){return heading('一起照顾，全家的微笑','选择成员，独立查看演示记录',demo)+`<div class="member-grid">${members.map(m=>`<section class="card member-card ${m.id===state.memberId?'selected':''}">${m.id===state.memberId?'<span class="pill">当前成员</span>':''}<span class="avatar ${m.age<18?'child':''}">${m.initial}</span><h2>${m.name}</h2><small class="muted">${m.role} · ${m.age} 岁 · ${m.dentition}</small><button class="btn ${m.id===state.memberId?'soft':''}" data-member="${m.id}" ${m.id===state.memberId?'disabled':''}>${m.id===state.memberId?'正在查看':'切换到此成员'}</button></section>`).join('')}</div><div class="notice space">家庭成员是固定演示样本。林沐、悠悠有各自的检测记录；陈宇暂无记录。切换不会将一位成员的数据带给另一位。成人与儿童统一使用紫红色菌斑显示，记录按成员独立保存。</div>${button('添加成员示意','add-member','soft space','plus')}`;}
+function avatar(m){
+ return `<span class="avatar ${m.age<18?'child':''}" data-avatar-id="${m.id}" data-i18n-skip>${m.photo?'<img style="width:100%;height:100%;object-fit:cover;border-radius:50%" src="'+m.photo+'" alt="">':esc(m.initial)}</span>`;
+}
+
+const profileKey=id=>'tooth_elf_profile_v1_'+id;
+function readAvatar(data){
+ return /^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(data?.photo)?data.photo:'';
+}
+for(const m of members){
+ try{m.photo=readAvatar(JSON.parse(localStorage.getItem(profileKey(m.id))));}catch{m.photo='';}
+}
+window.addEventListener('storage',e=>{
+ const m=members.find(item=>profileKey(item.id)===e.key);
+ if(!m || e.storageArea!==localStorage)return;
+ try{m.photo=readAvatar(JSON.parse(e.newValue));}catch{return;}
+ for(const el of $$('[data-avatar-id="'+m.id+'"]')){
+  if($('#profile-form[data-photo-edited]') && el.closest('.member-btn,.profile-hero'))continue;
+  el.outerHTML=avatar(m);
+ }
+});
+document.addEventListener('change',e=>{if(e.target.id==='photo')loadPhoto(e.target);});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-avatar-reset]')){
+  const form=$('#profile-form');
+  $('#photo',form).value='';
+  $('button[type=submit]',form).disabled=false;
+  previewPhoto(form,'');
+ }
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='profile-form')return;
+ e.preventDefault();
+ const m=member(),key=profileKey(m.id);
+ if(m.id!==e.target.dataset.id || $('button[type=submit]',e.target).disabled)return;
+ const photo=$('.profile-hero .avatar img')?.src||'';
+ try{
+  const data=JSON.parse(localStorage.getItem(key))||{name:m.name,age:m.age};
+  localStorage.setItem(key,JSON.stringify({...data,photo}));
+ }catch{return toast(I.language==='en'?'Could not save photo':'头像保存失败');}
+ m.photo=photo;
+ render();
+});
+function previewPhoto(form,photo){
+ if(!form.isConnected || form.dataset.id!==state.memberId)return;
+ const draft={...member(),photo};
+ form.dataset.photoEdited='true';
+ for(const el of $$('.member-btn .avatar, .profile-hero .avatar'))el.outerHTML=avatar(draft);
+}
+async function loadPhoto(input){
+ const form=input.form,file=input.files[0];
+ if(!file)return;
+ const save=form.querySelector('[type=submit]');
+ save.disabled=true;
+ try{
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)throw Error();
+  const bitmap=await createImageBitmap(file);
+  try{
+   if(!form.isConnected||input.files[0]!==file)return;
+   const canvas=document.createElement('canvas'),side=Math.min(bitmap.width,bitmap.height);
+   canvas.width=canvas.height=192;
+   const ctx=canvas.getContext('2d');
+   ctx.fillStyle='#eef8f1';ctx.fillRect(0,0,192,192);
+   ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,192,192);
+   previewPhoto(form,canvas.toDataURL('image/jpeg',.85));
+  }finally{bitmap.close();}
+ }catch{if(form.isConnected&&input.files[0]===file)toast(I.language==='en'?'Invalid photo':'图片无法读取');}
+ finally{if(input.files[0]===file){save.disabled=false;input.value='';}}
+}
+function profile(){const m=member();return heading('你好，每一天的护理伙伴','个人与家庭设置',demo)+`<section class="profile-hero">${avatar(m)}<div><h2>${m.name}</h2><p>${m.role} · ${m.age} 岁 · ${m.dentition}模板</p></div>${button('切换成员','route:family','')}</section><form id="profile-form" data-id="${m.id}" class="card row" style="flex-wrap:wrap">
+<label class="btn soft">${I.language==='en'?'Choose photo':'选择头像'}<input type="file" accept="image/png,image/jpeg,image/webp" id="photo" hidden></label>
+<button type="button" class="btn soft" data-avatar-reset>${I.language==='en'?'Reset':'恢复默认'}</button>
+<button type="submit" class="btn primary">${I.language==='en'?'Save':'保存头像'}</button></form><div class="split"><section class="card">${list('user','我的家庭','3 位演示成员，分别查看记录','family')}${list('device','设备管理','AI 护牙精灵 V6 · 模拟连接','devices')}${list('archive','健康档案','回看每一次演示检测','archive')}${list('report','健康报告','HTML 排版与打印预览','report')}</section><section class="card">${list('globe','语言设置',state.language==='zh'?'简体中文':'English','language')}${list('chat','口腔助手','仅供参考，不替代牙医检查','assistant')}<button class="list-row" data-action="about"><span class="tile-icon">${icon('shield')}</span><span class="grow">关于此原型<br><small class="muted">${esc(tr('stage6Label'))}</small></span>${icon('arrow')}</button><button class="list-row" data-action="logout"><span class="tile-icon">${icon('back')}</span><span class="grow">退出演示</span>${icon('arrow')}</button></section></div>`;}
+function family(){return heading('一起照顾，全家的微笑','选择成员，独立查看演示记录',demo)+`<div class="member-grid">${members.map(m=>`<section class="card member-card ${m.id===state.memberId?'selected':''}">${m.id===state.memberId?'<span class="pill">当前成员</span>':''}${avatar(m)}<h2>${m.name}</h2><small class="muted">${m.role} · ${m.age} 岁 · ${m.dentition}</small><button class="btn ${m.id===state.memberId?'soft':''}" data-member="${m.id}" ${m.id===state.memberId?'disabled':''}>${m.id===state.memberId?'正在查看':'切换到此成员'}</button></section>`).join('')}</div><div class="notice space">家庭成员是固定演示样本。林沐、悠悠有各自的检测记录；陈宇暂无记录。切换不会将一位成员的数据带给另一位。成人与儿童统一使用紫红色菌斑显示，记录按成员独立保存。</div>${button('添加成员示意','add-member','soft space','plus')}`;}
 function languages(welcome=false){return '<div class="'+(welcome?'welcome-lang':'stack settings-list')+'">'+[['zh','简体中文','languageChinese'],['en','English','languageEnglish']].map(([id,name,key])=>'<button class="language-option '+(state.language===id?'selected':'')+'" data-language="'+id+'" aria-pressed="'+(state.language===id)+'"><span><strong data-i18n-skip>'+name+'</strong><br><small class="muted">'+esc(tr(key))+'</small></span><span class="check">'+(state.language===id?'✓':'')+'</span></button>').join('')+'</div>';}
 function language(){return heading(esc(tr('languageTitle')),esc(tr('languageSubtitle')),demo)+languages()+'<div class="notice space settings-list">'+esc(tr('languageNote'))+'</div>'+button('保存选择','language-save','primary space');}
 function auth(login=false){return `<div class="auth-layout ${login?'login':''}"><section class="auth-art"><img class="large-mark" src="assets/mark.svg" alt="AI 护牙精灵"><h2>照顾牙齿，<br>也照顾每一个微笑。</h2><p>把日常刷牙、牙齿观察与家庭关怀，轻轻放在一起。</p></section><section class="auth-form">${demo}<h1>${login?'欢迎，开始今天的护理':'你好，欢迎来到护牙精灵'}</h1><p>${login?'此页面仅模拟登录，无需真实手机号或密码。':'开始一段轻松的护理旅程。'}</p>${login?`<form id="login-form" class="stack"><label class="field" for="demo-name">演示昵称<input id="demo-name" value="林沐" maxlength="20" autocomplete="off" placeholder="填写任意演示昵称" required></label><label class="terms"><input type="checkbox" id="demo-consent" required><span>我了解此为 Demo，不会创建真实账户，也不会上传个人数据。</span></label><button class="btn primary wide" type="submit">进入演示</button></form><button class="text-btn" data-route="welcome">返回欢迎页</button>`:`${button('开始体验','route:login','primary wide')}`}<p class="auth-note">${esc(tr('stage6Label'))}<br>所有连接、检测和助手回复均为 Demo / 演示数据</p></section></div>`;}
@@ -272,7 +343,7 @@ const renderers={home,calendar,health,archive,record:()=>health(currentRecord(),
 function render(focus=false,motion=null){
  cleanReportSnapshots?.();cleanReportSnapshots=null;cleanModel?.();cleanModel=null;cleanDental?.();cleanDental=null;closeModal(false);
  const m=member();document.body.className='product';document.title=`${pages[state.route]} · AI 护牙精灵 · Demo`;
- document.body.innerHTML=`<div class="app-shell"><aside class="sidebar">${brand()}<nav class="side-nav" aria-label="主导航">${navItems()}<div class="side-divider"></div>${[['devices','device','设备管理'],['assistant','chat','口腔助手']].map(([r,i,n])=>`<button class="nav-item ${state.route===r?'active':''}" data-route="${r}">${icon(i)}${n}</button>`).join('')}</nav><div class="side-foot">${icon('shield')}<strong>每天一点，认真呵护</strong>这里的每一份记录，都是演示数据。<br>${esc(tr('stage6Label'))}</div></aside><div class="app-main"><div class="mobile-status"><span>9:41</span><span>▮▮▮ ◔ ▰</span></div><header class="topbar"><div class="breadcrumb">我的护理空间 ${icon('arrow')}<strong>${pages[state.route]}</strong></div><div class="topbar-right">${demo}<button class="icon-btn" data-action="notifications" aria-label="查看演示提醒">${icon('bell')}</button><button class="member-btn" data-action="member-picker" aria-label="切换家庭成员，当前${m.name}"><span class="avatar ${m.age<18?'child':''}">${m.initial}</span><strong>${m.name}</strong>${icon('down')}</button></div></header><main class="content-scroll"><div class="page-content" data-page="${state.route}">${renderers[state.route]()}<footer class="page-foot">${state.route==='health'?tr('careDisclaimer'):'Demo / 演示数据 · 仅供参考，不替代专业牙医检查'}</footer></div></main><nav class="bottom-nav" aria-label="手机主导航">${navItems(true)}</nav></div></div><div class="toast" role="status" hidden></div>`;
+ document.body.innerHTML=`<div class="app-shell"><aside class="sidebar">${brand()}<nav class="side-nav" aria-label="主导航">${navItems()}<div class="side-divider"></div>${[['devices','device','设备管理'],['assistant','chat','口腔助手']].map(([r,i,n])=>`<button class="nav-item ${state.route===r?'active':''}" data-route="${r}">${icon(i)}${n}</button>`).join('')}</nav><div class="side-foot">${icon('shield')}<strong>每天一点，认真呵护</strong>这里的每一份记录，都是演示数据。<br>${esc(tr('stage6Label'))}</div></aside><div class="app-main"><div class="mobile-status"><span>9:41</span><span>▮▮▮ ◔ ▰</span></div><header class="topbar"><div class="breadcrumb">我的护理空间 ${icon('arrow')}<strong>${pages[state.route]}</strong></div><div class="topbar-right">${demo}<button class="icon-btn" data-action="notifications" aria-label="查看演示提醒">${icon('bell')}</button><button class="member-btn" data-action="member-picker" aria-label="切换家庭成员，当前${m.name}">${avatar(m)}<strong>${m.name}</strong>${icon('down')}</button></div></header><main class="content-scroll"><div class="page-content" data-page="${state.route}">${renderers[state.route]()}<footer class="page-foot">${state.route==='health'?tr('careDisclaimer'):'Demo / 演示数据 · 仅供参考，不替代专业牙医检查'}</footer></div></main><nav class="bottom-nav" aria-label="手机主导航">${navItems(true)}</nav></div></div><div class="toast" role="status" hidden></div>`;
  I.apply();document.title=I.text(document.title);
  const stage=$('.model-stage');if(stage)cleanModel=window.ToothbrushViewer.mount(stage);
  const dentalStage=$('.dental-embed');if(dentalStage)cleanDental=window.DentalViewer.mount(dentalStage,dentalSnapshot(activeRecord()),toothDetail,showDentalCapture,state.route==='health');
@@ -336,7 +407,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset.action;if(!a)return;if(a.startsWith('route:')){go(a.slice(6));return;}
  switch(a){
  case 'close-modal':closeModal();break;
- case 'member-picker':modal('选择家庭成员',`${demo}${members.map(m=>`<button class="list-row" data-member="${m.id}"><span class="avatar ${m.age<18?'child':''}">${m.initial}</span><span class="grow">${m.name}<br><small class="muted">${m.role} · ${m.dentition}</small></span>${m.id===state.memberId?'<span class="pill">当前</span>':icon('arrow')}</button>`).join('')}${link('管理家庭成员','family')}`);break;
+ case 'member-picker':modal('选择家庭成员',`${demo}${members.map(m=>`<button class="list-row" data-member="${m.id}">${avatar(m)}<span class="grow">${m.name}<br><small class="muted">${m.role} · ${m.dentition}</small></span>${m.id===state.memberId?'<span class="pill">当前</span>':icon('arrow')}</button>`).join('')}${link('管理家庭成员','family')}`);break;
  case 'mode-picker':modal('选择刷牙模式',`${demo}${['日常清洁','轻柔呵护','牙龈护理'].map(mode=>`<button class="list-row" data-brush-mode="${mode}"><span class="tile-icon">${icon('spark')}</span><span class="grow">${mode}</span>${state.brushMode===mode?icon('check'):icon('arrow')}</button>`).join('')}<p class="notice space">只切换演示标签，不设置真实牙刷。</p>`);break;
  case 'brush-start':pauseTimer();state.draft=null;state.brushDone=false;state.brushSeconds=120;go('brushing');break;
  case 'brush-toggle':toggleTimer();break;
