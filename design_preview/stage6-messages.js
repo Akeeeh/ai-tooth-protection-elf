@@ -329,7 +329,7 @@ PDF 健康报告预览|PDF report preview
 拖动旋转 · 缩放与张口 · 点选牙齿查看详情|Drag to rotate · Zoom and open jaw · Select a tooth for details
 此成员暂无检测记录；模型仅展示正常外观，不表示已检测或覆盖率为 0%。|This member has no detections. Normal model appearance does not imply observed teeth or 0% coverage.
 成人与儿童保留相同的紫红菌斑；儿童另有同数据提示伙伴。|Adults and children use the same magenta plaque data; children also have a friendly companion.
-这一次的护理摘要|This record at a glance
+护理摘要|Care summary
 已检测 / 模板牙位|Observed / Template positions
 发现菌斑牙位|Positions with plaque
 未检测牙位|Unobserved positions
