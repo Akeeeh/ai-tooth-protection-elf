@@ -123,7 +123,7 @@ function applyProfile(m,data){
  m.dentition=m.age<12?'乳牙':'恒牙';
 }
 function avatar(m){
- return `<span class="avatar ${m.age<18?'child':''}" data-i18n-skip>${m.photo?'<img src="'+m.photo+'" alt="">':esc(m.initial)}</span>`;
+ return `<span class="avatar ${m.age<18?'child':''}" data-avatar-id="${m.id}" data-i18n-skip>${m.photo?'<img src="'+m.photo+'" alt="">':esc(m.initial)}</span>`;
 }
 function profile(){
  const m=member();
@@ -146,6 +146,12 @@ function editProfile(){
  <label class="field">${tr('genderLabel')}<select name="gender" id="profile-gender">${['unspecified','female','male'].map(g=>`<option value="${g}" ${m.gender===g?'selected':''}>${tr(g)}</option>`).join('')}</select></label>
  <small class="muted">${tr('ageHint')}</small><button class="btn primary" type="submit">${tr('saveProfile')}</button></form>`;
 }
+function previewPhoto(form,photo){
+ if(!form.isConnected || form.dataset.id!==state.memberId)return;
+ const draft={...member(),photo};
+ form.dataset.photoEdited='true';
+ for(const el of $$('.member-btn .avatar, #profile-form .avatar'))el.outerHTML=avatar(draft);
+}
 async function loadPhoto(input){
  const form=input.form,file=input.files[0];
  if(!file)return;
@@ -161,8 +167,7 @@ async function loadPhoto(input){
    const ctx=canvas.getContext('2d');
    ctx.fillStyle='#eef8f1';ctx.fillRect(0,0,192,192);
    ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,192,192);
-   const image=new Image();image.alt='';image.src=canvas.toDataURL('image/jpeg',.85);
-   $('.avatar',form).replaceChildren(image);
+   previewPhoto(form,canvas.toDataURL('image/jpeg',.85));
   }finally{bitmap.close();}
  }catch{if(form.isConnected&&input.files[0]===file)toast(tr('photoError'));}
  finally{if(input.files[0]===file){save.disabled=false;input.value='';}}
@@ -480,7 +485,7 @@ document.addEventListener('click',e=>{
  case 'reset-photo':{
   const form=b.form;
   $('#photo',form).value='';$('button[type=submit]',form).disabled=false;
-  $('.avatar',form).textContent=member().initial;break;
+  previewPhoto(form,'');break;
  }
  case 'rename-device':modal(tr('renameDevice'),`<form id="rename-form" class="stack"><label class="field">V6-Demo<input name="nickname" maxlength="24" required value="${esc(deviceName())}"></label><button class="btn primary" type="submit">${tr('saveProfile')}</button></form>`);break;
  case 'pair':modal('发现演示设备',`<p class="notice">没有调用蓝牙。下面是固定演示设备。</p><div class="list-row"><span class="tile-icon">${icon('device')}</span><span class="grow">${esc(deviceName())}<br><small class="muted">V6-Demo · Demo / 演示数据</small></span></div>${button('模拟连接此设备','pair-confirm','primary wide')}`);break;
@@ -519,8 +524,21 @@ window.addEventListener('hashchange',()=>{const r=validRoute(location.hash.slice
 window.addEventListener('message',e=>{if(e.source!==parent || (location.protocol!=='file:'&&e.origin!==location.origin))return;if(e.data?.type==='preview-navigate'&&Object.hasOwn(pages,e.data.route))go(e.data.route);});
 window.addEventListener('storage',e=>{
   if(e.key===languageKey && ['zh','en'].includes(e.newValue) && I.language!==e.newValue)setLanguage(e.newValue,false);
- });
- window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(scanTimer);pauseTimer();cleanReportSnapshots?.();cleanModel?.();cleanDental?.();});
+ // Keep other tabs and the paired preview current without resetting active forms.
+ const m=members.find(item=>e.key===profileKey(item.id));
+ if(!m || e.storageArea!==localStorage)return;
+ let data;
+ try{data=JSON.parse(e.newValue);}catch{return;}
+ const updated={...m,photo:''};
+ applyProfile(updated,data);
+ m.photo=updated.photo;
+ const editing=$('#profile-form[data-photo-edited]')?.dataset.id===m.id;
+ for(const el of $$('[data-avatar-id="'+m.id+'"]')){
+  if(editing && el.closest('#profile-form,.member-btn'))continue;
+  el.outerHTML=avatar(m);
+ }
+});
+window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(scanTimer);pauseTimer();cleanReportSnapshots?.();cleanModel?.();cleanDental?.();});
 window.PreviewMotion?.bindSwipe(()=>state.route,go,primaryNav.map(([id])=>id));
 render();
 
