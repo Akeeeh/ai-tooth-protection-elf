@@ -1,5 +1,5 @@
 .account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.account-grid .account-hero{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:linear-gradient(115deg,#dbf0df,#f1faf4);padding:32px}
+.account-grid .account-hero{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:linear-gradient(115deg,#ebf8ef,#f9fdfb);padding:32px}
 .account-identity,.account-tile,.account-device,.account-line{display:flex;align-items:center;gap:16px;text-align:left;color:var(--deep)}
 .account-identity{flex:1;min-width:0}
 .account-identity .avatar,.account-form .avatar{width:76px;height:76px;flex:none;font-size:28px;background:#fff;box-shadow:0 4px 20px #315e4014}
