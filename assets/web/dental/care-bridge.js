@@ -33,7 +33,7 @@ window.__careInstallDentalBridge = function (post) {
         if (Math.abs(get(fdi)-coverage)>1e-8) throw Error('菌斑参数写入失败');
       };
       style = document.createElement('style');
-      style.textContent = 'body{background:#f2f8f2!important}.topbar,.panel,.toolbar,#toast{display:none!important}canvas{touch-action:none}';
+      style.textContent = 'body{background:#fafcfd!important}.topbar,.panel,.toolbar,#toast{display:none!important}canvas{touch-action:none}';
       document.head.appendChild(style);
       m.model.setJawOpen(.25);m.setRegion('all');m.viewer.resize();
       const camera = m.viewer.camera.position.clone(), target = m.viewer.controls.target.clone();
