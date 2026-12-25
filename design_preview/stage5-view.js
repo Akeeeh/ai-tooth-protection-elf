@@ -5,7 +5,7 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const percent=v=>v===null?'—':`${v}%`;
   const names={none:'零值',mild:'轻',moderate:'中',severe:'高',unknown:'未观测'};
-  const colors={none:'#b3d1be',mild:'#decbd7',moderate:'#bb88aa',severe:'#934575',unknown:'#e6eee8'};
+  const colors={none:'#b3d1be',mild:'#decbd7',moderate:'#bb88aa',severe:'#934575',unknown:'#e8eef1'};
   const pill='<span class="pill demo">Demo / 演示数据</span>';
   const label=(b,en)=>en?({none:'Zero',mild:'Low',moderate:'Medium',severe:'High',unknown:'Unobserved'})[b]:names[b];
   const dateTime=r=>new Date(D.time(r)).toLocaleString('sv-SE',{hour12:false}).slice(0,16);
@@ -22,7 +22,7 @@
     a.daily.forEach((d,i)=>{if(d.coverage===null){if(segment.length)segments.push(segment);segment=[];}else segment.push(`${x(i)},${y(d.coverage)}`);});
     if(segment.length)segments.push(segment);
     const ticks=[...new Set([0,Math.floor((a.daily.length-1)/2),a.daily.length-1])];
-    return `<svg class="s5-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${en?'Daily coverage trend, gaps preserved':'每日覆盖率趋势，缺测日期保留断点'}">${[0,25,50,75,100].map(v=>`<line x1="${left}" x2="${w-right}" y1="${y(v)}" y2="${y(v)}" stroke="#e6eee8"/><text x="${left-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}${segments.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="#934575" stroke-width="2.5"/>`).join('')}${a.daily.map((d,i)=>d.coverage===null?'':`<circle cx="${x(i)}" cy="${y(d.coverage)}" r="4" fill="#934575"><title>${d.date}: ${d.coverage}% (${d.count})</title></circle>`).join('')}${ticks.map(i=>`<text x="${x(i)}" y="${h-13}" text-anchor="middle">${a.daily[i].date.slice(5)}</text>`).join('')}</svg>`;
+    return `<svg class="s5-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${en?'Daily coverage trend, gaps preserved':'每日覆盖率趋势，缺测日期保留断点'}">${[0,25,50,75,100].map(v=>`<line x1="${left}" x2="${w-right}" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef1"/><text x="${left-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}${segments.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="#934575" stroke-width="2.5"/>`).join('')}${a.daily.map((d,i)=>d.coverage===null?'':`<circle cx="${x(i)}" cy="${y(d.coverage)}" r="4" fill="#934575"><title>${d.date}: ${d.coverage}% (${d.count})</title></circle>`).join('')}${ticks.map(i=>`<text x="${x(i)}" y="${h-13}" text-anchor="middle">${a.daily[i].date.slice(5)}</text>`).join('')}</svg>`;
   }
   function severityChart(a,en=false) {
     if(!a.rows.length)return `<p class="s5-empty">${en?'No records in this period.':'此范围暂无记录。'}</p>`;
