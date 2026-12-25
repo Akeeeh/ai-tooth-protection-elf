@@ -1,11 +1,11 @@
 /* stage3C_v1.3: one reset button inside the model viewport. */
 .dental-viewport { position: relative; }
-.dental-reset { position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;border:1px solid rgba(141,178,153,.28);background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 3px 10px rgba(44,94,64,.08);cursor:pointer;touch-action:manipulation; }
+.dental-reset { position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;border:1px solid rgba(175,196,207,.26);background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 3px 10px rgba(44,94,64,.08);cursor:pointer;touch-action:manipulation; }
 .dental-reset svg { display:block;width:28px;height:28px;fill:currentColor;stroke:none; }
 .dental-reset:disabled { opacity:.5;cursor:wait; }
 .dental-reset:focus-visible { outline:2px solid var(--deep);outline-offset:3px; }
 .dental-reset:active { transform:scale(.95); }
-.dental-capture-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);background:#f8fbf8; }
+.dental-capture-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);background:var(--bg); }
 .dental-capture-row .btn { min-height:44px; }
 .page-content .dental-embed .dental-capture-row { display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px; }
 .dental-embed .dental-capture-row button.dental-action-button { display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--deep); }
@@ -82,7 +82,7 @@
   background: rgba(255,255,255,.55);
   color: var(--deep);
 }
-.tooth-dialog .modal-close:hover { background: #e8f3e9; }
+.tooth-dialog .modal-close:hover { background: var(--tint); }
 .tooth-detail-body {
   overflow-y: auto;
   overscroll-behavior: contain;
