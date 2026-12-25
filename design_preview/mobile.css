@@ -116,7 +116,7 @@
  .toast{bottom:calc(82px + env(safe-area-inset-bottom,0px));font-size:var(--fs-caption);width:max-content;max-width:calc(100% - 32px);overflow-wrap:anywhere}
  .modal-layer{padding-top:12px;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
  .modal{max-height:calc(var(--available-height,100dvh) - 12px);padding:20px 20px calc(22px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;scrollbar-width:thin}
- .modal .card-head{position:sticky;top:-20px;z-index:1;background:#fcfefc;padding:8px 0;margin-top:-8px}
+ .modal .card-head{position:sticky;top:-20px;z-index:1;background:var(--surface);padding:8px 0;margin-top:-8px}
  .metric-line{font-size:var(--fs-data);gap:12px}
  .metric-line strong{text-align:right}
  .modal .field input,.modal .field select{width:100%;min-width:0}
@@ -153,6 +153,6 @@
 
 /* Preview layout dimensions remain exact; only the surrounding presentation scales. */
 .workbench .mobile-frame{max-width:none;max-height:none;transform-origin:top left}
-.phone-orientation{min-height:44px;padding:7px 12px;border:1px solid #d7e4db;border-radius:10px;background:white;color:var(--deep);font-size:var(--fs-button)}
+.phone-orientation{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--deep);font-size:var(--fs-button)}
 .mobile-panel .preview-label .control-label{gap:4px}
 .mobile-panel .preview-label select{max-width:82px;padding:7px}
