@@ -5,7 +5,7 @@
   if(window.__offlineDentalHtmls) return [window.__offlineDentalHtmls[frame.dataset.dentalSrc.includes('牙齿乳牙')?'primary':'permanent'],window.__offlineDentalBridge];
   if(window.__offlineDentalHtml) return [window.__offlineDentalHtml,window.__offlineDentalBridge];
   const key=frame.dataset.dentalSrc;
-  if(!assets.has(key))assets.set(key,Promise.all([key,'../assets/web/dental/care-bridge.js'].map(async path=>{
+  if(!assets.has(key))assets.set(key,Promise.all([key,'../assets/web/dental/care-bridge.js?v=white-1'].map(async path=>{
    const response=await fetch(path);if(!response.ok)throw Error('Local dental asset unavailable');return response.text();
   })));
   try{return await assets.get(key);}catch(e){assets.delete(key);throw e;}

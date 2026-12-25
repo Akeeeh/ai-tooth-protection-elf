@@ -224,7 +224,7 @@ async function loadPhoto(input){
    const canvas=document.createElement('canvas'),side=Math.min(bitmap.width,bitmap.height);
    canvas.width=canvas.height=192;
    const ctx=canvas.getContext('2d');
-   ctx.fillStyle='#eef8f1';ctx.fillRect(0,0,192,192);
+   ctx.fillStyle='#fafcfd';ctx.fillRect(0,0,192,192);
    ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,192,192);
    previewPhoto(form,canvas.toDataURL('image/jpeg',.85));
   }finally{bitmap.close();}
