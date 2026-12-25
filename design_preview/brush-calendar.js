@@ -35,8 +35,8 @@ window.BrushCalendar = (() => {
  }
  function render(member,state,t,icon) {
    const now=new Date(), today=shift(now,0), week=state.week;
-   const cursor=state.cursor||today, start=week?monday(cursor):first(cursor);
-   const next=step(start,week,1), log=sample(member,today);
+  const cursor=state.cursor||today, start=week?monday(cursor):first(cursor);
+  const next=step(start,week,1), log=state.realLog||sample(member,today);
    const data=stats(log,start,next), prev=stats(log,step(start,week,-1),start);
    const locale=state.language==='en'?'en-US':'zh-CN';
    const fmt=(d,options={month:'short',day:'numeric'})=>new Date(d).toLocaleDateString(locale,options);

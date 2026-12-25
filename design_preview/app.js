@@ -84,7 +84,43 @@ const fixtures = members.flatMap(m => m.values.length ? [0,1,3,9,25,55].map((day
 let storageWarning='';
 const liveReady=import(new URL('live-api.js',document.currentScript?.src || location.href).href)
  .then(()=>window.LiveApi).catch(()=>null);
-let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='';
+let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='', liveBrushSession=null;
+async function refreshLiveData(){
+ const api=await liveReady;
+ if(!api)return;
+ try{
+  const cal=await api.brushCalendar(state.memberId);
+  const days=Array.isArray(cal?.days)?cal.days:[];
+  if(days.length){
+   const log=new Map();
+   for(const d of days){
+    const [y,m,day]=String(d.date).split('-').map(Number);
+    log.set(+new Date(y,m-1,day),[d.slots?.[0]||undefined,d.slots?.[1]||undefined]);
+   }
+   calendarState.realLog=log;
+  }else calendarState.realLog=null;
+ }catch{}
+ try{
+  const rows=await api.listRecords(state.memberId);
+  const real=[];
+  for(const raw of rows?.records||[]){
+   try{real.push(window.LiveApi.toHtmlRecord(raw));}catch{}
+  }
+  if(real.length){
+   const kept=fixtures.filter(r=>!r.demo);
+   fixtures.splice(0,fixtures.length,...real,...kept);
+  }
+ }catch{}
+ if(state.route==='calendar'||state.route==='home'||state.route==='coverage'||state.route==='health')render(false,'refresh');
+}
+async function finishBrushSession(){
+ const api=await liveReady;
+ if(!api)return;
+ const session=liveBrushSession;
+ liveBrushSession=null;
+ try{await api.brushEnd(state.memberId,session?.session_id);}catch{}
+ await refreshLiveData();
+}
 function loadLocal(){
  if(loadedLocal)return;
  loadedLocal=true;
@@ -103,6 +139,7 @@ async function refreshFrameBar(){
  }finally{setTimeout(refreshFrameBar,delay);}
 }
 queueMicrotask(refreshFrameBar);
+queueMicrotask(()=>{void refreshLiveData();});
 function renderFrameBar(pill){
  const connected=frameStatus?.connected===true;
  const text=I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
@@ -472,7 +509,7 @@ function deviceDetail(){return heading('我的 AI 智能牙刷','设备状态与
 function brushing(){const progress=Math.round((120-state.brushSeconds)/120*100);return heading('留两分钟，好好照顾自己',member().name+' · '+deviceName()+' · '+state.brushMode)+`<div class="flow-layout"><section class="card flow-card"><span class="pill">${state.brushRunning?'计时中':'准备 / 已暂停'}</span><div class="timer-ring"><div class="clock" id="brush-clock">${clockText()}</div><small>2 分钟倒计时</small></div><label for="clean-progress">计时进度 <span id="clean-percent">${progress}%</span></label><br><progress class="stage4-progress" id="clean-progress" max="120" value="${120-state.brushSeconds}"></progress><p class="notice">当前设备：V6 · ${state.connected?'已连接':'未连接'}</p><div class="flow-actions">${button(state.brushRunning?'暂停':'开始 / 继续','brush-toggle','primary','clock')}${button('结束并进入检测','brush-end')}${button('重置','brush-reset')}${button('切换模式','mode-picker')}</div></section></div>`;}
 function clockText(){return Math.floor(state.brushSeconds/60).toString().padStart(2,'0')+':'+(state.brushSeconds%60).toString().padStart(2,'0');}
 const scanSteps=[['设备状态','查看连接状态和电量。'],['采集顺序','先上牙，再下牙。'],['有效帧筛选','查看筛选步骤。'],['分析进度','等待进度完成。'],['加载检测结果','查看当前成员的牙位数据。'],['展示检测结果','在结果页点击保存，写入档案。']];
-function beginScan(){pauseTimer();clearTimeout(scanTimer);state.session={memberId:state.memberId,age:member().age,mode:state.brushMode};state.draft=null;state.scanBusy=false;state.scanStep=0;if(state.route==='scan')render();else go('scan');}
+function beginScan(){pauseTimer();clearTimeout(scanTimer);void finishBrushSession();state.session={memberId:state.memberId,age:member().age,mode:state.brushMode};state.draft=null;state.scanBusy=false;state.scanStep=0;if(state.route==='scan')render();else go('scan');}
 function scan(){const i=state.scanStep,step=scanSteps[i];return heading('检测流程',member().name+' · '+deviceName()+' · '+(state.session?.mode||state.brushMode))+`<div class="flow-layout stage4-scan"><section class="card flow-card" aria-busy="${state.scanBusy}"><span class="step-count">第 ${i+1} / 6 步</span><div class="scan-visual" data-step="${i}">${icon(i===3?'spark':'scan')}<span class="scan-line"></span></div><h2 class="flow-title" aria-live="polite">${step[0]}</h2><p class="muted">${step[1]}</p>${i===0?'<p class="notice">'+(state.connected?'已连接 · 86% 电量':'未连接，请先连接后继续')+'</p>':''}<div class="flow-steps">${scanSteps.map((s,n)=>'<div class="flow-step '+(n<=i?'active':'')+'"><b>'+(n+1)+'. '+s[0]+'</b>'+(n<i?'已完成':n===i?'当前步骤':'待开始')+'</div>').join('')}</div><div class="flow-actions">${i===0&&!state.connected?button('连接','scan-connect','primary'):state.scanBusy?'<button class="btn primary" disabled>正在分析…</button>':button(i===5?'查看检测结果':i===3?'开始分析':'继续','scan-next','primary')}${button('重新开始','scan-reset')}${button('取消检测','scan-cancel')}</div></section><div class="notice warning space">重新开始或切换成员会丢弃未保存草稿。</div></div>`;}
 async function advanceScan(){
  if(state.scanBusy)return;
@@ -512,6 +549,7 @@ async function saveResult(){
   const index=fixtures.findIndex(x=>x.id===row.id && x.memberId===row.memberId && x.dentition===row.dentition);
   if(index>=0)fixtures.splice(index,1);
   fixtures.unshift(row);
+  void refreshLiveData();
   if(state.draft!==draft || state.memberId!==row.memberId)return;
   state.draft=row;state.recordId=row.id;storageWarning='';render();
   toast(row.savedTo==='server'?'已保存到服务器':'服务不可用，演示记录已保存到此浏览器');
@@ -554,7 +592,7 @@ function go(route){
  history.replaceState(null,'',`#${route}`);render(true,back?'back':'forward');
 }
 function toast(message){const t=$('.toast');if(!t)return;t.textContent=I.text(message);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(t.isConnected)t.hidden=true;},3200);}
-function changeMember(id){if(!members.some(m=>m.id===id))return;pauseTimer();clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;state.brushSeconds=120;state.brushDone=false;render(false,'refresh');toast(tr('memberChanged',{name:member().name}));}
+function changeMember(id){if(!members.some(m=>m.id===id))return;pauseTimer();clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;state.brushSeconds=120;state.brushDone=false;render(false,'refresh');void refreshLiveData();toast(tr('memberChanged',{name:member().name}));}
 function closeModal(restore=true){
  const layer=$('.modal-layer');if(!layer)return;
  $('.app-shell')?.removeAttribute('inert');if(restore&&lastFocus?.isConnected)lastFocus.focus();
@@ -572,7 +610,7 @@ function modal(title,body){closeModal(false);lastFocus=document.activeElement;$(
 function showDentalCapture(png){if(!png){modal('查看截图','<p class="notice">当前成员和记录暂无截图，请先点击截图预览。网页截图在本次会话内保留，刷新后清除。</p>');return;}if(!png?.startsWith('data:image/png;base64,'))return;modal('模型当前截图',`<img src="${esc(png)}" alt="当前成员牙齿模型截图" style="width:100%;border-radius:16px"><p class="notice">网页按成员、牙列和记录在本次会话内保留截图，刷新后清除；可下载PNG。</p><a class="btn primary" download="dental.png" href="${esc(png)}">保存 PNG</a>`);}
 function toothDetail(id,metadata=null){try{const entry=$('.dental-frame')?.contentWindow?.__lite?.model.teeth.find(e=>e.fdi===Number(id));if(entry)metadata={...metadata,nameZh:entry.name.zh,nameEn:entry.name.en,universal:String(entry.universal),palmer:String(entry.palmer)};}catch{}const r=recordForModel(activeRecord()),v=modelValue(r,Number(id));modal(`牙位 ${id} · 详情`,`<div class="tooth-detail-body">${metadata?`<p class="notice">FDI ${id} · ${esc(state.language==='en'?(metadata.nameEn||'FDI '+id):metadata.nameZh)}<br>Universal ${esc(metadata.universal)} · Palmer ${esc(metadata.palmer)}</p>`:''}<div class="tooth-detail-visual ${v>0?'plaque':''}" aria-hidden="true"></div><div class="metric-line"><span>检测状态</span><strong>${v===null?'未检测':v===0?'已检测 · 未发现菌斑':'已检测 · 有菌斑'}</strong></div><div class="metric-line"><span>覆盖率</span><strong class="plaque-ink">${v===null?'未知 / 不计算':v+'%'}</strong></div><div class="metric-line"><span>所属成员</span><strong>${member().name}</strong></div><div class="metric-line"><span>观察范围</span><strong>${v===null?'尚无记录':'预置可见表面'}</strong></div>${v===null?'<p class="notice space">未检测牙位不计入均值。</p>':''}<div class="modal-actions">${button('知道了','close-modal','primary')}</div></div>`);}
 function pauseTimer(){clearInterval(timer);timer=null;state.brushRunning=false;}
-function toggleTimer(){if(state.brushRunning){pauseTimer();render();return;}if(!state.brushSeconds){state.brushSeconds=120;state.brushDone=false;}state.brushRunning=true;state.brushDone=false;render();timer=setInterval(()=>{state.brushSeconds=Math.max(0,state.brushSeconds-1);const clock=$('#brush-clock');if(clock)clock.textContent=clockText();const p=$('#clean-progress');if(p)p.value=120-state.brushSeconds;const label=$('#clean-percent');if(label)label.textContent=Math.round((120-state.brushSeconds)/120*100)+'%';if(!state.brushSeconds)beginScan();},1000);}
+function toggleTimer(){if(state.brushRunning){pauseTimer();render();return;}if(!state.brushSeconds){state.brushSeconds=120;state.brushDone=false;}state.brushRunning=true;state.brushDone=false;render();void liveReady.then(api=>api?.brushStart(state.memberId)).then(s=>{liveBrushSession=s;}).catch(()=>{});timer=setInterval(()=>{state.brushSeconds=Math.max(0,state.brushSeconds-1);const clock=$('#brush-clock');if(clock)clock.textContent=clockText();const p=$('#clean-progress');if(p)p.value=120-state.brushSeconds;const label=$('#clean-percent');if(label)label.textContent=Math.round((120-state.brushSeconds)/120*100)+'%';if(!state.brushSeconds)beginScan();},1000);}
 function sendChat(q){return assistantChat.send(q);}
 
 function showModelSource(){modal('模型来源与许可',`<p>牙齿模型基于 DentalVista，来源：FreedomAI 自由动脉 / FreedomIntelligence。本 APP 使用经过本地适配的精简交互版本。</p><a href="https://github.com/FreedomIntelligence/DentalVista" target="_blank" rel="noopener">来源仓库</a><p>Copyright (c) 2026 FreedomAI 自由动脉 / FreedomIntelligence</p><p>儿童版调用 setAge(3)，具有乳牙筛选、牙龈适配及菌斑可视化等本地修改。本 APP 增加牙列切换、状态隔离与交互桥接。</p><p class="notice">来源署名不表示 FreedomAI / DentalVista 对本 APP 的背书。</p>${button('完整许可（离线）','model-license')}`);}

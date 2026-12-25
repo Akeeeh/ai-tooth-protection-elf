@@ -1,27 +1,33 @@
 import asyncio
 import logging
 from time import perf_counter
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from fastapi.concurrency import run_in_threadpool
-from infer import FDI, QUADS, infer
+from infer import FDI, QUADS, TOOTH_SOURCE, infer
+import store
 
 from bisect import bisect_right
 from datetime import datetime, timezone
 from io import BytesIO
+from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from PIL import Image
+
+REPO = Path(__file__).resolve().parent.parent
+PREVIEW = REPO / "design_preview"
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 inference_lock = asyncio.Lock()
-records = {}
 last_frame = None
 connected_at = None
+PRIMARY_FDI = [f"{q}{i}" for q in (5, 6, 7, 8) for i in range(1, 6)]
 
 
 def vibration_level(teeth):
@@ -69,16 +75,87 @@ async def frame(image: UploadFile, frame_id: str = Form(...), device_id: str = F
         result["distribution"] = {zone: rate}
     mean, severity, status = summarize(teeth)
     uid = uuid4().hex
-    records[member_id, device_id, "permanent"] = dict(
+    record = dict(
         id=uid, recordId=uid, memberId=member_id, deviceId=device_id, dentition="permanent",
-        time=now, detectionTime=now, isDemo=demo, demo=demo, teeth=teeth,
+        time=now, detectionTime=now, mode="日常清洁", isDemo=demo, demo=demo, teeth=teeth,
         coverageRate=mean, severity=severity, observedStatus=status)
+    store.save_record(record)
     connected_at = connected_at or now
     last_frame = dict(result=result, image=data, mask=png, inference_ms=elapsed, timestamp=timestamp, device_id=device_id,
                       member_id=member_id, zone=zone)
     logging.getLogger("uvicorn.error").info(
-        "Board demo: frame_id=%r vibration_level=%d", frame_id, result["vibration_level"])
+        "Frame: frame_id=%r vibration_level=%d isDemo=%s inference_ms=%.1f",
+        frame_id, result["vibration_level"], demo, elapsed)
     return result
+
+
+@app.post("/api/records")
+async def save_record(payload: dict):
+    member_id = payload.get("memberId")
+    device_id = payload.get("deviceId")
+    dentition = payload.get("dentition")
+    if member_id not in ("lin", "you", "chen") or dentition not in ("permanent", "primary"):
+        raise HTTPException(422, "Invalid memberId or dentition")
+    if not isinstance(device_id, str) or not device_id:
+        raise HTTPException(422, "Invalid deviceId")
+    expected = set(FDI if dentition == "permanent" else PRIMARY_FDI)
+    teeth = payload.get("teeth")
+    if not isinstance(teeth, dict) or set(teeth) != expected:
+        raise HTTPException(422, "teeth must contain all FDI keys for the dentition")
+    if any(v is not None and (not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 100)
+           for v in teeth.values()):
+        raise HTTPException(422, "teeth values must be 0-100 or null")
+    uid = payload.get("id")
+    if not isinstance(uid, str) or not uid or uid != payload.get("recordId"):
+        raise HTTPException(422, "id and recordId must match")
+    is_demo = payload.get("isDemo")
+    if not isinstance(is_demo, bool) or payload.get("demo", is_demo) != is_demo:
+        raise HTTPException(422, "isDemo and demo must be boolean and equal")
+    now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    time_iso = payload.get("detectionTime") or payload.get("time") or now
+    mean, severity, status = summarize(teeth)
+    record = dict(id=uid, recordId=uid, memberId=member_id, deviceId=device_id,
+                  dentition=dentition, time=time_iso, detectionTime=time_iso,
+                  mode=payload.get("mode", "日常清洁"), isDemo=is_demo, demo=is_demo,
+                  teeth=teeth, coverageRate=mean, severity=severity, observedStatus=status)
+    store.save_record(record)
+    return record
+
+
+@app.get("/api/records")
+async def list_saved_records(member_id: str = "lin", dentition: str | None = None, limit: int = 100):
+    return {"records": store.list_records(member_id, dentition, max(1, min(limit, 500)))}
+
+
+@app.post("/api/brush/start")
+async def brush_start(payload: dict):
+    member_id, device_id = payload.get("member_id"), payload.get("device_id")
+    if member_id not in ("lin", "you", "chen") or not isinstance(device_id, str) or not device_id:
+        raise HTTPException(422, "Invalid member_id or device_id")
+    session = store.start_brush(member_id, device_id, str(payload.get("mode") or "日常清洁"))
+    return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
+            "started_at": session["started_at"], "mode": session["mode"]}
+
+
+@app.post("/api/brush/end")
+async def brush_end(payload: dict):
+    member_id, device_id = payload.get("member_id"), payload.get("device_id")
+    if member_id not in ("lin", "you", "chen") or not isinstance(device_id, str) or not device_id:
+        raise HTTPException(422, "Invalid member_id or device_id")
+    duration_sec = payload.get("duration_sec")
+    if duration_sec is not None and (not isinstance(duration_sec, int) or duration_sec < 0):
+        raise HTTPException(422, "duration_sec must be a nonnegative integer")
+    session = store.end_brush(member_id, device_id, payload.get("session_id"), duration_sec)
+    if session is None:
+        raise HTTPException(404, "No open brushing session")
+    return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
+            "started_at": session["started_at"], "ended_at": session["ended_at"],
+            "duration_sec": session["duration_sec"], "mode": session["mode"]}
+
+
+@app.get("/api/brush/calendar")
+async def brush_calendar(member_id: str = "lin", device_id: str | None = None):
+    return {"member_id": member_id, "days": store.calendar_days(member_id, device_id)}
 
 
 @app.get("/api/status")
@@ -87,12 +164,12 @@ async def status():
     return dict(inference_ms=last_frame["inference_ms"] if last_frame else None,
                 isDemo=result.get("isDemo"), connected=last_frame is not None, connected_at=connected_at,
                 last_frame_id=result.get("frame_id"), last_observed_at=result.get("observed_at"),
-                last_vibration_level=result.get("vibration_level"))
+                last_vibration_level=result.get("vibration_level"), tooth_source=TOOTH_SOURCE)
 
 
 @app.get("/api/latest")
 async def latest(member_id: str = "lin", device_id: str = "v6-demo", dentition: str = "permanent"):
-    record = records.get((member_id, device_id, dentition))
+    record = store.get_latest(member_id, device_id, dentition)
     if record is None:
         raise HTTPException(404, "No frame for this member, device and dentition")
     return record
@@ -105,3 +182,13 @@ async def latest_mask(member_id: str = "lin", device_id: str = "v6-demo", dentit
         raise HTTPException(404, "No matching mask for the latest frame")
     return Response(last_frame["mask"], media_type="image/png",
                     headers={"Cache-Control": "no-store"})
+
+
+# Serve the web prototype from the same origin so phones avoid CORS / Mixed Content.
+app.mount("/assets", StaticFiles(directory=REPO / "assets"), name="assets")
+app.mount("/design_preview", StaticFiles(directory=PREVIEW, html=True), name="design_preview")
+
+
+@app.get("/")
+async def index():
+    return FileResponse(PREVIEW / "index.html")
