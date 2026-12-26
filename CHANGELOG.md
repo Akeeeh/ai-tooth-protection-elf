@@ -1,3 +1,7 @@
+# 开发文档 · 2026-12-26
+
+新增[项目交接与修改指南](docs/PROJECT_HANDOFF.md)，包含模块索引、跨模块修改检查和隔离自检。网页、服务和模型版本不变。
+
 # Pages 根入口图标 · HTML stage6_v1.27 不变
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。

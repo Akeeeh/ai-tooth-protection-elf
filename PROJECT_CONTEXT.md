@@ -1,3 +1,7 @@
+# 项目交接指南 · 2026-12-26
+
+[项目交接与修改指南](docs/PROJECT_HANDOFF.md) 汇总网页、服务、模型和数据流。基线 5643113 在维护者环境使用临时库完成三帧推理、掩膜、记录和刷牙事件自检。未验证板卡与电机。
+
 # Pages 根入口图标 · HTML stage6_v1.27 不变
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。

@@ -4,6 +4,8 @@
 
 本仓库为私有仓库，包含护牙精灵网页/Flutter 原型、本地推理服务，以及已微调的蓝光菌斑分割 U-Net 权重。
 
+[项目交接与修改指南](docs/PROJECT_HANDOFF.md) 提供功能与源码对照表、接口依赖和临时数据库自检步骤。
+
 ## 模型与训练速览
 
 - **线上权重**：`server/weights/public_full_ft_best.pt`（34 MB，SHA256 `491da7cc52acdcfafcecdb55c05eb0f50d905c2cfdb37833a7f9f4d544539111`，推理阈值 `0.10`）。
