@@ -12,6 +12,15 @@
 - 服务器开 CORS `Access-Control-Allow-Origin: *`；固定端口 `8000`，局域网电脑固定 IP。
 - 记录按 `member_id` + `dentition` 隔离；`dentition=permanent` 用 32 恒牙，`primary` 用 20 乳牙。
 
+## 硬件刷牙事件与只读计时
+
+板卡或网关在电机实际起振时 POST `/api/brush/start`，停振时 POST `/api/brush/end`，均使用 JSON。网页不发送这两个请求。推图返回的 vibration_level 是建议档位，不能推断电机启停。设备须将事件发至与网页相同的服务，并正确指定成员。
+
+- 起振示例 `{"member_id":"lin","device_id":"v6-demo","mode":"日常清洁"}`。mode 可省略。保存响应的 session_id。同成员设备在未结束时重试返回原会话，切勿在会话结束后重发旧启动事件。
+- 停振示例 `{"member_id":"lin","device_id":"v6-demo","session_id":"起振响应的 ID","duration_sec":30}`。建议提供硬件实际振动的完整秒数，非负整数。省略时按服务接收间隔向下取整。兼容省略 ID 结束当前会话，建议总是带 ID 防止误关新会话。无匹配未结束会话返回 404。响应 counted 表示是否达到 30 秒。未达标保留原始事件用于显示结束状态，排除在所有正式统计外，历史数据同样过滤。
+- GET `/api/brush/state?member_id=lin&device_id=v6-demo` 返回 member_id、device_id、session_id（从未启动为 null）、running、elapsed_ms、idle_ms（未结束为 null）和 last_counted_id（最后一次有效会话或 null）。前端约每秒同步，断网时不推断停机，恢复后从服务校时。120 秒仅为水位目标，超过后继续计时直到停振。若漏发结束，不会自动结算。
+- GET `/api/brush/calendar?member_id=lin&device_id=v6-demo` 按服务本地起始日统计。days 的 count、total_seconds、sessions 和早晚 slots 仅含有效会话。相同时段多次计入次数，时段标记只显示最早时间。网页默认设备 v6-demo，成员 lin、you 或 chen，网页切换成员不改变板卡端身份。GitHub Pages 不运行本机 API。
+
 ## 1. 关键文件定位（直接读，不要全库搜索）
 
 | 用途 | 绝对路径 | 行号/要点 |

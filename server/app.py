@@ -143,14 +143,22 @@ async def brush_end(payload: dict):
     if member_id not in ("lin", "you", "chen") or not isinstance(device_id, str) or not device_id:
         raise HTTPException(422, "Invalid member_id or device_id")
     duration_sec = payload.get("duration_sec")
-    if duration_sec is not None and (not isinstance(duration_sec, int) or duration_sec < 0):
+    if "session_id" in payload and (not isinstance(payload["session_id"], str) or not payload["session_id"]):
+        raise HTTPException(422, "Invalid session_id")
+    if duration_sec is not None and (type(duration_sec) is not int or not 0 <= duration_sec < 2**63):
         raise HTTPException(422, "duration_sec must be a nonnegative integer")
     session = store.end_brush(member_id, device_id, payload.get("session_id"), duration_sec)
     if session is None:
         raise HTTPException(404, "No open brushing session")
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
             "started_at": session["started_at"], "ended_at": session["ended_at"],
-            "duration_sec": session["duration_sec"], "mode": session["mode"]}
+            "duration_sec": session["duration_sec"], "mode": session["mode"],
+            "counted": session["duration_sec"] >= store.MIN_BRUSH_SECONDS}
+
+
+@app.get("/api/brush/state")
+async def brush_state(member_id: str = "lin", device_id: str = "v6-demo"):
+    return store.brush_state(member_id, device_id)
 
 
 @app.get("/api/brush/calendar")
