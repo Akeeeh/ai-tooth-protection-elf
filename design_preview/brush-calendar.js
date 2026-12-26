@@ -1,32 +1,16 @@
-/* Dates use local calendar days. Times are illustrative, never scan timestamps. */
+/* Dates use local calendar days. Only completed hardware sessions count. */
 window.BrushCalendar = (() => {
  const shift = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate()+n);
  const monday = date => shift(date, -(date.getDay()+6)%7);
  const first = date => new Date(date.getFullYear(),date.getMonth(),1);
  const step = (date,week,n) => week ? shift(monday(date),7*n)
    : new Date(date.getFullYear(),date.getMonth()+n,1);
- function sample(member,today) {
-   const log = new Map(), start=monday(today);
-   // A separate prior week gives the demo a period to compare.
-   const previous={lin:[2,1,2,0,2,1,2],you:[1,2,0,2,1,2,0]};
-   function add(day,count,i) {
-     if(count==null || day>today)return;
-     const am=['07:25','07:12','07:36','07:18','07:30','08:12','08:05'][i];
-     const pm=['21:10','22:15','21:40','21:28','22:05','21:32','21:50'][i];
-     const missing=+day===+today ? undefined : null;
-     log.set(+day,[count>0?am:missing,count>1?pm:missing]);
-   }
-   previous[member.id]?.forEach((v,i)=>add(shift(start,i-7),v,i));
-   member.weekly.forEach((v,i)=>add(shift(start,i),v,i));
-   if(member.weekly.some(v=>v!=null)||member.done) add(today,member.done,0);
-   return log;
- }
  function stats(log,start,end) {
    let total=0, goal=0, known=0, earliest, latest;
-   for(const [day,[am,pm]] of log) {
+   for(const [day,[am,pm,count]] of log) {
      if(day<start || day>=end)continue;
      known++;
-     total+=Number(!!am)+Number(!!pm);
+     total+=count;
      if(am&&pm)goal++;
      if(am && (!earliest || am<earliest.time))earliest={day,time:am};
      if(pm && (!latest || pm>latest.time))latest={day,time:pm};
@@ -36,7 +20,7 @@ window.BrushCalendar = (() => {
  function render(member,state,t,icon) {
    const now=new Date(), today=shift(now,0), week=state.week;
   const cursor=state.cursor||today, start=week?monday(cursor):first(cursor);
-  const next=step(start,week,1), log=state.realLog||sample(member,today);
+  const next=step(start,week,1), log=state.realLog||new Map();
    const data=stats(log,start,next), prev=stats(log,step(start,week,-1),start);
    const locale=state.language==='en'?'en-US':'zh-CN';
    const fmt=(d,options={month:'short',day:'numeric'})=>new Date(d).toLocaleDateString(locale,options);
@@ -63,8 +47,8 @@ window.BrushCalendar = (() => {
        <details><summary>${label} ▾</summary><div>${action('today',t('calToday'),t('calToday'))}
        ${Array.from({length:12},(_,i)=>{const date=step(today,false,-i),name=fmt(date,{year:'numeric',month:'long'});return action('pick',name,name,'data-month="'+i+'"')}).join('')}</div></details>
        ${action('next',icon('arrow'),t('calNext'),next>today?'disabled':'')}</div>
-     <div class="bc-total">${t('calTotal')} <strong>${data.known?data.total:'—'}</strong> ${t('calUnit')}</div>
-     <p aria-live="polite">${data.known?t('calGoal',{n:data.goal}):t('calEmpty')}</p>
+     <div class="bc-total">${t('calTotal')} <strong>${state.realLog?data.total:'—'}</strong> ${t('calUnit')}</div>
+     <p aria-live="polite">${data.known?t('calGoal',{n:data.goal}):t(state.realLog?'calEmpty':'orbOffline')}</p>
      <div class="bc-grid" style="--offset:${(start.getDay()+6)%7+1}">
        ${Array.from({length:7},(_,i)=>'<small>'+fmt(shift(monday(start),i),{weekday:'short'})+'</small>').join('')}
        ${cells.join('')}
@@ -73,7 +57,7 @@ window.BrushCalendar = (() => {
     </section>
     <aside><section class="card bc-times">${times('calEarly',data.earliest)}${times('calLate',data.latest)}</section>
      <section class="card bc-compare"><strong>${t(week?'calWeekCount':'calMonthCount')}</strong><p>${comparison}</p>
-      <div>${t('calAccum')} <b>${data.known?data.total:'—'}</b> ${t('calUnit')}</div></section>
+      <div>${t('calAccum')} <b>${state.realLog?data.total:'—'}</b> ${t('calUnit')}</div></section>
      <small>${t('calDemo')}</small></aside></div>`;
  }
  function update(state,button) {

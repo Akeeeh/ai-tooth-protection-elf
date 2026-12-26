@@ -58,9 +58,10 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 
 | 导图名称 | 卡片与代码 | 事件、数据与验收 |
 | --- | --- | --- |
-| 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。核对 `state.connected`、86% 演示电量。卡内 `brush-start` 和 `scan-start` 分别进入刷牙和检测。 |
-| 今日刷牙卡片（今日刷牙打卡） | `.brush-today`、`.brush-ring` | 切换成员核对 `m.done`、每日两次目标和早晚标记，仍使用演示模板。 |
-| 今日刷牙卡片 → 刷牙日历 | `.calendar-link` → `#calendar` → `calendar()` → `BrushCalendar.render()` | stage6_v1.22 整合本地 v1.12。见 `brush-calendar.js`、`brush-calendar.css` 和 `stage6-messages.js`。用 `data-calendar` 切换周月、日期和返回，核对成员 weekly、今日 done、上周样例、模拟时刻与无记录状态。 |
+| 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。核对 `state.connected`、86% 演示电量。启停由硬件上报，网页不发送启停命令，不再提供刷牙和检测启动按钮。 |
+| 硬件启停与悬浮球 | `brush-orb.js/.css`、`app.js` 的 mountBrush、`live-api.js` | 浏览器按成员和设备每秒读取 brush/state，使用服务返回的时长和 performance.now()。不切页。水位 120 秒封顶，停振 60 秒收边，重启展开。last_counted_id 或日期改变后重读日历。详见 [API 契约](API_CONTRACT.md)。 |
+| 今日刷牙卡片（今日刷牙打卡） | `.brush-today`、`.brush-ring` | todayCard() 读取 calendarState.realLog。按有效会话数显示，进度最多 100%，早晚标记按实际 slots。 |
+| 今日刷牙卡片 → 刷牙日历 | `.calendar-link` → `#calendar` → `calendar()` → `BrushCalendar.render()` | stage6_v1.22 整合本地 v1.12。见 `brush-calendar.js`、`brush-calendar.css` 和 `stage6-messages.js`。用 `data-calendar` 切换周月、日期和返回，核对成员、设备、同一时段多次、空记录和断网。无数据源时不填演示次数。 |
 | 当前模式卡片（当前刷牙模式） | `.brush-mode` | 点击标题打开 `mode-picker`，选择后核对 `state.brushMode`。 |
 | 刷头状态卡片（刷头更换提醒） | `.brush-head`、`.head-life` | 按演示周期 90 天剩 58 天展示，点击标题进入 `#device`。 |
 | 重点护理区域卡片 | `.focus-card`、`careFocus()` | `recordForModel(latestRecord())` → `Stage5Data.summarize().teeth` → `focusAreas()`。当前成员与牙列最近记录按左右、上下及前牙（序号 1–3）和后牙（4 起）分区。按每区最大值取前三个正值区域，同值按 FDI 升序。`focusArches()` 和列表共用 `focusAreaKey()`。按本人方向绘制恒牙或乳牙弓，浅紫标区、深紫标峰值牙、空心虚线标未观测。`brushingFocus()` 在 `.focus-today` 用墨绿大字直接显示卡片所列最高值区域（含并列），无正值不指定重点。卡面保留区域名和百分比，点区域触发 `toothDetail()`，详情进入 `#health`。区分未观测、0% 和正值。 |

@@ -99,12 +99,7 @@ if (typeof window === 'undefined') {
     status:() => request('status'),
     listRecords:(memberId, dentition) => request('records?' + new URLSearchParams(
       dentition ? {member_id:memberId, dentition} : {member_id:memberId})),
-    brushCalendar:(memberId) => request('brush/calendar?' + new URLSearchParams({member_id:memberId})),
-    brushStart:(memberId) => request('brush/start', {method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({member_id:memberId, device_id:'v6-demo'})}),
-    brushEnd:(memberId, sessionId) => request('brush/end', {method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({member_id:memberId, device_id:'v6-demo', session_id:sessionId || undefined})})
+    brushCalendar:memberId=>request('brush/calendar?'+new URLSearchParams({member_id:memberId,device_id:'v6-demo'})),
+    brushState:memberId=>request('brush/state?'+new URLSearchParams({member_id:memberId,device_id:'v6-demo'}))
   };
 }

@@ -2,6 +2,14 @@
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。
 
+# 2026-12-26 · 硬件刷牙计时与水波悬浮球
+
+板卡或网关须在电机实际起振和停振时分别 POST /api/brush/start 和 /api/brush/end，网页按设备和成员读取 /api/brush/state，不跳页。120 秒水位升满后继续计时，停振 60 秒收边。低于 30 秒的原始事件不进入 /api/brush/calendar、今日刷牙和日历。移除手动启动和检测入口。
+
+基线 db9215b，archive/stage6_v1.27-db9215b-before-brush-orb/ 下 242 份回读一致，03 交接另行核验。网页组件 design_preview/brush-orb.js 和 brush-orb.css，接口和测试见 docs/API_CONTRACT.md 与 docs/DEMO_RUNBOOK.md。静态预览无硬件服务，不填模拟刷牙次数。
+
+Chrome 1440×900、390×844 以临时 SQLite 和模拟硬件事件验证中英文、刷新、切页、切换成员、断网恢复、29/30 秒、超时和重新展开。水位及长时场景通过调整测试库时间验证。360×740 另测实际等待，3 秒误按未计入，停振约 60.1 秒收边。tools/verify-brush-events.py 通过，三帧样例真实 U-Net 隔离自检通过。无板卡固件、实际电机、手机或局域网验收。
+
 # 首页牙刷横向旋转 · 2026-12-26
 
 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。

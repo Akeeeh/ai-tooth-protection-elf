@@ -2,6 +2,10 @@
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。
 
+# 2026-12-26 · 硬件刷牙计时与水波悬浮球
+
+板卡或网关须在电机实际起振和停振时分别 POST /api/brush/start 和 /api/brush/end，网页按设备和成员读取 /api/brush/state，不跳页。120 秒水位升满后继续计时，停振 60 秒收边。低于 30 秒的原始事件不进入 /api/brush/calendar、今日刷牙和日历。移除手动启动和检测入口。
+
 # 首页牙刷横向旋转 · 2026-12-26
 
 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。

@@ -1,4 +1,4 @@
-/* Stage 5 HTML. Persistent local demo records; no backend, hardware or AI calls. */
+/* HTML preview with local detection fixtures and read-only hardware brushing status. */
 (async () => {
 'use strict';
 const I=window.Stage6I18n, tr=(key,args)=>I.t(key,args);
@@ -24,7 +24,7 @@ const icon = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><pat
 // User-provided dental toolbar vectors; all three paths match the supplied SVG sources.
 const dentalActionIcons={"capture":"<svg class=\"dental-action-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.000030518 21.341461182 1024 1024\" fill=\"currentColor\"><path d=\"M511.701333 614.698667l-66.218666 66.218666a170.666667 170.666667 0 1 1-60.501334-60.16l66.346667-66.389333-133.290667-133.333333a64 64 0 0 1 0-90.496l15.104-15.104 178.56 178.56 178.730667-178.730667 15.061333 15.104a64 64 0 0 1 0 90.453333l-133.461333 133.546667 66.602667 66.56a170.666667 170.666667 0 1 1-60.330667 60.330667l-66.602667-66.56zM810.666667 554.666667V213.333333H213.333333v341.333334H128V170.666667a42.666667 42.666667 0 0 1 42.666667-42.666667h682.666666a42.666667 42.666667 0 0 1 42.666667 42.666667v384h-85.333333zM298.666667 853.333333a85.333333 85.333333 0 1 0 0-170.666666 85.333333 85.333333 0 0 0 0 170.666666z m426.666666 0a85.333333 85.333333 0 1 0 0-170.666666 85.333333 85.333333 0 0 0 0 170.666666z\"/></svg>","clear":"<svg class=\"dental-action-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.025009155 0.024963379 1024 1024\" fill=\"currentColor\"><path d=\"M953.2 374.9l-253-253c-39.8-39.8-104.8-39.8-144.6 0L447.2 230.3 302.6 85.7c-59.6-59.6-157.2-59.6-216.9 0-59.6 59.6-59.6 157.2 0 216.9l144.6 144.6-108.5 108.4c-39.8 39.8-39.8 104.8 0 144.6l253 253c39.8 39.8 104.8 39.8 144.6 0l433.8-433.8c39.8-39.7 39.8-104.8 0-144.5z m-758.8 224l93.8-93.8 29-29c16-16 16-41.9 0-57.9l-29-29-144.6-144.6c-27.9-27.9-27.9-73.2 0-101 27.9-27.9 73.2-27.9 101 0l144.6 144.6 29 29c16 16 41.9 16 57.9 0l29-29 93.8-93.8c15.9-15.9 42-15.9 57.9 0l42.3 42.3-462.4 462.5-42.3-42.3c-16-16-16-42 0-58z m686.3-122.8L778.8 578l-80.1-80.1c-15.9-15.9-42-15.9-57.9 0-15.9 15.9-15.9 42 0 57.9l80.1 80.1-86.9 87-80.1-80.1c-15.9-15.9-42-15.9-57.9 0-15.9 15.9-15.9 42 0 57.9l80.1 80.1-99.9 99.9c-15.9 15.9-42 15.9-57.9 0L294.6 757.1l462.5-462.5 123.6 123.6c15.9 15.9 15.9 42 0 57.9z\"/></svg>","restore":"<svg class=\"dental-action-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-17.105987549 5.118614197 1024 1024\" fill=\"currentColor\"><path d=\"M217.778 361.976c1.437-3.465 1.794-13.21 1.794-13.21v-75.091h376.156c50.058 0 90.782 40.725 90.782 90.781 0 23.416-8.913 44.79-23.523 60.909a258.321 258.321 0 0 1 79.674 22.043c13.893-24.512 21.838-52.819 21.838-82.951 0-93.06-75.71-168.77-168.771-168.77H219.572v-71.249s0.011-10.906-1.794-15.259c-5.37-12.965-24.219-13.51-34.143-3.586l-111.12 111.12c-9.924 9.923-9.924 26.013-0.001 35.935l111.12 111.122c9.924 9.923 28.773 11.171 34.144-1.794z m36.761 352.817c-50.058 0-90.782-40.725-90.782-90.782s40.725-90.782 90.782-90.782h167.744c22.877-32.141 52.922-58.95 87.969-77.991H254.54c-93.061 0-168.771 75.71-168.771 168.771S161.48 792.78 254.54 792.78h143.443c-11.129-24.145-18.677-50.354-21.956-77.986H254.539z\"/><path d=\"M911.736 868.728l-88.329-69.515c21.922-36.913 33.437-80.542 30.756-126.621C846.93 549.76 741.54 456.006 618.676 463.204c-122.838 7.213-216.587 112.624-209.374 235.461 7.213 122.838 112.624 216.587 235.42 209.385 48.452-2.839 92.365-20.962 127.354-49.396L858 926.228c8.142 6.896 18.509 9.88 28.673 9.176a41.365 41.365 0 0 0 27.66-13.071c14.781-15.877 13.662-39.912-2.597-53.605zM640.271 832.15c-80.912 4.724-150.361-57.006-155.089-137.936-4.728-80.929 57.024-150.365 137.931-155.106 80.93-4.728 150.361 57.007 155.106 137.931 4.729 80.93-57.005 150.361-137.948 155.111z\"/></svg>","fit":"<svg class=\"dental-action-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 1024 1024\" fill=\"currentColor\"><path d=\"M128 704l-0.064 172.8 0.512 4.416a19.2 19.2 0 0 0 18.688 14.784H320v64H128a64 64 0 0 1-64-64v-192h64z m832 0v192a64 64 0 0 1-64 64h-192v-64h172.864a19.2 19.2 0 0 0 19.2-19.2L896 704h64z m-256-448a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H320a64 64 0 0 1-64-64V320a64 64 0 0 1 64-64h384z m0 64H320v384h384V320zM320 64v64H147.136a19.2 19.2 0 0 0-18.688 14.784l-0.512 4.416L128 320H64V128a64 64 0 0 1 64-64h192z m576 0a64 64 0 0 1 64 64v192h-64l0.064-172.8a19.2 19.2 0 0 0-19.2-19.2H704V64z\"/></svg>"};
 const brand = () => `<div class="brand"><img src="assets/mark.svg" alt=""><div><strong>AI 护牙精灵</strong><small>让每一次微笑，都被好好照顾</small></div></div>`;
-const pages = {welcome:'欢迎页',login:'登录',home:'首页',calendar:'刷牙日历',health:'牙齿健康',coverage:'覆盖率变化',archive:'健康档案',record:'单次检测详情',trends:'趋势分析',devices:'设备管理',device:'牙刷详情',brushing:'刷牙过程',scan:'检测过程',result:'检测结果',assistant:'AI 口腔助手',profile:'我的',editProfile:'编辑资料',settings:'设置',family:'家庭成员',language:'语言设置',report:'PDF 健康报告预览'};
+const pages = {welcome:'欢迎页',login:'登录',home:'首页',calendar:'刷牙日历',health:'牙齿健康',coverage:'覆盖率变化',archive:'健康档案',record:'单次检测详情',trends:'趋势分析',devices:'设备管理',device:'牙刷详情',scan:'检测过程',result:'检测结果',assistant:'AI 口腔助手',profile:'我的',editProfile:'编辑资料',settings:'设置',family:'家庭成员',language:'语言设置',report:'PDF 健康报告预览'};
 const primaryNav = [['home','home','首页'],['health','tooth','牙齿健康'],['profile','user','我的']];
 const button = (text, action, cls = '', ico = '') => `<button type="button" class="btn ${cls}" data-action="${action}">${ico ? icon(ico) : ''}${text}</button>`;
 const link = (text, route) => `<button type="button" class="text-btn" data-route="${route}">${text}${icon('arrow')}</button>`;
@@ -82,26 +82,16 @@ const fixtures = members.flatMap(m => m.values.length ? [0,1,3,9,25,55].map((day
  return {id:`${m.id}-${i}`,memberId:m.id,dentition:m.dentition==='乳牙'?'primary':'permanent',date:date.toISOString().slice(0,10),time:i===0?'07:28':'21:10',values:m.values.map(v=>Math.min(100,Math.round(v*(1+i*.08)))),inventory:m.inventory,demo:true};
 }) : []);
 let storageWarning='';
-const liveReady=import(new URL('live-api.js',document.currentScript?.src || location.href).href)
+const liveReady=import(new URL('live-api.js?v=brush-orb',document.currentScript?.src || location.href).href)
  .then(()=>window.LiveApi).catch(()=>null);
-let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='', liveBrushSession=null;
+let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='';
 async function refreshLiveData(){
  const api=await liveReady;
  if(!api)return;
+ const id=state.memberId;
  try{
-  const cal=await api.brushCalendar(state.memberId);
-  const days=Array.isArray(cal?.days)?cal.days:[];
-  if(days.length){
-   const log=new Map();
-   for(const d of days){
-    const [y,m,day]=String(d.date).split('-').map(Number);
-    log.set(+new Date(y,m-1,day),[d.slots?.[0]||undefined,d.slots?.[1]||undefined]);
-   }
-   calendarState.realLog=log;
-  }else calendarState.realLog=null;
- }catch{}
- try{
-  const rows=await api.listRecords(state.memberId);
+  const rows=await api.listRecords(id);
+  if(id!==state.memberId)return;
   const real=[];
   for(const raw of rows?.records||[]){
    try{real.push(window.LiveApi.toHtmlRecord(raw));}catch{}
@@ -111,15 +101,8 @@ async function refreshLiveData(){
    fixtures.splice(0,fixtures.length,...real,...kept);
   }
  }catch{}
- if(state.route==='calendar'||state.route==='home'||state.route==='coverage'||state.route==='health')render(false,'refresh');
-}
-async function finishBrushSession(){
- const api=await liveReady;
- if(!api)return;
- const session=liveBrushSession;
- liveBrushSession=null;
- try{await api.brushEnd(state.memberId,session?.session_id);}catch{}
- await refreshLiveData();
+ if(id===state.memberId&&['coverage','health'].includes(state.route))render(false,'refresh');
+ else if(id===state.memberId&&state.route==='home'&&$('.focus-card'))$('.focus-card').innerHTML=careFocus();
 }
 function loadLocal(){
  if(loadedLocal)return;
@@ -142,9 +125,10 @@ queueMicrotask(refreshFrameBar);
 queueMicrotask(()=>{void refreshLiveData();});
 function renderFrameBar(pill){
  const connected=frameStatus?.connected===true;
- const text=I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
+ const running=!!document.querySelector('.brush-orb.running');
+ const text=running?tr('orbRunning'):I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
  if(pill.textContent!==text)pill.textContent=text;
- pill.classList.toggle('dot',connected);
+ pill.classList.toggle('dot',connected||running);
  const meta=pill.parentElement;
  let bar=meta.parentElement.querySelector('[data-frame-status]');
  if(!bar){
@@ -331,9 +315,9 @@ function visibleRecords(){
  });
 }
 fillDemoMonth(new Date());
-const state = {session:null,draft:null,scanBusy:false,memberId:'lin',language:I.language,route:validRoute(location.hash.slice(1)),range:7,recordId:null,archiveRange:30,brushMode:'日常清洁',connected:false,brushSeconds:120,brushRunning:false,brushDone:false,scanStep:0,reportMember:'lin',reportRange:30,reportLanguage:I.language};
+const state = {session:null,draft:null,scanBusy:false,memberId:'lin',language:I.language,route:validRoute(location.hash.slice(1)),range:7,recordId:null,archiveRange:30,brushMode:'日常清洁',connected:false,scanStep:0,reportMember:'lin',reportRange:30,reportLanguage:I.language};
 let scanTimer=null, cleanReportSnapshots=null;
-let timer = null, toastTimer = null, cleanModel = null, cleanDental = null, lastFocus = null;
+let toastTimer = null, cleanModel = null, cleanDental = null, lastFocus = null;
 const member = () => members.find(m=>m.id===state.memberId);
 const currentRecord = () => visibleRecords().find(r=>r.id===state.recordId && r.memberId===state.memberId) || latestRecord();
 const latestRecord = () => (liveRow?.memberId===state.memberId && liveRow.dentition===displayDentition()?liveRow:null) || visibleRecords().filter(r=>r.memberId===state.memberId).sort((a,b)=>recordTime(b)-recordTime(a))[0];
@@ -427,20 +411,24 @@ function careFocus(){
  }).join('');
  return title+brushingFocus(focus)+`<div class="focus-body">${focusArches(teeth,focus)}<div class="focus-list">${labels}</div></div><p class="focus-note">${tr('homeFocusNote')}</p>`;
 }
+function todayCard(){
+ const day=calendarState.realLog?.get(new Date().setHours(0,0,0,0));
+ const count=day?.[2]||0,percent=Math.min(count,2)*50;
+ return `   <button class="calendar-link" data-route="calendar" aria-label="${tr('calTitle')}"></button>
+   <div class="brush-ring" style="--done:${percent}%"><span>${calendarState.realLog?percent+'%':'—'}</span></div>
+   <div><h2>${tr('todayBrush')}</h2><div class="metric">${calendarState.realLog?count:'—'}<small> ${tr('brushTarget')}</small></div></div>
+   <div class="brush-times">${['sun','moon'].map((name,i)=>`<span class="${day?.[i]?'done':''}">${icon(name)}${tr(i?'homeEvening':'homeMorning')}${day?.[i]?icon('check'):''}</span>`).join('')}</div>
+`;
+}
 function home(){
- const m=member();
  return `<div class="home-board">
   <section class="home-hero brush-main">
    <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1></div>
    <div class="brush-meta"><span class="pill dot">${state.connected?'已连接':'未连接'}</span><span>${icon('battery')}86%</span><span>V6</span></div>
    ${model(true)}
-   <div class="brush-actions">${button('开始刷牙','brush-start','primary','device')}${button('牙菌斑检测','scan-start','','scan')}</div>
   </section>
   <section class="card brush-today">
-   <button class="calendar-link" data-route="calendar" aria-label="${tr('calTitle')}"></button>
-   <div class="brush-ring" style="--done:${m.done*50}%"><span>${m.done*50}%</span></div>
-   <div><h2>今日刷牙</h2><div class="metric">${m.done}<small> / 2 次</small></div></div>
-   <div class="brush-times">${['sun','moon'].map((name,i)=>`<span class="${m.done>i?'done':''}">${icon(name)}${tr(i?'homeEvening':'homeMorning')}${m.done>i?icon('check'):''}</span>`).join('')}</div>
+   ${todayCard()}
   </section>
   <section class="card brush-mode">
    <h2><button class="brush-line" data-action="mode-picker">${icon('spark')}<span>${tr('homeMode')}</span>${icon('arrow')}</button></h2>
@@ -502,16 +490,14 @@ function health(record=latestRecord(),detail=false){
  const m=member(),s=summary(record?.values),unknown=modelInventory().length-s.known;
  return heading(detail?'单次检测详情':'每一颗牙，都值得关心',`${m.name} · ${displayDentition()==='primary'?'乳牙':'恒牙'} · ${record?record.date+' '+record.time:'暂无记录'}`,detail?button('返回档案','route:archive','','back'):'')+
  `<div class="health-grid"><section class="card dental-card"><div class="card-head"><h2>牙菌斑分布</h2>${detail?`<span class="pill">${record?(unknown?'部分牙位':'全部牙位'):'牙齿模型'}</span>`:''}</div>${displayDentition()==='primary'?'<span class="pill">乳牙 · 按年龄自动展示</span>':''}${detail?`${dental(record)}${button('模型来源与许可','model-source')} `:dental3D(record,true)}${m.role==='孩子'?childCompanion(record):''}${detail?`<p class="section-caption" style="text-align:center">拖动旋转 · 缩放与张口 · 点选牙齿查看详情</p>`:''}</section>
- <div class="stack"><section class="card"><div class="card-head"><div><h2>护理摘要</h2>${detectionStamp(record)}</div></div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位的覆盖率。':'尚无记录，可以先体验检测流程。'}</p>${list('scan','体验一次检测','上牙定位 → 翻转 → 下牙定位','scan')}${list('chat','咨询口腔助手','了解刷牙与口腔护理','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?'':button("模型来源与许可","model-source")}</div></div>`;
+ <div class="stack"><section class="card"><div class="card-head"><div><h2>护理摘要</h2>${detectionStamp(record)}</div></div>${detail?`<div class="health-stats">${stat(percent(s.avg),'已检测牙位均值')}${stat(`${s.known} / ${modelInventory().length}`,'已检测 / 模板牙位')}${stat(s.positive,'发现菌斑牙位')}${stat(unknown,record?'未检测牙位':'暂无记录牙位')}</div><p class="section-caption">均值 = 已检测牙位覆盖率算术平均；未检测项不计入分母。</p>`:healthSummary(record)}</section>${detail?`<section class="card"><h2>下一步，轻松一点</h2><p class="section-caption">${s.known?'查看紫红色牙位的覆盖率。':'暂无记录'}</p>${list('chat','咨询口腔助手','了解刷牙与口腔护理','assistant')}${list('trend','查看变化趋势','只比较已记录的样本','trends')}</section>`:healthEntries()}${detail?'':button("模型来源与许可","model-source")}</div></div>`;
 }
 function archive(){return window.Stage5View.archive({records:visibleRecords(),members,memberId:state.memberId,days:state.archiveRange})+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
 function trends(){return window.Stage5View.trends({records:visibleRecords(),members,memberId:state.memberId,days:state.range});}
-function deviceDetail(){return heading('我的 AI 智能牙刷','设备状态与刷头管理',button('返回设备','route:devices','','back'))+`<section class="card device-card">${model()}<div class="device-info"><div class="row between"><h2 data-i18n-skip>${esc(deviceName())}</h2><span class="pill dot">${state.connected?'已连接':'未连接'}</span></div><p class="muted small">U 形刷头 / 深色手柄 · 家庭共用 · 型号 V6</p><div class="device-stats">${stat('86%','电量')}${stat('32 天','刷头已用')}${stat('58 天','剩余周期')}</div>${button(state.connected?'断开连接':'连接','connect','soft','bluetooth')}</div></section><div class="split space"><section class="card"><h2>设备设置</h2>${list('spark','刷牙模式',state.brushMode,'brushing')}${list('user','家庭成员','共用设备，记录按成员区分','family')}<button class="list-row" data-action="head-reset"><span class="tile-icon">${icon('device')}</span><span class="grow">刷头更换记录<br><small class="muted">查看刷头使用周期</small></span>${icon('arrow')}</button></section><div class="stack">${button('搜索新设备','pair','soft','plus')}</div></div>`;}
+function deviceDetail(){return heading('我的 AI 智能牙刷','设备状态与刷头管理',button('返回设备','route:devices','','back'))+`<section class="card device-card">${model()}<div class="device-info"><div class="row between"><h2 data-i18n-skip>${esc(deviceName())}</h2><span class="pill dot">${state.connected?'已连接':'未连接'}</span></div><p class="muted small">U 形刷头 / 深色手柄 · 家庭共用 · 型号 V6</p><div class="device-stats">${stat('86%','电量')}${stat('32 天','刷头已用')}${stat('58 天','剩余周期')}</div>${button(state.connected?'断开连接':'连接','connect','soft','bluetooth')}</div></section><div class="split space"><section class="card"><h2>设备设置</h2><button class="list-row" data-action="mode-picker"><span class="tile-icon">${icon('spark')}</span><span class="grow">刷牙模式<br><small class="muted">${state.brushMode}</small></span>${icon('arrow')}</button>${list('user','家庭成员','共用设备，记录按成员区分','family')}<button class="list-row" data-action="head-reset"><span class="tile-icon">${icon('device')}</span><span class="grow">刷头更换记录<br><small class="muted">查看刷头使用周期</small></span>${icon('arrow')}</button></section><div class="stack">${button('搜索新设备','pair','soft','plus')}</div></div>`;}
 
-function brushing(){const progress=Math.round((120-state.brushSeconds)/120*100);return heading('留两分钟，好好照顾自己',member().name+' · '+deviceName()+' · '+state.brushMode)+`<div class="flow-layout"><section class="card flow-card"><span class="pill">${state.brushRunning?'计时中':'准备 / 已暂停'}</span><div class="timer-ring"><div class="clock" id="brush-clock">${clockText()}</div><small>2 分钟倒计时</small></div><label for="clean-progress">计时进度 <span id="clean-percent">${progress}%</span></label><br><progress class="stage4-progress" id="clean-progress" max="120" value="${120-state.brushSeconds}"></progress><p class="notice">当前设备：V6 · ${state.connected?'已连接':'未连接'}</p><div class="flow-actions">${button(state.brushRunning?'暂停':'开始 / 继续','brush-toggle','primary','clock')}${button('结束并进入检测','brush-end')}${button('重置','brush-reset')}${button('切换模式','mode-picker')}</div></section></div>`;}
-function clockText(){return Math.floor(state.brushSeconds/60).toString().padStart(2,'0')+':'+(state.brushSeconds%60).toString().padStart(2,'0');}
 const scanSteps=[['设备状态','查看连接状态和电量。'],['采集顺序','先上牙，再下牙。'],['有效帧筛选','查看筛选步骤。'],['分析进度','等待进度完成。'],['加载检测结果','查看当前成员的牙位数据。'],['展示检测结果','在结果页点击保存，写入档案。']];
-function beginScan(){pauseTimer();clearTimeout(scanTimer);void finishBrushSession();state.session={memberId:state.memberId,age:member().age,mode:state.brushMode};state.draft=null;state.scanBusy=false;state.scanStep=0;if(state.route==='scan')render();else go('scan');}
+function beginScan(){clearTimeout(scanTimer);state.session={memberId:state.memberId,age:member().age,mode:state.brushMode};state.draft=null;state.scanBusy=false;state.scanStep=0;if(state.route==='scan')render();else go('scan');}
 function scan(){const i=state.scanStep,step=scanSteps[i];return heading('检测流程',member().name+' · '+deviceName()+' · '+(state.session?.mode||state.brushMode))+`<div class="flow-layout stage4-scan"><section class="card flow-card" aria-busy="${state.scanBusy}"><span class="step-count">第 ${i+1} / 6 步</span><div class="scan-visual" data-step="${i}">${icon(i===3?'spark':'scan')}<span class="scan-line"></span></div><h2 class="flow-title" aria-live="polite">${step[0]}</h2><p class="muted">${step[1]}</p>${i===0?'<p class="notice">'+(state.connected?'已连接 · 86% 电量':'未连接，请先连接后继续')+'</p>':''}<div class="flow-steps">${scanSteps.map((s,n)=>'<div class="flow-step '+(n<=i?'active':'')+'"><b>'+(n+1)+'. '+s[0]+'</b>'+(n<i?'已完成':n===i?'当前步骤':'待开始')+'</div>').join('')}</div><div class="flow-actions">${i===0&&!state.connected?button('连接','scan-connect','primary'):state.scanBusy?'<button class="btn primary" disabled>正在分析…</button>':button(i===5?'查看检测结果':i===3?'开始分析':'继续','scan-next','primary')}${button('重新开始','scan-reset')}${button('取消检测','scan-cancel')}</div></section><div class="notice warning space">重新开始或切换成员会丢弃未保存草稿。</div></div>`;}
 async function advanceScan(){
  if(state.scanBusy)return;
@@ -530,7 +516,7 @@ async function advanceScan(){
  }
  if(state.scanStep<5){state.scanStep++;render(false,'forward');}else go('result');
 }
-function result(){const r=state.draft;if(!r)return heading('暂无待保存的检测结果','请先完成检测流程')+button('开始检测','scan-start','primary');const m=window.Stage4Demo.metrics(r.values),counts={none:0,mild:0,moderate:0,severe:0,unknown:0};r.values.forEach(v=>counts[window.Stage4Demo.band(v)]++);const saved=fixtures.some(x=>x.id===r.id),highest=r.toothStates.filter(t=>t.coverageRate>0).sort((a,b)=>b.coverageRate-a.coverageRate).slice(0,3);return heading('这一刻的牙齿护理摘要',member().name+' · '+r.date+' '+r.time)+`<div class="health-grid stage4-result"><section class="card dental-card"><h2>牙菌斑分布</h2><p class="section-caption">${r.dentition==='primary'?'乳牙 20 颗':'成人恒牙 32 颗'}</p>${dental(r)}</section><div class="stack"><section class="card"><span class="pill">${saved?'已保存到本地档案':'尚未保存'}</span><p class="section-caption">牙菌斑覆盖率 · 已观测牙位算术平均</p><div class="metric plaque-ink">${percent(m.coverageRate)}</div><div class="health-stats">${stat(r.values.length-counts.unknown,'有效观测牙位数')}${stat(counts.unknown,'未观测牙位')}${stat(counts.none,'已观测 0%')}${stat(m.severity,'整体覆盖率分档')}</div><p>mild：${counts.mild} · moderate：${counts.moderate} · severe：${counts.severe}</p><p class="section-caption">覆盖率分档：0% 为 none；(0,12] mild；(12,24] moderate；(24,100] severe。未观测不分档、不参与均值。</p><p class="section-caption">设备：V6 · 观测状态：${r.observedStatus}</p><div class="flow-actions">${saved?'<button class="btn primary" disabled>已保存</button>':button('保存记录','save-result','primary')}${button('查看健康档案','route:archive')}</div><p class="notice" id="save-status" role="status">${storageWarning?esc(storageWarning):saved?'本地保存成功，刷新后可在档案查看。':'保存前仅为本次页面草稿；离开或刷新不会自动写入档案。'}</p></section><section class="card"><h2>重点清洁建议</h2><p>可以在日常护理中留意 ${highest.map(t=>t.fdi).join('、')||'各个'} 牙位周围的清洁习惯，保持轻柔并遵循设备说明。未观测牙位不能据此判断是否清洁。</p></section></div></div><section class="card space stage4-result"><h2>牙位级数据 · 点击查看</h2><div class="stage4-teeth">${r.toothStates.map(t=>'<button class="stage4-tooth" data-tooth="'+t.fdi+'" data-band="'+t.severity+'">FDI '+t.fdi+'<small>'+(t.coverageRate===null?'未观测':t.coverageRate+'% · '+t.severity)+'</small></button>').join('')}</div></section>`;}
+function result(){const r=state.draft;if(!r)return heading('暂无待保存的检测结果','请先完成检测流程')+button('首页','route:home','primary');const m=window.Stage4Demo.metrics(r.values),counts={none:0,mild:0,moderate:0,severe:0,unknown:0};r.values.forEach(v=>counts[window.Stage4Demo.band(v)]++);const saved=fixtures.some(x=>x.id===r.id),highest=r.toothStates.filter(t=>t.coverageRate>0).sort((a,b)=>b.coverageRate-a.coverageRate).slice(0,3);return heading('这一刻的牙齿护理摘要',member().name+' · '+r.date+' '+r.time)+`<div class="health-grid stage4-result"><section class="card dental-card"><h2>牙菌斑分布</h2><p class="section-caption">${r.dentition==='primary'?'乳牙 20 颗':'成人恒牙 32 颗'}</p>${dental(r)}</section><div class="stack"><section class="card"><span class="pill">${saved?'已保存到本地档案':'尚未保存'}</span><p class="section-caption">牙菌斑覆盖率 · 已观测牙位算术平均</p><div class="metric plaque-ink">${percent(m.coverageRate)}</div><div class="health-stats">${stat(r.values.length-counts.unknown,'有效观测牙位数')}${stat(counts.unknown,'未观测牙位')}${stat(counts.none,'已观测 0%')}${stat(m.severity,'整体覆盖率分档')}</div><p>mild：${counts.mild} · moderate：${counts.moderate} · severe：${counts.severe}</p><p class="section-caption">覆盖率分档：0% 为 none；(0,12] mild；(12,24] moderate；(24,100] severe。未观测不分档、不参与均值。</p><p class="section-caption">设备：V6 · 观测状态：${r.observedStatus}</p><div class="flow-actions">${saved?'<button class="btn primary" disabled>已保存</button>':button('保存记录','save-result','primary')}${button('查看健康档案','route:archive')}</div><p class="notice" id="save-status" role="status">${storageWarning?esc(storageWarning):saved?'本地保存成功，刷新后可在档案查看。':'保存前仅为本次页面草稿；离开或刷新不会自动写入档案。'}</p></section><section class="card"><h2>重点清洁建议</h2><p>可以在日常护理中留意 ${highest.map(t=>t.fdi).join('、')||'各个'} 牙位周围的清洁习惯，保持轻柔并遵循设备说明。未观测牙位不能据此判断是否清洁。</p></section></div></div><section class="card space stage4-result"><h2>牙位级数据 · 点击查看</h2><div class="stage4-teeth">${r.toothStates.map(t=>'<button class="stage4-tooth" data-tooth="'+t.fdi+'" data-band="'+t.severity+'">FDI '+t.fdi+'<small>'+(t.coverageRate===null?'未观测':t.coverageRate+'% · '+t.severity)+'</small></button>').join('')}</div></section>`;}
 let savingDraft=null;
 async function saveResult(){
  const draft=state.draft;
@@ -568,17 +554,27 @@ function memberSelect(id,value){return `<select id="${id}">${members.map(m=>`<op
 function report(){return window.Stage5View.report({records:visibleRecords(),members,memberId:state.reportMember,days:state.reportRange,language:state.reportLanguage})+(storageWarning?'<p class="notice warning report-hint">'+esc(storageWarning)+'</p>':'');}
 function sectionRoute(){if(['health','coverage','scan','result'].includes(state.route))return 'health';if(['archive','record','trends','report','settings','editProfile','profile','family','language','devices','device','assistant'].includes(state.route))return 'profile';return 'home';}
 function navItems(bottom=false){return primaryNav.map(([r,ico,name])=>`<button class="${bottom?'':'nav-item '}${sectionRoute()===r?'active':''}" data-route="${r}" ${sectionRoute()===r?'aria-current="page"':''}>${icon(ico)}<span>${name}</span></button>`).join('');}
-const calendarState={week:false,cursor:null};
+const calendarState={week:false,cursor:null,realLog:null};
+const mountBrush=window.BrushOrb.start(liveReady,()=>state.memberId,days=>{
+ const log=new Map();
+ for(const {date,slots,count} of days){
+  const [y,m,d]=date.split('-').map(Number);
+  log.set(+new Date(y,m-1,d),[slots[0]||undefined,slots[1]||undefined,count]);
+ }
+ calendarState.realLog=log;
+ if(state.route==='home')$('.brush-today').innerHTML=todayCard();
+ if(state.route==='calendar')$('.page-content').innerHTML=calendar();
+},tr,updateHome);
 function calendar(){
  calendarState.language=state.language;
  return window.BrushCalendar.render(member(),calendarState,tr,icon);
 }
-const renderers={home,calendar,health,coverage,archive,record:()=>health(currentRecord(),true),trends,devices:deviceList,device:deviceDetail,brushing,scan,result,assistant,profile,editProfile,settings,family,language,report,welcome:()=>auth(),login:()=>auth(true)};
+const renderers={home,calendar,health,coverage,archive,record:()=>health(currentRecord(),true),trends,devices:deviceList,device:deviceDetail,scan,result,assistant,profile,editProfile,settings,family,language,report,welcome:()=>auth(),login:()=>auth(true)};
 function render(focus=false,motion=null){
  cleanReportSnapshots?.();cleanReportSnapshots=null;cleanModel?.();cleanModel=null;cleanDental?.();cleanDental=null;closeModal(false);
  const m=member();document.body.className='product';document.title=`${pages[state.route]} · AI 护牙精灵`;
- document.body.innerHTML=`<div class="app-shell"><aside class="sidebar">${brand()}<nav class="side-nav" aria-label="主导航">${navItems()}</nav></aside><div class="app-main"><div class="mobile-status"><span>9:41</span><span>▮▮▮ ◔ ▰</span></div><header class="topbar"><div class="breadcrumb">我的护理空间 ${icon('arrow')}<strong>${pages[state.route]}</strong></div><div class="topbar-right"><button class="icon-btn" data-action="notifications" aria-label="查看护理提醒">${icon('bell')}</button><button class="member-btn" data-action="member-picker" aria-label="切换家庭成员，当前${m.name}">${avatar(m)}<strong data-i18n-skip>${esc(m.name)}</strong>${icon('down')}</button></div></header><main class="content-scroll"><div class="page-content" data-page="${state.route}">${renderers[state.route]()}</div></main><nav class="bottom-nav" aria-label="手机主导航">${navItems(true)}</nav></div></div><div class="toast" role="status" hidden></div>`;
- I.apply();document.title=I.text(document.title);
+ document.body.innerHTML=`<div class="app-shell"><aside class="sidebar">${brand()}<nav class="side-nav" aria-label="主导航">${navItems()}</nav></aside><div class="app-main"><div class="mobile-status"><span>9:41</span><span>▮▮▮ ◔ ▰</span></div><header class="topbar"><div class="breadcrumb">我的护理空间 ${icon('arrow')}<strong>${pages[state.route]}</strong></div><div class="topbar-right"><button class="icon-btn" data-action="notifications" aria-label="查看护理提醒">${icon('bell')}</button><button class="member-btn" data-action="member-picker" aria-label="切换家庭成员，当前${m.name}">${avatar(m)}<strong data-i18n-skip>${esc(m.name)}</strong>${icon('down')}</button></div></header><main class="content-scroll"><div class="page-content" data-page="${state.route}">${renderers[state.route]()}</div></main><nav class="bottom-nav" aria-label="手机主导航">${navItems(true)}</nav></div></div>${['welcome','login','report'].includes(state.route)?'':window.BrushOrb.markup}<div class="toast" role="status" hidden></div>`;
+ I.apply();mountBrush();document.title=I.text(document.title);
  const stage=$('.model-stage');if(stage)cleanModel=window.ToothbrushViewer.mount(stage);
  const dentalStage=$('.dental-embed');if(dentalStage)cleanDental=window.DentalViewer.mount(dentalStage,dentalSnapshot(activeRecord()),toothDetail,showDentalCapture,state.route==='health');
  const reportSnapshots=$('[data-report-snapshots][data-snapshot-state="pending"]');if(reportSnapshots)cleanReportSnapshots=window.ReportDentalSnapshots.mount(reportSnapshots);
@@ -589,12 +585,12 @@ function render(focus=false,motion=null){
 function go(route){
  route=validRoute(route);if(route===state.route)return;
  const previous=state.route,from=primaryNav.findIndex(([id])=>id===sectionRoute());
- if(previous==='brushing'&&route!=='brushing')pauseTimer();if(previous==='scan'){clearTimeout(scanTimer);state.scanBusy=false;}state.route=route;
+ if(previous==='scan'){clearTimeout(scanTimer);state.scanBusy=false;}state.route=route;
  const to=primaryNav.findIndex(([id])=>id===sectionRoute()),back=to<from||(to===from&&primaryNav.some(([id])=>id===route));
  history.replaceState(null,'',`#${route}`);render(true,back?'back':'forward');
 }
 function toast(message){const t=$('.toast');if(!t)return;t.textContent=I.text(message);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(t.isConnected)t.hidden=true;},3200);}
-function changeMember(id){if(!members.some(m=>m.id===id))return;pauseTimer();clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;state.brushSeconds=120;state.brushDone=false;render(false,'refresh');void refreshLiveData();toast(tr('memberChanged',{name:member().name}));}
+function changeMember(id){if(id===state.memberId){closeModal();return;}if(!members.some(m=>m.id===id))return;clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;calendarState.realLog=null;calendarState.cursor=null;render(false,'refresh');void refreshLiveData();toast(tr('memberChanged',{name:member().name}));}
 function closeModal(restore=true){
  const layer=$('.modal-layer');if(!layer)return;
  $('.app-shell')?.removeAttribute('inert');if(restore&&lastFocus?.isConnected)lastFocus.focus();
@@ -611,8 +607,6 @@ function modal(title,body){closeModal(false);lastFocus=document.activeElement;$(
 }
 function showDentalCapture(png){if(!png){modal('查看截图','<p class="notice">当前成员和记录暂无截图，请先点击截图预览。网页截图在本次会话内保留，刷新后清除。</p>');return;}if(!png?.startsWith('data:image/png;base64,'))return;modal('模型当前截图',`<img src="${esc(png)}" alt="当前成员牙齿模型截图" style="width:100%;border-radius:16px"><p class="notice">网页按成员、牙列和记录在本次会话内保留截图，刷新后清除；可下载PNG。</p><a class="btn primary" download="dental.png" href="${esc(png)}">保存 PNG</a>`);}
 function toothDetail(id,metadata=null){try{const entry=$('.dental-frame')?.contentWindow?.__lite?.model.teeth.find(e=>e.fdi===Number(id));if(entry)metadata={...metadata,nameZh:entry.name.zh,nameEn:entry.name.en,universal:String(entry.universal),palmer:String(entry.palmer)};}catch{}const r=recordForModel(activeRecord()),v=modelValue(r,Number(id));modal(`牙位 ${id} · 详情`,`<div class="tooth-detail-body">${metadata?`<p class="notice">FDI ${id} · ${esc(state.language==='en'?(metadata.nameEn||'FDI '+id):metadata.nameZh)}<br>Universal ${esc(metadata.universal)} · Palmer ${esc(metadata.palmer)}</p>`:''}<div class="tooth-detail-visual ${v>0?'plaque':''}" aria-hidden="true"></div><div class="metric-line"><span>检测状态</span><strong>${v===null?'未检测':v===0?'已检测 · 未发现菌斑':'已检测 · 有菌斑'}</strong></div><div class="metric-line"><span>覆盖率</span><strong class="plaque-ink">${v===null?'未知 / 不计算':v+'%'}</strong></div><div class="metric-line"><span>所属成员</span><strong>${member().name}</strong></div><div class="metric-line"><span>观察范围</span><strong>${v===null?'尚无记录':'预置可见表面'}</strong></div>${v===null?'<p class="notice space">未检测牙位不计入均值。</p>':''}<div class="modal-actions">${button('知道了','close-modal','primary')}</div></div>`);}
-function pauseTimer(){clearInterval(timer);timer=null;state.brushRunning=false;}
-function toggleTimer(){if(state.brushRunning){pauseTimer();render();return;}if(!state.brushSeconds){state.brushSeconds=120;state.brushDone=false;}state.brushRunning=true;state.brushDone=false;render();void liveReady.then(api=>api?.brushStart(state.memberId)).then(s=>{liveBrushSession=s;}).catch(()=>{});timer=setInterval(()=>{state.brushSeconds=Math.max(0,state.brushSeconds-1);const clock=$('#brush-clock');if(clock)clock.textContent=clockText();const p=$('#clean-progress');if(p)p.value=120-state.brushSeconds;const label=$('#clean-percent');if(label)label.textContent=Math.round((120-state.brushSeconds)/120*100)+'%';if(!state.brushSeconds)beginScan();},1000);}
 function sendChat(q){return assistantChat.send(q);}
 
 function showModelSource(){modal('模型来源与许可',`<p>牙齿模型基于 DentalVista，来源：FreedomAI 自由动脉 / FreedomIntelligence。本 APP 使用经过本地适配的精简交互版本。</p><a href="https://github.com/FreedomIntelligence/DentalVista" target="_blank" rel="noopener">来源仓库</a><p>Copyright (c) 2026 FreedomAI 自由动脉 / FreedomIntelligence</p><p>儿童版调用 setAge(3)，具有乳牙筛选、牙龈适配及菌斑可视化等本地修改。本 APP 增加牙列切换、状态隔离与交互桥接。</p><p class="notice">来源署名不表示 FreedomAI / DentalVista 对本 APP 的背书。</p>${button('完整许可（离线）','model-license')}`);}
@@ -643,11 +637,6 @@ document.addEventListener('click',e=>{
  case 'close-modal':closeModal();break;
  case 'member-picker':modal('选择家庭成员',`${members.map(m=>`<button class="list-row" data-member="${m.id}">${avatar(m)}<span class="grow">${m.name}<br><small class="muted">${m.role} · ${m.dentition}</small></span>${m.id===state.memberId?'<span class="pill">当前</span>':icon('arrow')}</button>`).join('')}${link('管理家庭成员','family')}`);break;
  case 'mode-picker':modal('选择刷牙模式',`${['日常清洁','轻柔呵护','牙龈护理'].map(mode=>`<button class="list-row" data-brush-mode="${mode}"><span class="tile-icon">${icon('spark')}</span><span class="grow">${mode}</span>${state.brushMode===mode?icon('check'):icon('arrow')}</button>`).join('')}`);break;
- case 'brush-start':pauseTimer();state.draft=null;state.brushDone=false;state.brushSeconds=120;go('brushing');break;
- case 'brush-toggle':toggleTimer();break;
- case 'brush-end':beginScan();break;
- case 'brush-reset':pauseTimer();state.brushSeconds=120;state.brushDone=false;render();break;
- case 'scan-start':beginScan();break;
  case 'scan-next':advanceScan();break;
  case 'scan-connect':void syncLive();break;
  case 'scan-cancel':clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;go('home');break;
@@ -668,7 +657,7 @@ document.addEventListener('click',e=>{
  case 'model-source':showModelSource();break;
  case 'model-license':showModelLicense();break;
  case 'about':modal('关于护牙精灵',`<p class="section-caption">当前版本 ${esc(previewRevision)}。${button('模型来源与许可','model-source')}</p>`);break;
- case 'logout':pauseTimer();go('login');toast('已退出登录');break;
+ case 'logout':go('login');toast('已退出登录');break;
  case 'language-save':go('settings');toast(tr('languageSaved'));break;
  case 'assistant-retry':assistantChat.retry();break;
  case 'assistant-clear':modal(esc(tr('assistantClearTitle')),'<p class="notice">'+esc(tr('assistantClearBody'))+'</p><div class="modal-actions">'+button(esc(tr('cancel')),'close-modal')+button(esc(tr('clear')),'assistant-clear-confirm','primary')+'</div>');break;
@@ -708,13 +697,13 @@ window.addEventListener('storage',e=>{
   el.outerHTML=avatar(m);
  }
 });
-window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(scanTimer);pauseTimer();cleanReportSnapshots?.();cleanModel?.();cleanDental?.();});
+window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(scanTimer);cleanReportSnapshots?.();cleanModel?.();cleanDental?.();});
 window.PreviewMotion?.bindSwipe(()=>state.route,go,primaryNav.map(([id])=>id));
 render();
 
 function initWorkbench(){
  const initialRoute='home';
- document.body.className='workbench';document.body.innerHTML=`<header class="toolbar">${brand()}<nav class="segmented" aria-label="预览尺寸"><button data-view="desktop" aria-pressed="false">电脑预览</button><button data-view="mobile" aria-pressed="false">手机预览</button><button data-view="both" aria-pressed="true">并排展示</button></nav><label class="control-label" for="page-picker">页面<select id="page-picker">${Object.entries(pages).filter(([id])=>id!=='language').map(([id,name])=>`<option value="${id}" ${id===initialRoute?'selected':''}>${name}</option>`).join('')}</select></label></header><div class="bench-note"><span>各预览状态独立 · 可在视图内滚动</span><a href="desktop.html" target="_blank" rel="noopener">独立电脑预览 ↗</a><a href="mobile.html" target="_blank" rel="noopener">独立手机预览 ↗</a><a data-i18n-key="oldApk" class="apk-download" href="../deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk" download="AI-Tooth-Elf-stage6_v2.0-release.apk">${esc(tr('oldApk'))}</a></div><main class="preview-grid" data-mode="both"><section class="preview-panel desktop-panel"><div class="preview-label"><strong>电脑网页 · 1440 × 900</strong><button class="scale-btn" id="fit-toggle" aria-pressed="true">适合窗口 · 点击切换 1:1</button></div><div class="frame-wrap desktop-wrap"><iframe class="desktop-frame" title="1440 × 900 电脑预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section><section class="preview-panel mobile-panel"><div class="preview-label"><strong>手机 App · <span id="mobile-size">390</span> × <span id="mobile-height">844</span></strong><label class="control-label"><span class="visually-hidden">手机宽度</span><select id="width-picker"><option>360</option><option selected>390</option><option>430</option></select></label><label class="control-label"><span class="visually-hidden">手机高度</span><select id="height-picker"><option>740</option><option selected>844</option><option>932</option></select></label><button id="rotate-phone" class="phone-orientation" aria-pressed="false" aria-label="切换手机横屏预览">横屏</button></div><div class="frame-wrap"><iframe class="mobile-frame" title="手机预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section></main><details class="workbench-map"><summary>展开完整页面目录 · 20 个页面 + 牙位详情弹层 + 统一菌斑显示</summary><div class="map-links">${Object.entries(pages).filter(([id])=>id!=='language').map(([r,n])=>`<button data-bench-route="${r}">${n}</button>`).join('')}<button data-bench-route="health">牙位详情：进入健康页后点任意牙齿</button></div></details>`;
+ document.body.className='workbench';document.body.innerHTML=`<header class="toolbar">${brand()}<nav class="segmented" aria-label="预览尺寸"><button data-view="desktop" aria-pressed="false">电脑预览</button><button data-view="mobile" aria-pressed="false">手机预览</button><button data-view="both" aria-pressed="true">并排展示</button></nav><label class="control-label" for="page-picker">页面<select id="page-picker">${Object.entries(pages).filter(([id])=>id!=='language').map(([id,name])=>`<option value="${id}" ${id===initialRoute?'selected':''}>${name}</option>`).join('')}</select></label></header><div class="bench-note"><span>各预览状态独立 · 可在视图内滚动</span><a href="desktop.html" target="_blank" rel="noopener">独立电脑预览 ↗</a><a href="mobile.html" target="_blank" rel="noopener">独立手机预览 ↗</a><a data-i18n-key="oldApk" class="apk-download" href="../deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk" download="AI-Tooth-Elf-stage6_v2.0-release.apk">${esc(tr('oldApk'))}</a></div><main class="preview-grid" data-mode="both"><section class="preview-panel desktop-panel"><div class="preview-label"><strong>电脑网页 · 1440 × 900</strong><button class="scale-btn" id="fit-toggle" aria-pressed="true">适合窗口 · 点击切换 1:1</button></div><div class="frame-wrap desktop-wrap"><iframe class="desktop-frame" title="1440 × 900 电脑预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section><section class="preview-panel mobile-panel"><div class="preview-label"><strong>手机 App · <span id="mobile-size">390</span> × <span id="mobile-height">844</span></strong><label class="control-label"><span class="visually-hidden">手机宽度</span><select id="width-picker"><option>360</option><option selected>390</option><option>430</option></select></label><label class="control-label"><span class="visually-hidden">手机高度</span><select id="height-picker"><option>740</option><option selected>844</option><option>932</option></select></label><button id="rotate-phone" class="phone-orientation" aria-pressed="false" aria-label="切换手机横屏预览">横屏</button></div><div class="frame-wrap"><iframe class="mobile-frame" title="手机预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section></main><details class="workbench-map"><summary>展开完整页面目录 · 19 个页面 + 牙位详情弹层 + 统一菌斑显示</summary><div class="map-links">${Object.entries(pages).filter(([id])=>id!=='language').map(([r,n])=>`<button data-bench-route="${r}">${n}</button>`).join('')}<button data-bench-route="health">牙位详情：进入健康页后点任意牙齿</button></div></details>`;
  I.apply();
  window.addEventListener('storage',e=>{
   if(e.key===languageKey && ['zh','en'].includes(e.newValue) && I.language!==e.newValue){

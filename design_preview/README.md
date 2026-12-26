@@ -1,3 +1,7 @@
+## 硬件刷牙计时 · 2026-12-26
+
+当前使用 [启停事件接口](../docs/API_CONTRACT.md)，从 8000 端口打开网页。按牙刷实体按钮启动或停止，网页不再提供启动按钮或自动跳转。Node 静态预览和 GitHub Pages 本身不提供事件服务。以下旧版演示流程仅供追溯。
+
 # 当前网页已确认 · 原生 stage6_v2.0 / 0.6.0+20
 
 2026-12-15，用户确认stage6_v1.4网页/Design System并授权迁移，原生APK已交付。网页交互基线仍stage6_v1.4，本轮仅更新工作台版本状态/报告说明/下载链接；不是新一轮HTML业务改版。本机预览http://127.0.0.1:4222/design_preview/index.html?rev=stage6_v1.4#assistant ，下载指向../deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk；需要服务实际运行。原生细节与真机限制见../docs/STAGE6_NATIVE.md。旧Stage7远端附件未更新；以下为历史记录。
@@ -84,7 +88,7 @@ PDF样例../output/stage5_v1.0/demo-report-{zh,en}.pdf各5页；50条分页压�
 
 以下为历史记录；当前状态以上文为准。
 
-# 当前HTML · stage4_v1.0
+# 历史 HTML · stage4_v1.0
 
 本地演示：首页→开始刷牙→开始/暂停/结束→六步检测→结果→保存演示记录→档案查看。未保存草稿刷新丢失，已保存记录保留在当前浏览器origin。电脑/手机/并排预览使用index.html；设置PREVIEW_PORT=4215后运行node design_preview/serve.cjs。
 
