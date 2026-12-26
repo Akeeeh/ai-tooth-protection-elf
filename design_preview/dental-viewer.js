@@ -18,9 +18,8 @@
   controls.zoomToCursor=false;
   const ranked=teeth.filter(t=>Number.isFinite(t.coverage)).sort((a,b)=>b.coverage-a.coverage);
   if(!ranked.length)return;
-  const high=ranked.filter(t=>t.coverage>60).length;
-  // One high tooth gets just one companion. All other cases show up to three.
-  const selected=ranked.slice(0,high===1?2:3);
+  const selected=ranked.slice(0,3);
+  const high=selected.filter(t=>t.coverage>60).length;
   const entries=selected.map(t=>m.model.teeth.find(x=>x.fdi===t.fdi)).filter(Boolean);
   const legend=stage.parentElement.querySelector('.dental-legend');
   function addLegend(key,style){
@@ -68,14 +67,31 @@
    }
    if(!changed)return;
    const active=pins.find(p=>p.fdi===activeId&&p.visible);
+   const placed=[];
+   // Keep the top-ranked marker anchored when back teeth overlap in projection.
+   function position(x,y){
+    const clear=(a,b)=>placed.every(p=>Math.hypot(a-p.x,b-p.y)>=18);
+    if(!active&&!clear(x,y)){
+     for(let r=4;r<=24;r+=4){
+      for(let i=0;i<12;i++){
+       const angle=i*Math.PI/6;
+       const a=Math.round(x+r*Math.cos(angle)),b=Math.round(y+r*Math.sin(angle));
+       if(a>=9&&a<=w-9&&b>=9&&b<=h-9&&clear(a,b))return {x:a,y:b};
+      }
+     }
+    }
+    return {x,y};
+   }
    for(const pin of pins){
     const {button,x,y}=pin;
     // Leave the focused tooth accessible to the model's own ray picker.
     button.hidden=!pin.visible||!!(active&&pin!==active&&Math.hypot(x-active.x,y-active.y)<15);
     if(button.hidden)continue;
     button.classList.toggle('located',pin===active);
-    button.style.left=x+'px';
-    button.style.top=y+'px';
+    const pos=position(x,y);
+    placed.push(pos);
+    button.style.left=pos.x+'px';
+    button.style.top=pos.y+'px';
    }
   }
   let frameId;
