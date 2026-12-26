@@ -102,7 +102,8 @@ window.BrushOrb = (() => {
    const running=ticking&&elapsed<target;
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
-   const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
+   const recorded=simulated?snapshot?.recorded:counted!=null&&snapshot?.session_id===counted;
+   const docked=floating.canDock()&&snapshot?.idle_ms!=null&&(recorded||snapshot.idle_ms+delta>=dockAfter);
    const label=translate(simulated?(running?'orbSimActive':'orbSimIdle'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
@@ -125,7 +126,7 @@ window.BrushOrb = (() => {
     const {started,stopped}=event.data;
     if(!Number.isFinite(started)||(stopped!==null&&!Number.isFinite(stopped)))return;
     const now=Date.now();
-    snapshot={running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
+    snapshot={recorded:event.data.recorded===true,running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
               idle_ms:stopped===null?null:Math.max(0,now-stopped)};
     received=performance.now();
     floating.resetDock();
@@ -159,6 +160,7 @@ window.BrushOrb = (() => {
      onCalendar(calendar.days);
      counted=data.last_counted_id;
      day=today;
+     paint();
     }
    }catch{
     if(ticket===version&&!synced){offline=true;paint();}

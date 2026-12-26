@@ -760,7 +760,7 @@ function initBrushPreview(){
  note.textContent=tr('orbSimShared');
  const grace=2500,cycle=120000;
  let deadline=null;
- let pausedMs=0,timer=null;
+ let pausedMs=0,timer=null,recorded=false;
  let started=null,stopped=null,owner,selectedFrame=frames[0];
  function previewMember(){
   const frame=selectedFrame.offsetWidth?selectedFrame:frames.find(f=>f.offsetWidth);
@@ -774,7 +774,7 @@ function initBrushPreview(){
   toggle.textContent=tr(toggle.dataset.i18nKey);
  }
  function send(frame){
-  if(started!==null)frame.contentWindow.postMessage({type:'preview-brush',started:started+pausedMs,stopped},location.origin);
+  if(started!==null)frame.contentWindow.postMessage({type:'preview-brush',started:started+pausedMs,stopped,recorded},location.origin);
  }
  window.addEventListener('message',event=>{
   if(event.origin!==location.origin)return;
@@ -786,12 +786,14 @@ function initBrushPreview(){
  function save(member,start,end){
   const result=window.PreviewBrushLog.record(member,start,end);
   if(started===start){
+   recorded=result==='orbSimSaved'||result==='orbSimTemporary';
    note.dataset.i18nKey=result;
    note.textContent=tr(result);
   }
   if(result==='orbSimTemporary'){
    frames.forEach(f=>f.contentWindow.postMessage({type:'preview-log',memberId:member},location.origin));
   }
+  if(started===start&&recorded)frames.forEach(send);
   label();
  }
  function finish(){
@@ -826,6 +828,7 @@ function initBrushPreview(){
     pausedMs=0;
    }
    stopped=null;
+   recorded=false;
    deadline=setTimeout(complete,started+pausedMs+cycle-now);
    note.dataset.i18nKey='orbSimShared';
   }else{
