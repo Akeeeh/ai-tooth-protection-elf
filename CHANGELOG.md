@@ -2,6 +2,10 @@
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。
 
+# 2026-12-26 · Pages 悬浮球模拟开关
+
+仅 tools/build-pages.cjs 生成的静态预览带 brush-preview 标记。点击悬浮球模拟刷牙，再点停止，重新启动从零计时。拖动不切换，支持 Enter 和空格。模拟在当前预览窗口内运行，刷新或切换成员清零，不访问硬件服务、不计入日历。Python 服务和源码预览仍由硬件控制，断网不启用模拟。
+
 # 2026-12-26 · 恢复悬浮球原配色
 
 悬浮球恢复 8ad97d4 的冰蓝、薄荷绿和淡紫渐变，恢复减少动态效果设置，保留拖动与就近收边。

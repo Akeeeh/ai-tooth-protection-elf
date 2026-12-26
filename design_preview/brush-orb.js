@@ -1,8 +1,9 @@
-// Read-only hardware indicator. Navigation can replace the shell at any time.
+// The source preview is hardware-only. Pages injects its own build marker.
 window.BrushOrb = (() => {
+ const simulated=!!document.querySelector('meta[name="brush-preview"][content="simulate"]');
  const target = 120000, dockAfter = 60000;
  const wave = '<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q25 -4 50 7 T100 7 T150 7 T200 7 V120 H0Z"/></svg>';
- const markup = `<div class="brush-orb" role="timer" data-i18n-skip>
+ const markup = `<div class="brush-orb" ${simulated?'role="button" tabindex="0"':'role="timer"'} data-i18n-skip>
    <div class="orb-glass">
     <div class="orb-water">${wave}${wave}</div>
     <svg class="orb-tooth" viewBox="0 0 40 42" aria-hidden="true">
@@ -32,27 +33,45 @@ window.BrushOrb = (() => {
    if(orb&&position)place(orb,position.x,position.y);
   }
   window.addEventListener('resize',restore);
-  function bind(orb){
+  function bind(orb,toggle){
    drag=null;
    if(!orb)return;
    restore();
+   const moved=e=>Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6;
+   if(simulated){
+    orb.addEventListener('click',e=>{
+     // Assistive technologies may activate without pointer events.
+     if(e.detail===0)toggle();
+    });
+    orb.addEventListener('keydown',e=>{
+     if(e.key!=='Enter'&&e.key!==' ')return;
+     e.preventDefault();
+     if(!e.repeat)toggle();
+    });
+   }
    orb.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||drag)return;
+    if(drag){drag.moved=true;return;}
+    if(!e.isPrimary||e.button!==0)return;
     const rect=orb.getBoundingClientRect();
     const tucked=orb.classList.contains('docked');
-    drag={id:e.pointerId,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
     if(tucked)revealUntil=performance.now()+dockAfter;
     orb.setPointerCapture(e.pointerId);
     orb.classList.add('dragging');
     orb.classList.remove('docked');
    });
    orb.addEventListener('pointermove',e=>{
-    if(drag?.id===e.pointerId)place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
+    if(drag?.id!==e.pointerId)return;
+    if(!drag.moved&&!moved(e))return;
+    drag.moved=true;
+    place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
    });
    function finish(e){
     if(drag?.id!==e.pointerId)return;
+    const tap=simulated&&e.type==='pointerup'&&!drag.moved&&!moved(e);
     drag=null;
     orb.classList.remove('dragging');
+    if(tap)toggle();
    }
    for(const event of ['pointerup','pointercancel','lostpointercapture'])orb.addEventListener(event,finish);
   }
@@ -74,9 +93,10 @@ window.BrushOrb = (() => {
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
    const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
-   const label=translate(offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
+   const label=translate(simulated?(running?'orbSimStop':'orbSimStart'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
+   if(simulated)orb.setAttribute('aria-pressed',String(active));
    if(orb.classList.contains('running')!==active){
     orb.classList.toggle('running',active);
     onStatus();
@@ -89,8 +109,17 @@ window.BrushOrb = (() => {
    const accessible=label+' '+text;
    if(orb.getAttribute('aria-label')!==accessible)orb.setAttribute('aria-label',accessible);
   }
+  function toggleDemo(){
+   const now=performance.now();
+   snapshot=snapshot?.running
+    ? {running:false,elapsed_ms:now-received,idle_ms:0}
+    : {running:true,elapsed_ms:0,idle_ms:null};
+   received=now;
+   floating.resetDock();
+   paint();
+  }
   async function poll(){
-   if(document.hidden||pending||location.hostname.endsWith('.github.io'))return;
+   if(simulated||document.hidden||pending)return;
    const id=scope, ticket=version;
    pending=true;
    let synced=false;
@@ -118,7 +147,7 @@ window.BrushOrb = (() => {
    }finally{if(ticket===version)pending=false;}
   }
   function mount(){
-   floating.bind(document.querySelector(".brush-orb"));
+   floating.bind(document.querySelector(".brush-orb"),toggleDemo);
    if(scope!==member()){
     scope=member();
     version++;
@@ -129,11 +158,11 @@ window.BrushOrb = (() => {
    }
    paint();
   }
-  setInterval(poll,1000);
+  if(!simulated)setInterval(poll,1000);
   setInterval(()=>{if(!document.hidden&&snapshot&&(snapshot.running||snapshot.idle_ms!=null))paint();},250);
   document.addEventListener('visibilitychange',poll);
   window.addEventListener('online',poll);
   return mount;
  }
- return {markup,start};
+ return {markup,start,simulated};
 })();

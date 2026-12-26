@@ -82,7 +82,7 @@ const fixtures = members.flatMap(m => m.values.length ? [0,1,3,9,25,55].map((day
  return {id:`${m.id}-${i}`,memberId:m.id,dentition:m.dentition==='乳牙'?'primary':'permanent',date:date.toISOString().slice(0,10),time:i===0?'07:28':'21:10',values:m.values.map(v=>Math.min(100,Math.round(v*(1+i*.08)))),inventory:m.inventory,demo:true};
 }) : []);
 let storageWarning='';
-const liveReady=import(new URL('live-api.js?v=brush-orb',document.currentScript?.src || location.href).href)
+const liveReady=window.BrushOrb.simulated?Promise.resolve(null):import(new URL('live-api.js?v=brush-orb',document.currentScript?.src || location.href).href)
  .then(()=>window.LiveApi).catch(()=>null);
 let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='';
 async function refreshLiveData(){
@@ -126,7 +126,7 @@ queueMicrotask(()=>{void refreshLiveData();});
 function renderFrameBar(pill){
  const connected=frameStatus?.connected===true;
  const running=!!document.querySelector('.brush-orb.running');
- const text=running?tr('orbRunning'):I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
+ const text=window.BrushOrb.simulated?tr(running?'orbSimActive':'orbSimIdle'):running?tr('orbRunning'):I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
  if(pill.textContent!==text)pill.textContent=text;
  pill.classList.toggle('dot',connected||running);
  const meta=pill.parentElement;
@@ -137,6 +137,11 @@ function renderFrameBar(pill){
   bar.className='section-caption';
   bar.setAttribute('role','status');
   meta.after(bar);
+ }
+ if(window.BrushOrb.simulated){
+  const hint=tr(running?'orbSimStop':'orbSimStart');
+  if(bar.textContent!==hint)bar.textContent=hint;
+  return;
  }
  const id=frameStatus?.last_frame_id, level=frameStatus?.last_vibration_level;
  const ready=connected && id!=null && Number.isInteger(level) && level>=0 && level<=4;

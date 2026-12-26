@@ -6,6 +6,10 @@
 
 无需安装 Node.js 或下载源码。站点展示 HTML 原型。v1.27 起页面不再反复标注 Demo，连接、检测与助手仍使用本地模拟逻辑，具体版本以成功部署的提交为准。Flutter Web 与 Android 需独立验收。首次访问需要下载 3D 资源，浏览器需支持 WebGL / WebGL2。页面记录保存在当前浏览器中，不上传到服务器；更换浏览器或清理站点存储后不会同步恢复。
 
+## 模拟刷牙
+
+仅 tools/build-pages.cjs 生成的静态预览带 brush-preview 标记。点击悬浮球模拟刷牙，再点停止，重新启动从零计时。拖动不切换，支持 Enter 和空格。模拟在当前预览窗口内运行，刷新或切换成员清零，不访问硬件服务、不计入日历。Python 服务和源码预览仍由硬件控制，断网不启用模拟。 工作台电脑和手机可分别操作。普通 Node 源码预览不会注入该标记。
+
 ## 五卡首页验收版本
 
 2026-12-20 验收的是分支中的 HTML `stage6_v1.9`。本地运行 `node design_preview/serve.cjs`，打开 `/design_preview/index.html#home` 或 `/design_preview/index.html?app=1#home`。提交 PR 不会更新线上页面。后续部署时核对工作流提交、`preview-revision`、`home.css` 请求和重点护理区域的墨绿标题。
