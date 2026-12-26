@@ -22,5 +22,9 @@ int main(void) {
     brush_tick(&c, t + 132501u, 1, stop_mock);
     brush_start(&c, t + 135001u);
     assert(c.active == 0);
+    brush_tick(&c, t + 145000u, 1, stop_mock);
+    assert(c.active == 9999u);
+    brush_start(&c, t + 147501u);
+    assert(c.running && c.active == 0);
     return 0;
 }

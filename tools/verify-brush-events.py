@@ -33,6 +33,23 @@ def verify():
             assert read("state")["session_id"] is None
             now = datetime(2026, 12, 26, 8, tzinfo=timezone.utc)
             store._brush_now = lambda: now
+            # Two segments total 9.999 s. A short pause resumes, a full pause resets.
+            for gap in (2500, 2501):
+                event("start")
+                event("end", duration_ms=6000)
+                now += timedelta(milliseconds=2499)
+                resumed = event("start")
+                assert resumed["remaining_ms"] == 114000
+                event("end", duration_ms=3999)
+                assert read("state")["elapsed_ms"] == 9999
+                now += timedelta(milliseconds=gap)
+                fresh = event("start")
+                assert fresh["session_id"] != resumed["session_id"]
+                assert fresh["remaining_ms"] == 120000
+                assert read("state")["elapsed_ms"] == 0
+                assert not read("calendar")["days"]
+                event("end", duration_ms=0)
+                now += timedelta(milliseconds=2500)
             for seconds in (0, 29, 30, 120, 121):
                 sid = event("start")["session_id"]
                 assert event("start")["session_id"] == sid
