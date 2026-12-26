@@ -16,17 +16,22 @@
   const v=m.viewer,controls=v.controls,center=controls.target.clone();
   controls.enablePan=false;
   controls.zoomToCursor=false;
-  const peak=Math.max(0,...teeth.map(t=>t.coverage??0));
-  const ids=new Set(teeth.filter(({coverage:v})=>peak>60?v>60:peak>0&&v===peak).map(t=>t.fdi));
-  if(!ids.size)return;
+  const ranked=teeth.filter(t=>Number.isFinite(t.coverage)).sort((a,b)=>b.coverage-a.coverage);
+  if(!ranked.length)return;
+  const high=ranked.filter(t=>t.coverage>60).length;
+  // One high tooth gets just one companion. All other cases show up to three.
+  const selected=ranked.slice(0,high===1?2:3);
+  const entries=selected.map(t=>m.model.teeth.find(x=>x.fdi===t.fdi)).filter(Boolean);
   const legend=stage.parentElement.querySelector('.dental-legend');
-  if(legend){
+  function addLegend(key,style){
+   if(!legend)return;
    const label=document.createElement('span');
-   label.className='focus-legend';
-   label.textContent=window.Stage6I18n.t(peak>60?'pinAbove':'pinPeak');
+   label.className='focus-legend '+style;
+   label.textContent=window.Stage6I18n.t(key);
    legend.appendChild(label);
   }
-  const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
+  if(high)addLegend('pinAbove','');
+  if(high<selected.length)addLegend('pinBelow','pin-light');
   const viewport=stage.querySelector('.dental-viewport');
   const layer=document.createElement('div');
   layer.className='tooth-pins';
@@ -39,6 +44,7 @@
    button.type='button';
    button.hidden=true;
    button.className='tooth-pin';
+   button.classList.toggle('pin-light',selected.find(t=>t.fdi===fdi).coverage<=60);
    button.dataset.locate=fdi;
    button.setAttribute('aria-label',window.Stage6I18n.t('pinTooth',{id:fdi}));
    button.addEventListener('click',()=>focus(fdi));

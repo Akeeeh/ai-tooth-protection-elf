@@ -72,7 +72,7 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 | 用户叫法与路由 | UI 与事件 | 数据、样式与验证 |
 | --- | --- | --- |
 | 牙齿 3D 卡片 #health | app.js 的 health → dental3D，dental-viewer.js 处理截图、复位与查看 | dental-controls.css、assets/web/dental/care-bridge.js。等待 ready，切换成员后检查截图隔离。#record 和 #result 仍为完整工具栏。 |
-| 牙位定位图标与点击转向 #health | dental-viewer.js 的 healthFocus 在 project 中投影蓝点，data-locate 按钮只执行 focus。定位、旋转和缩放共用初始全口中心，不允许平移。模型选牙经 selected 进入 app.js 的 toothDetail | dental-controls.css 的 .tooth-pin、stage6-messages.js 图例。点蓝点只转向，点空心圈里的牙面才打开详情。检查左右后牙、复位、切换牙列和无记录。 |
+| 牙位定位图标与点击转向 #health | dental-viewer.js 的 healthFocus 从 app.js 的 dentalSnapshot 读取百分比。网页健康页的 3D 牙模最多显示三个定位点。按覆盖率降序取已观测牙位，同值沿用牙列顺序。超过 60% 的牙位至少 3 颗时取前三，1 或 2 颗时全部显示并补 1 颗最高的 ≤60% 牙位，无超标时取前三。缺少候选时不补位，null 排除，0 有效。≤60% 使用浅蓝光点（不透明度 58%），同步中英文图例。project 投影蓝点，data-locate 按钮只执行 focus。定位、旋转和缩放共用初始全口中心，不允许平移。模型选牙经 selected 进入 app.js 的 toothDetail | dental-controls.css 的 .tooth-pin、stage6-messages.js 图例。点蓝点只转向，点空心圈里的牙面才打开详情。检查左右后牙、复位、切换牙列和无记录。 |
 | 牙位详情弹窗 | app.js 的 toothDetail → modal | dental-controls.css 的 .tooth-dialog 与 .tooth-detail-body。短屏滚动时检查关闭按钮、键盘焦点。 |
 | 护理摘要、重点护理区域 #health | healthSummary → data-tooth → toothDetail | modelInventory、modelValue、summary 与 stage6-messages.js。复用 health-stats 和 flow-actions。检查 0%、未观测、60% 及超过 60% 的牙位。 |
 | 口腔助手卡 #health → #assistant | health → healthEntries → HealthHistory.cards；整卡按钮 data-route="assistant" | health-history.js/.css、现有 assistant-view.js 和 assistant-service.js。进入本地 Mock 对话；切换成员核对当前对话及数据。 |

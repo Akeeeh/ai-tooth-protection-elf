@@ -98,7 +98,7 @@
 
     pinTooth:['转向牙位 {id}','Turn to tooth {id}'],
     pinAbove:['定位 / 超过 60%','Markers / Above 60%'],
-    pinPeak:['定位 / 本次最高','Markers / Highest recorded'],
+    pinBelow:['定位 / ≤ 60%','Markers / ≤ 60%'],
     careRating:['健康评级','Overall rating'],
     careExcellent:['优秀','Excellent'],
     careGood:['良好','Good'],

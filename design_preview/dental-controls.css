@@ -54,6 +54,16 @@
   pointer-events: auto;
   touch-action: manipulation;
 }
+.dental-legend .focus-legend.pin-light::before,
+.tooth-pins .tooth-pin.pin-light {
+  background: radial-gradient(circle, #fff 18%, #60baff 30%, #409eef 100%);
+  opacity: .58;
+  box-shadow: 0 0 0 2px #63bcff38, 0 0 5px #409eef55;
+}
+.tooth-pins .tooth-pin.pin-light.located {
+  background: transparent;
+  border-color: #409eef;
+}
 .tooth-pins .tooth-pin:is(:hover,:focus-visible) {
   box-shadow: 0 0 0 2px #167aff60, 0 0 7px #127dff99;
 }
