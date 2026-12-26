@@ -279,6 +279,7 @@ PDF 健康报告预览|PDF report preview
 已使用 32 天|32 days used
 剩余 58 天|58 days remaining
 首次加载约 77 MB|First model load: about 50 MB
+牙刷三维模型，左右滑动或拖动旋转|3D toothbrush: swipe or drag left or right to rotate
 牙刷三维模型，拖动旋转，滚轮或双指缩放，双击或双点复位，方向键旋转、加减号缩放、Home复位|3D toothbrush: drag or arrow keys to rotate; wheel, pinch or +/- to zoom; double-tap or Home to reset
 牙刷 3D 模型暂时无法显示|The toothbrush 3D model is unavailable
 请检查浏览器图形支持后重试。|Check browser graphics support and retry.

@@ -58,7 +58,7 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 
 | 导图名称 | 卡片与代码 | 事件、数据与验收 |
 | --- | --- | --- |
-| 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 旋转和复位模型，核对 `state.connected`、86% 演示电量。卡内 `brush-start` 和 `scan-start` 分别进入刷牙和检测。 |
+| 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。核对 `state.connected`、86% 演示电量。卡内 `brush-start` 和 `scan-start` 分别进入刷牙和检测。 |
 | 今日刷牙卡片（今日刷牙打卡） | `.brush-today`、`.brush-ring` | 切换成员核对 `m.done`、每日两次目标和早晚标记，仍使用演示模板。 |
 | 今日刷牙卡片 → 刷牙日历 | `.calendar-link` → `#calendar` → `calendar()` → `BrushCalendar.render()` | stage6_v1.22 整合本地 v1.12。见 `brush-calendar.js`、`brush-calendar.css` 和 `stage6-messages.js`。用 `data-calendar` 切换周月、日期和返回，核对成员 weekly、今日 done、上周样例、模拟时刻与无记录状态。 |
 | 当前模式卡片（当前刷牙模式） | `.brush-mode` | 点击标题打开 `mode-picker`，选择后核对 `state.brushMode`。 |
