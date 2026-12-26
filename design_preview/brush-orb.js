@@ -3,7 +3,7 @@ window.BrushOrb = (() => {
  const simulated=!!document.querySelector('meta[name="brush-preview"][content="simulate"]');
  const target = 120000, dockAfter = 60000;
  const wave = '<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q25 -4 50 7 T100 7 T150 7 T200 7 V120 H0Z"/></svg>';
- const markup = `<div class="brush-orb" ${simulated?'role="button" tabindex="0"':'role="timer"'} data-i18n-skip>
+ const markup = `<div class="brush-orb" role="timer" data-i18n-skip>
    <div class="orb-glass">
     <div class="orb-water">${wave}${wave}</div>
     <svg class="orb-tooth" viewBox="0 0 40 42" aria-hidden="true">
@@ -15,12 +15,13 @@ window.BrushOrb = (() => {
  // Keep the resting position separate from the slide-to-edge animation.
  function placement(){
   let position, drag, revealUntil=0;
-  function place(orb,x,y){
+  function place(orb,x,y,snap=false){
    const size=orb.offsetWidth;
    const top=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+8;
    const nav=document.querySelector('.bottom-nav')?.getBoundingClientRect();
    const bottom=(nav?.height?nav.top:innerHeight)-size-8;
-   const left=Math.max(8,Math.min(x,innerWidth-size-8));
+   const right=innerWidth-size-12;
+   const left=snap?(x+size/2<innerWidth/2?12:right):Math.max(8,Math.min(x,innerWidth-size-8));
    const upper=Math.max(8,Math.min(top,bottom));
    const above=Math.max(upper,Math.min(y,bottom));
    position={x:left,y:above};
@@ -30,25 +31,14 @@ window.BrushOrb = (() => {
   }
   function restore(){
    const orb=document.querySelector('.brush-orb');
-   if(orb&&position)place(orb,position.x,position.y);
+   if(orb&&position)place(orb,position.x,position.y,true);
   }
   window.addEventListener('resize',restore);
-  function bind(orb,toggle){
+  function bind(orb){
    drag=null;
    if(!orb)return;
    restore();
    const moved=e=>Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6;
-   if(simulated){
-    orb.addEventListener('click',e=>{
-     // Assistive technologies may activate without pointer events.
-     if(e.detail===0)toggle();
-    });
-    orb.addEventListener('keydown',e=>{
-     if(e.key!=='Enter'&&e.key!==' ')return;
-     e.preventDefault();
-     if(!e.repeat)toggle();
-    });
-   }
    orb.addEventListener('pointerdown',e=>{
     if(drag){drag.moved=true;return;}
     if(!e.isPrimary||e.button!==0)return;
@@ -68,10 +58,10 @@ window.BrushOrb = (() => {
    });
    function finish(e){
     if(drag?.id!==e.pointerId)return;
-    const tap=simulated&&e.type==='pointerup'&&!drag.moved&&!moved(e);
+    const snap=drag.moved&&position;
     drag=null;
     orb.classList.remove('dragging');
-    if(tap)toggle();
+    if(snap)place(orb,position.x,position.y,true);
    }
    for(const event of ['pointerup','pointercancel','lostpointercapture'])orb.addEventListener(event,finish);
   }
@@ -93,10 +83,9 @@ window.BrushOrb = (() => {
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
    const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
-   const label=translate(simulated?(running?'orbSimStop':'orbSimStart'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
+   const label=translate(simulated?(running?'orbSimActive':'orbSimIdle'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
-   if(simulated)orb.setAttribute('aria-pressed',String(active));
    if(orb.classList.contains('running')!==active){
     orb.classList.toggle('running',active);
     onStatus();
@@ -109,14 +98,20 @@ window.BrushOrb = (() => {
    const accessible=label+' '+text;
    if(orb.getAttribute('aria-label')!==accessible)orb.setAttribute('aria-label',accessible);
   }
-  function toggleDemo(){
-   const now=performance.now();
-   snapshot=snapshot?.running
-    ? {running:false,elapsed_ms:now-received,idle_ms:0}
-    : {running:true,elapsed_ms:0,idle_ms:null};
-   received=now;
-   floating.resetDock();
-   paint();
+  // Only the Pages workbench owns the clock. Both frames receive the same timestamps.
+  if(simulated&&window!==parent){
+   window.addEventListener('message',event=>{
+    if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='preview-brush')return;
+    const {started,stopped}=event.data;
+    if(!Number.isFinite(started)||(stopped!==null&&!Number.isFinite(stopped)))return;
+    const now=Date.now();
+    snapshot={running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
+              idle_ms:stopped===null?null:Math.max(0,now-stopped)};
+    received=performance.now();
+    floating.resetDock();
+    paint();
+   });
+   parent.postMessage({type:'preview-brush-ready'},location.origin);
   }
   async function poll(){
    if(simulated||document.hidden||pending)return;
@@ -147,8 +142,8 @@ window.BrushOrb = (() => {
    }finally{if(ticket===version)pending=false;}
   }
   function mount(){
-   floating.bind(document.querySelector(".brush-orb"),toggleDemo);
-   if(scope!==member()){
+   floating.bind(document.querySelector(".brush-orb"));
+   if(!simulated&&scope!==member()){
     scope=member();
     version++;
     pending=false;

@@ -139,7 +139,7 @@ function renderFrameBar(pill){
   meta.after(bar);
  }
  if(window.BrushOrb.simulated){
-  const hint=tr(running?'orbSimStop':'orbSimStart');
+  const hint=tr('orbSimHint');
   if(bar.textContent!==hint)bar.textContent=hint;
   return;
  }
@@ -706,10 +706,44 @@ window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(sca
 window.PreviewMotion?.bindSwipe(()=>state.route,go,primaryNav.map(([id])=>id));
 render();
 
+function initBrushPreview(){
+ const frames=$$('.preview-grid iframe');
+ const toggle=document.createElement('button');
+ toggle.type='button';
+ toggle.className='btn primary brush-demo-toggle';
+ toggle.id='brush-demo-toggle';
+ $('.toolbar .control-label').before(toggle);
+ const note=$('.bench-note span');
+ note.dataset.i18nKey='orbSimShared';
+ note.textContent=tr('orbSimShared');
+ let started=null,stopped=null;
+ function label(){
+  const running=started!==null&&stopped===null;
+  toggle.setAttribute('aria-pressed',String(running));
+  toggle.dataset.i18nKey=running?'orbSimStop':'orbSimStart';
+  toggle.textContent=tr(toggle.dataset.i18nKey);
+ }
+ function send(frame){
+  if(started!==null)frame.contentWindow.postMessage({type:'preview-brush',started,stopped},location.origin);
+ }
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.data?.type!=='preview-brush-ready')return;
+  const frame=frames.find(f=>f.contentWindow===event.source);
+  if(frame)send(frame);
+ });
+ toggle.addEventListener('click',()=>{
+  if(started===null||stopped!==null){started=Date.now();stopped=null;}
+  else stopped=Date.now();
+  label();
+  frames.forEach(send);
+ });
+ label();
+}
 function initWorkbench(){
  const initialRoute='home';
  document.body.className='workbench';document.body.innerHTML=`<header class="toolbar">${brand()}<nav class="segmented" aria-label="预览尺寸"><button data-view="desktop" aria-pressed="false">电脑预览</button><button data-view="mobile" aria-pressed="false">手机预览</button><button data-view="both" aria-pressed="true">并排展示</button></nav><label class="control-label" for="page-picker">页面<select id="page-picker">${Object.entries(pages).filter(([id])=>id!=='language').map(([id,name])=>`<option value="${id}" ${id===initialRoute?'selected':''}>${name}</option>`).join('')}</select></label></header><div class="bench-note"><span>各预览状态独立 · 可在视图内滚动</span><a href="desktop.html" target="_blank" rel="noopener">独立电脑预览 ↗</a><a href="mobile.html" target="_blank" rel="noopener">独立手机预览 ↗</a><a data-i18n-key="oldApk" class="apk-download" href="../deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk" download="AI-Tooth-Elf-stage6_v2.0-release.apk">${esc(tr('oldApk'))}</a></div><main class="preview-grid" data-mode="both"><section class="preview-panel desktop-panel"><div class="preview-label"><strong>电脑网页 · 1440 × 900</strong><button class="scale-btn" id="fit-toggle" aria-pressed="true">适合窗口 · 点击切换 1:1</button></div><div class="frame-wrap desktop-wrap"><iframe class="desktop-frame" title="1440 × 900 电脑预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section><section class="preview-panel mobile-panel"><div class="preview-label"><strong>手机 App · <span id="mobile-size">390</span> × <span id="mobile-height">844</span></strong><label class="control-label"><span class="visually-hidden">手机宽度</span><select id="width-picker"><option>360</option><option selected>390</option><option>430</option></select></label><label class="control-label"><span class="visually-hidden">手机高度</span><select id="height-picker"><option>740</option><option selected>844</option><option>932</option></select></label><button id="rotate-phone" class="phone-orientation" aria-pressed="false" aria-label="切换手机横屏预览">横屏</button></div><div class="frame-wrap"><iframe class="mobile-frame" title="手机预览" src="index.html?app=1&rev=${encodeURIComponent(previewRevision)}#${initialRoute}"></iframe></div></section></main><details class="workbench-map"><summary>展开完整页面目录 · 19 个页面 + 牙位详情弹层 + 统一菌斑显示</summary><div class="map-links">${Object.entries(pages).filter(([id])=>id!=='language').map(([r,n])=>`<button data-bench-route="${r}">${n}</button>`).join('')}<button data-bench-route="health">牙位详情：进入健康页后点任意牙齿</button></div></details>`;
  I.apply();
+ if(window.BrushOrb.simulated)initBrushPreview();
  window.addEventListener('storage',e=>{
   if(e.key===languageKey && ['zh','en'].includes(e.newValue) && I.language!==e.newValue){
    I.setLanguage(e.newValue);I.apply();

@@ -59,7 +59,7 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 | 导图名称 | 卡片与代码 | 事件、数据与验收 |
 | --- | --- | --- |
 | 牙刷模型主卡片（牙刷立体卡片） | `.brush-main`、`model()`、`model-viewer.js` | 首页 app.js 的 model(true) 启用 data-swipe-only。model-viewer.js 仅响应单指横滑或鼠标左右拖动，纵向滑动留给页面，忽略多指操作，固定模型缩放，不再响应双击复位或键盘操作。设备详情沿用 model() 原交互。核对 `state.connected`、86% 演示电量。启停由硬件上报，网页不发送启停命令，不再提供刷牙和检测启动按钮。 |
-| 线上预览模拟刷牙 | tools/build-pages.cjs、brush-orb.js 的 toggleDemo、app.js 的 renderFrameBar | 仅 tools/build-pages.cjs 生成的静态预览带 brush-preview 标记。点击悬浮球模拟刷牙，再点停止，重新启动从零计时。拖动不切换，支持 Enter 和空格。模拟在当前预览窗口内运行，刷新或切换成员清零，不访问硬件服务、不计入日历。Python 服务和源码预览仍由硬件控制，断网不启用模拟。 |
+| 线上预览模拟刷牙 | tools/build-pages.cjs、app.js 的 initBrushPreview、brush-orb.js 的 preview-brush 消息 | Pages 工作台顶部的“模拟刷牙”按钮统一控制电脑和手机预览，再点“停止模拟”结束。两端共用起止时间，子页面重载可恢复，刷新整个工作台重置。悬浮球不控制启停，拖动松手自动贴近左右边，停止满 60 秒后缩至侧边。模拟不访问硬件服务或写入日历，硬件版只读。 |
 | 硬件启停与悬浮球 | `brush-orb.js/.css`、`app.js` 的 mountBrush、`live-api.js` | 浏览器按成员和设备每秒读取 brush/state，使用服务返回的时长和 performance.now()。不切页。水位 120 秒封顶，重启展开。placement() 处理指针捕获和窗口边界。悬浮球使用冰蓝、薄荷绿和淡紫渐变，支持鼠标或单指拖动。切页保留位置，刷新复位。停振 60 秒后就近收至左侧或右侧，留 12px 可点开。普通拖动不延迟收边。last_counted_id 或日期改变后重读日历。详见 [API 契约](API_CONTRACT.md)。 |
 | 今日刷牙卡片（今日刷牙打卡） | `.brush-today`、`.brush-ring` | todayCard() 读取 calendarState.realLog。按有效会话数显示，进度最多 100%，早晚标记按实际 slots。 |
 | 今日刷牙卡片 → 刷牙日历 | `.calendar-link` → `#calendar` → `calendar()` → `BrushCalendar.render()` | stage6_v1.22 整合本地 v1.12。见 `brush-calendar.js`、`brush-calendar.css` 和 `stage6-messages.js`。用 `data-calendar` 切换周月、日期和返回，核对成员、设备、同一时段多次、空记录和断网。无数据源时不填演示次数。 |

@@ -1,10 +1,19 @@
 .brush-orb {
  position:fixed; z-index:18; right:max(22px,env(safe-area-inset-right)); bottom:36px;
  width:88px; aspect-ratio:1; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; border-radius:50%;
- transition:transform .65s cubic-bezier(.22,.8,.32,1),opacity .5s;
+ transition:left .32s cubic-bezier(.22,.8,.32,1),transform .65s cubic-bezier(.22,.8,.32,1),opacity .5s;
  filter:drop-shadow(0 6px 12px #29459535);
 }
-.brush-orb[role="button"]:focus-visible { outline:2px solid var(--deep); outline-offset:6px; }
+.toolbar .brush-demo-toggle {
+ display:inline-flex; align-items:center; justify-content:center; gap:9px;
+ min-height:44px; padding:10px 18px; border-radius:24px; white-space:nowrap;
+}
+.toolbar .brush-demo-toggle::before {
+ content:""; width:0; height:0; border:6px solid transparent; border-left:10px solid currentColor; border-right:0;
+}
+.toolbar .brush-demo-toggle[aria-pressed="true"]::before {
+ width:11px; height:11px; border:0; border-radius:2px; background:currentColor;
+}
 .brush-orb.dragging { cursor:grabbing; transition:none; }
 .brush-orb > * { pointer-events:none; }
 .brush-orb::before,.brush-orb::after {
