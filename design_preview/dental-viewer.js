@@ -16,17 +16,21 @@
   const v=m.viewer,controls=v.controls,center=controls.target.clone();
   controls.enablePan=false;
   controls.zoomToCursor=false;
-  const peak=Math.max(0,...teeth.map(t=>t.coverage??0));
-  const ids=new Set(teeth.filter(({coverage:v})=>peak>60?v>60:peak>0&&v===peak).map(t=>t.fdi));
-  if(!ids.size)return;
+  const ranked=teeth.filter(t=>Number.isFinite(t.coverage)).sort((a,b)=>b.coverage-a.coverage);
+  if(!ranked.length)return;
+  const selected=ranked.slice(0,3);
+  const high=selected.filter(t=>t.coverage>60).length;
+  const entries=selected.map(t=>m.model.teeth.find(x=>x.fdi===t.fdi)).filter(Boolean);
   const legend=stage.parentElement.querySelector('.dental-legend');
-  if(legend){
+  function addLegend(key,style){
+   if(!legend)return;
    const label=document.createElement('span');
-   label.className='focus-legend';
-   label.textContent=window.Stage6I18n.t(peak>60?'pinAbove':'pinPeak');
+   label.className='focus-legend '+style;
+   label.textContent=window.Stage6I18n.t(key);
    legend.appendChild(label);
   }
-  const entries=m.model.teeth.filter(t=>ids.has(t.fdi));
+  if(high)addLegend('pinAbove','');
+  if(high<selected.length)addLegend('pinBelow','pin-light');
   const viewport=stage.querySelector('.dental-viewport');
   const layer=document.createElement('div');
   layer.className='tooth-pins';
@@ -39,6 +43,7 @@
    button.type='button';
    button.hidden=true;
    button.className='tooth-pin';
+   button.classList.toggle('pin-light',selected.find(t=>t.fdi===fdi).coverage<=60);
    button.dataset.locate=fdi;
    button.setAttribute('aria-label',window.Stage6I18n.t('pinTooth',{id:fdi}));
    button.addEventListener('click',()=>focus(fdi));
@@ -62,14 +67,31 @@
    }
    if(!changed)return;
    const active=pins.find(p=>p.fdi===activeId&&p.visible);
+   const placed=[];
+   // Keep the top-ranked marker anchored when back teeth overlap in projection.
+   function position(x,y){
+    const clear=(a,b)=>placed.every(p=>Math.hypot(a-p.x,b-p.y)>=18);
+    if(!active&&!clear(x,y)){
+     for(let r=4;r<=24;r+=4){
+      for(let i=0;i<12;i++){
+       const angle=i*Math.PI/6;
+       const a=Math.round(x+r*Math.cos(angle)),b=Math.round(y+r*Math.sin(angle));
+       if(a>=9&&a<=w-9&&b>=9&&b<=h-9&&clear(a,b))return {x:a,y:b};
+      }
+     }
+    }
+    return {x,y};
+   }
    for(const pin of pins){
     const {button,x,y}=pin;
     // Leave the focused tooth accessible to the model's own ray picker.
     button.hidden=!pin.visible||!!(active&&pin!==active&&Math.hypot(x-active.x,y-active.y)<15);
     if(button.hidden)continue;
     button.classList.toggle('located',pin===active);
-    button.style.left=x+'px';
-    button.style.top=y+'px';
+    const pos=position(x,y);
+    placed.push(pos);
+    button.style.left=pos.x+'px';
+    button.style.top=pos.y+'px';
    }
   }
   let frameId;
