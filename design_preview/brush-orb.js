@@ -11,7 +11,59 @@ window.BrushOrb = (() => {
     <span>00:00</span>
    </div>
   </div>`;
+ // Keep the resting position separate from the slide-to-edge animation.
+ function placement(){
+  let position, drag, revealUntil=0;
+  function place(orb,x,y){
+   const size=orb.offsetWidth;
+   const top=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+8;
+   const nav=document.querySelector('.bottom-nav')?.getBoundingClientRect();
+   const bottom=(nav?.height?nav.top:innerHeight)-size-8;
+   const left=Math.max(8,Math.min(x,innerWidth-size-8));
+   const upper=Math.max(8,Math.min(top,bottom));
+   const above=Math.max(upper,Math.min(y,bottom));
+   position={x:left,y:above};
+   Object.assign(orb.style,{left:left+'px',top:above+'px',right:'auto',bottom:'auto'});
+   const dockX=left+size/2<innerWidth/2?12-size:innerWidth-12;
+   orb.style.setProperty('--dock-offset',(dockX-left)+'px');
+  }
+  function restore(){
+   const orb=document.querySelector('.brush-orb');
+   if(orb&&position)place(orb,position.x,position.y);
+  }
+  window.addEventListener('resize',restore);
+  function bind(orb){
+   drag=null;
+   if(!orb)return;
+   restore();
+   orb.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||drag)return;
+    const rect=orb.getBoundingClientRect();
+    const tucked=orb.classList.contains('docked');
+    drag={id:e.pointerId,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
+    if(tucked)revealUntil=performance.now()+dockAfter;
+    orb.setPointerCapture(e.pointerId);
+    orb.classList.add('dragging');
+    orb.classList.remove('docked');
+   });
+   orb.addEventListener('pointermove',e=>{
+    if(drag?.id===e.pointerId)place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
+   });
+   function finish(e){
+    if(drag?.id!==e.pointerId)return;
+    drag=null;
+    orb.classList.remove('dragging');
+   }
+   for(const event of ['pointerup','pointercancel','lostpointercapture'])orb.addEventListener(event,finish);
+  }
+  return {
+   bind,
+   canDock:()=>!drag&&performance.now()>=revealUntil,
+   resetDock:()=>{revealUntil=0;}
+  };
+ }
  function start(apiReady, member, onCalendar, translate, onStatus){
+  const floating=placement();
   let scope, version=0, snapshot, received, counted, day, pending=false, offline=false;
   function paint(){
    const orb=document.querySelector('.brush-orb');
@@ -21,7 +73,7 @@ window.BrushOrb = (() => {
    const elapsed=(snapshot?.elapsed_ms||0)+(running&&!offline?delta:0);
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
-   const docked=snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
+   const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
    const label=translate(offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
@@ -47,6 +99,7 @@ window.BrushOrb = (() => {
     const data=await api.brushState(id);
     if(ticket!==version||data.member_id!==id)return;
     synced=true;
+    if(snapshot?.session_id!==data.session_id)floating.resetDock();
     snapshot=data;
     received=performance.now();
     offline=false;
@@ -65,6 +118,7 @@ window.BrushOrb = (() => {
    }finally{if(ticket===version)pending=false;}
   }
   function mount(){
+   floating.bind(document.querySelector(".brush-orb"));
    if(scope!==member()){
     scope=member();
     version++;

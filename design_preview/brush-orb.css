@@ -1,41 +1,43 @@
 .brush-orb {
  position:fixed; z-index:18; right:max(22px,env(safe-area-inset-right)); bottom:36px;
- width:88px; aspect-ratio:1; pointer-events:none; border-radius:50%;
+ width:88px; aspect-ratio:1; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; border-radius:50%;
  transition:transform .65s cubic-bezier(.22,.8,.32,1),opacity .5s;
- filter:drop-shadow(0 6px 12px #29459535);
+ filter:drop-shadow(0 6px 12px #076e8038);
 }
+.brush-orb.dragging { cursor:grabbing; transition:none; }
+.brush-orb > * { pointer-events:none; }
 .brush-orb::before,.brush-orb::after {
- content:""; position:absolute; inset:-4px; border:1px solid #82bcffa8;
+ content:""; position:absolute; inset:-4px; border:1px solid #43cfa998;
  border-radius:47% 53% 56% 44% / 55% 49% 51% 45%;
- box-shadow:0 0 7px #96cdff52,inset 0 0 6px #bbb1ff66;
+ box-shadow:0 0 7px #67dcbc66,inset 0 0 6px #52b7fb66;
 }
-.brush-orb::after { transform:rotate(68deg); border-color:#a69cff88; }
+.brush-orb::after { transform:rotate(68deg); border-color:#359fea96; }
 .orb-glass {
  position:absolute; inset:0; isolation:isolate; border-radius:50%; overflow:hidden;
  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3px;
  border:1px solid #ffffffed;
- background:radial-gradient(ellipse at 78% 24%,#bcf7ef 0,transparent 44%),
- radial-gradient(ellipse at 70% 78%,#bdb2ff 0,transparent 56%),
- linear-gradient(135deg,#c8efff,#78b9ff 63%,#948aff);
+ background:radial-gradient(ellipse at 78% 24%,#91f6bb 0,transparent 44%),
+ radial-gradient(ellipse at 70% 78%,#5eb5fa 0,transparent 56%),
+ linear-gradient(135deg,#baf8e5,#37cbb0 63%,#268dec);
 }
 .orb-glass::after {
  content:""; position:absolute; inset:0; border-radius:50%;
  box-shadow:inset 0 0 6px 3px #ffffffeb,inset 1px 3px 14px 4px #ffffff94;
 }
-.orb-tooth { width:39%; height:41%; fill:white; stroke:white; stroke-width:3.2; stroke-linejoin:round; filter:drop-shadow(0 2px 3px #34479752); }
+.orb-tooth { width:39%; height:41%; fill:white; stroke:white; stroke-width:3.2; stroke-linejoin:round; filter:drop-shadow(0 2px 3px #09628d73); }
 .brush-orb.running .orb-tooth { fill:none; }
 .brush-orb .orb-glass span {
- color:#17355d; font-size:var(--fs-note); font-weight:var(--fw-bold); line-height:var(--lh-control);
+ color:#063456; font-size:var(--fs-note); font-weight:var(--fw-bold); line-height:var(--lh-control);
  font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #fff9;
 }
 .orb-water { position:absolute; inset:0; z-index:-1; transform:translateY(calc(100% - var(--water,0%))); transition:transform .45s linear; }
-.orb-water svg { position:absolute; top:-6%; left:0; width:200%; height:120%; fill:#24daca; opacity:.65; }
-.orb-water svg+svg { fill:#569afa; opacity:.58; transform:translateX(-30%); }
+.orb-water svg { position:absolute; top:-6%; left:0; width:200%; height:120%; fill:#16da91; opacity:.65; }
+.orb-water svg+svg { fill:#238dee; opacity:.58; transform:translateX(-30%); }
 .running .orb-water svg { animation:orb-flow 3s linear infinite; }
 .running .orb-water svg+svg { animation:orb-flow 4.4s linear infinite reverse; }
 .running::before { animation:orb-halo 7s linear infinite; }
 .running::after { animation:orb-halo 5s linear infinite reverse; }
-.brush-orb.docked { transform:translateX(calc(100% + max(22px,env(safe-area-inset-right)) - 12px)); opacity:.6; }
+.brush-orb.docked { transform:translateX(var(--dock-offset,calc(100% + max(22px,env(safe-area-inset-right)) - 12px))); opacity:.6; }
 @keyframes orb-flow { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @keyframes orb-halo { to { transform:rotate(360deg); } }
 @media(max-width:800px){
@@ -43,6 +45,8 @@
  body:has(.brush-main) .brush-orb { bottom:auto; top:clamp(172px,29dvh,254px); }
 }
 @media(prefers-reduced-motion:reduce){
- .brush-orb,.brush-orb *,.brush-orb::before,.brush-orb::after { animation:none!important; transition:none!important; }
+ .brush-orb,.brush-orb *,.brush-orb.dragging { cursor:grabbing; transition:none; }
+.brush-orb > * { pointer-events:none; }
+.brush-orb::before,.brush-orb::after { animation:none!important; transition:none!important; }
 }
 @media print { .brush-orb { display:none; } }
