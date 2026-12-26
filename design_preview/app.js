@@ -353,7 +353,9 @@ function setLanguage(lang,feedback=true){const saved=I.setLanguage(lang);state.l
 const percent = v => v===null ? '—' : `${v}%`;
 function validRoute(r){ return Object.hasOwn(pages,r)?r:'home'; }
 function filteredRecords(id,days){const end=new Date(),start=new Date(end.getFullYear(),end.getMonth(),end.getDate()-days+1);return visibleRecords().filter(r=>r.memberId===id&&recordTime(r)>=+start&&recordTime(r)<=+end).sort((a,b)=>recordTime(b)-recordTime(a));}
-function model(){ return `<div class="model-stage"><canvas class="model-canvas" aria-label="牙刷三维模型，拖动旋转，滚轮或双指缩放，双击或双点复位，方向键旋转、加减号缩放、Home复位" tabindex="0"></canvas><div class="model-status" role="status">正在加载牙刷模型…<br><small>首次加载约 77 MB</small></div></div>`; }
+function model(swipeOnly=false){
+ const label=swipeOnly?'牙刷三维模型，左右滑动或拖动旋转':'牙刷三维模型，拖动旋转，滚轮或双指缩放，双击或双点复位，方向键旋转、加减号缩放、Home复位';
+ return `<div class="model-stage"${swipeOnly?' data-swipe-only':''}><canvas class="model-canvas" aria-label="${label}"${swipeOnly?'':' tabindex="0"'}></canvas><div class="model-status" role="status">正在加载牙刷模型…<br><small>首次加载约 77 MB</small></div></div>`; }
 function chart(values,labels,large=false,color='green'){
  const w=large?640:310,h=large?220:90,pad=large?35:12,max=Math.max(2,...values.filter(x=>x!==null))*1.2;
  const points=values.map((v,i)=>v===null?null:[pad+i*(w-2*pad)/Math.max(1,values.length-1),h-22-(v/max)*(h-40)]);
@@ -431,7 +433,7 @@ function home(){
   <section class="home-hero brush-main">
    <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1></div>
    <div class="brush-meta"><span class="pill dot">${state.connected?'已连接':'未连接'}</span><span>${icon('battery')}86%</span><span>V6</span></div>
-   ${model()}
+   ${model(true)}
    <div class="brush-actions">${button('开始刷牙','brush-start','primary','device')}${button('牙菌斑检测','scan-start','','scan')}</div>
   </section>
   <section class="card brush-today">

@@ -33,6 +33,7 @@ window.ToothbrushViewer = (() => {
  }
  function mount(stage){
   let disposed=false,gl=null,program=null,buffers=[],shaders=[],ro=null,reflectionTimer=0,vaos=[],scheduled=0,yaw=0,tilt=0,zoom=1,drag=null,pinch=null,lastTap=null,draw=null,drawable=[];
+  const swipeOnly=stage.hasAttribute('data-swipe-only');
   const pointers=new Map();
   const canvas=stage.querySelector('canvas'),status=stage.querySelector('.model-status');
   // Mirror the current GPU-rendered model, never a replacement image or extra GLB.
@@ -49,14 +50,34 @@ window.ToothbrushViewer = (() => {
   const requestDraw=()=>{if(!disposed&&!scheduled)scheduled=requestAnimationFrame(()=>{scheduled=0;if(draw)draw();});};
   const setZoom=value=>{zoom=Math.max(.8,Math.min(1.15,value));requestDraw();};
   const reset=()=>{yaw=0;tilt=0;zoom=1;drag=null;pinch=null;lastTap=null;requestDraw();};
-  function rebase(){const list=[...pointers.entries()];drag=list.length===1?{id:list[0][0],x:list[0][1].x,yaw}:null;pinch=list.length>=2?{distance:Math.max(1,Math.hypot(list[0][1].x-list[1][1].x,list[0][1].y-list[1][1].y)),zoom}:null;}
+  function rebase(){
+   if(swipeOnly){
+    // Ignore the remainder of a multi-touch gesture, even after one finger lifts.
+    const [first]=pointers.entries();
+    drag=pointers.size===1&&!first[1].multi?{id:first[0],x:first[1].x,yaw}:null;
+    return;
+   }
+   const list=[...pointers.entries()];drag=list.length===1?{id:list[0][0],x:list[0][1].x,yaw}:null;pinch=list.length>=2?{distance:Math.max(1,Math.hypot(list[0][1].x-list[1][1].x,list[0][1].y-list[1][1].y)),zoom}:null;}
   const pointerDown=e=>{if(e.button!==0)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,time:performance.now(),multi:false});if(pointers.size>1){lastTap=null;for(const p of pointers.values())p.multi=true;}rebase();canvas.setPointerCapture(e.pointerId);};
-  const pointerMove=e=>{const p=pointers.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(pinch&&pointers.size>=2){const [a,b]=[...pointers.values()];setZoom(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.distance);}else if(drag?.id===e.pointerId){yaw=drag.yaw+(e.clientX-drag.x)*.012;requestDraw();}};
-  const pointerUp=e=>{const p=pointers.get(e.pointerId);if(!p)return;pointers.delete(e.pointerId);rebase();if(pointers.size===0)requestDraw();if(e.type!=='pointerup'){lastTap=null;return;}if(p&&!p.multi&&e.pointerType==='touch'&&performance.now()-p.time<350&&Math.hypot(e.clientX-p.startX,e.clientY-p.startY)<6){const now=performance.now();if(lastTap&&now-lastTap.time<300&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<24)reset();else lastTap={time:now,x:e.clientX,y:e.clientY};}else lastTap=null;};
+  const pointerMove=e=>{const p=pointers.get(e.pointerId);if(!p)return;
+   if(swipeOnly){
+    if(drag?.id!==e.pointerId)return;
+    const dx=e.clientX-p.startX,dy=e.clientY-p.startY;
+    if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=4)drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+    if(drag.axis!=='x')return;
+   }
+   p.x=e.clientX;p.y=e.clientY;if(pinch&&pointers.size>=2){const [a,b]=[...pointers.values()];setZoom(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.distance);}else if(drag?.id===e.pointerId){yaw=drag.yaw+(e.clientX-drag.x)*.012;requestDraw();}};
+  const pointerUp=e=>{const p=pointers.get(e.pointerId);if(!p)return;pointers.delete(e.pointerId);rebase();if(pointers.size===0)requestDraw();if(swipeOnly||e.type!=='pointerup'){lastTap=null;return;}if(p&&!p.multi&&e.pointerType==='touch'&&performance.now()-p.time<350&&Math.hypot(e.clientX-p.startX,e.clientY-p.startY)<6){const now=performance.now();if(lastTap&&now-lastTap.time<300&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<24)reset();else lastTap={time:now,x:e.clientX,y:e.clientY};}else lastTap=null;};
   const wheel=e=>{if(stage.dataset.modelState!=='ready')return;const previous=zoom;setZoom(zoom*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.001));if(zoom!==previous||e.ctrlKey)e.preventDefault();};
   const key=e=>{if(['ArrowLeft','ArrowRight','Home','+','=','-','_'].includes(e.key)){e.preventDefault();if(e.key==='Home')reset();else if(['+','='].includes(e.key))setZoom(zoom*1.08);else if(['-','_'].includes(e.key))setZoom(zoom/1.08);else{yaw+=e.key==='ArrowLeft'?-.2:.2;requestDraw();}}};
   const controls=e=>{const b=e.target.closest('[data-model]');if(!b)return;if(b.dataset.model==='reset')reset();else{yaw+=b.dataset.model==='left'?-.35:.35;requestDraw();}};
-  canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('lostpointercapture',pointerUp);canvas.addEventListener('wheel',wheel,{passive:false});canvas.addEventListener('dblclick',reset);canvas.addEventListener('keydown',key);stage.addEventListener('click',controls);
+  canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('lostpointercapture',pointerUp);
+  if(!swipeOnly){
+   canvas.addEventListener('wheel',wheel,{passive:false});
+   canvas.addEventListener('dblclick',reset);
+   canvas.addEventListener('keydown',key);
+   stage.addEventListener('click',controls);
+  }
   canvas.addEventListener('webglcontextlost',fail);
   (async()=>{
    try{
