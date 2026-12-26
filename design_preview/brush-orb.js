@@ -1,5 +1,6 @@
-// Read-only hardware indicator. Navigation can replace the shell at any time.
+// The source preview is hardware-only. Pages injects its own build marker.
 window.BrushOrb = (() => {
+ const simulated=!!document.querySelector('meta[name="brush-preview"][content="simulate"]');
  const target = 120000, dockAfter = 60000;
  const wave = '<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q25 -4 50 7 T100 7 T150 7 T200 7 V120 H0Z"/></svg>';
  const markup = `<div class="brush-orb" role="timer" data-i18n-skip>
@@ -13,13 +14,20 @@ window.BrushOrb = (() => {
   </div>`;
  // Keep the resting position separate from the slide-to-edge animation.
  function placement(){
-  let position, drag, revealUntil=0;
-  function place(orb,x,y){
+  let position, drag, glide, revealUntil=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function cancelGlide(){
+   glide?.cancel();
+   glide=null;
+  }
+  reduced.addEventListener('change',cancelGlide);
+  function place(orb,x,y,snap=false){
    const size=orb.offsetWidth;
    const top=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+8;
    const nav=document.querySelector('.bottom-nav')?.getBoundingClientRect();
    const bottom=(nav?.height?nav.top:innerHeight)-size-8;
-   const left=Math.max(8,Math.min(x,innerWidth-size-8));
+   const right=innerWidth-size-12;
+   const left=snap?(x+size/2<innerWidth/2?12:right):Math.max(8,Math.min(x,innerWidth-size-8));
    const upper=Math.max(8,Math.min(top,bottom));
    const above=Math.max(upper,Math.min(y,bottom));
    position={x:left,y:above};
@@ -28,31 +36,51 @@ window.BrushOrb = (() => {
    orb.style.setProperty('--dock-offset',(dockX-left)+'px');
   }
   function restore(){
+   cancelGlide();
    const orb=document.querySelector('.brush-orb');
-   if(orb&&position)place(orb,position.x,position.y);
+   if(orb&&position)place(orb,position.x,position.y,true);
   }
   window.addEventListener('resize',restore);
   function bind(orb){
    drag=null;
    if(!orb)return;
    restore();
+   const moved=e=>Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6;
    orb.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||drag)return;
+    if(drag)return;
+    if(!e.isPrimary||e.button!==0)return;
     const rect=orb.getBoundingClientRect();
     const tucked=orb.classList.contains('docked');
-    drag={id:e.pointerId,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
     if(tucked)revealUntil=performance.now()+dockAfter;
     orb.setPointerCapture(e.pointerId);
-    orb.classList.add('dragging');
     orb.classList.remove('docked');
    });
    orb.addEventListener('pointermove',e=>{
-    if(drag?.id===e.pointerId)place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
+    if(drag?.id!==e.pointerId)return;
+    if(!drag.moved&&!moved(e))return;
+    if(!drag.moved){
+     cancelGlide();
+     orb.classList.add('dragging');
+     drag.moved=true;
+    }
+    place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
    });
    function finish(e){
     if(drag?.id!==e.pointerId)return;
+    const snap=drag.moved&&position;
     drag=null;
     orb.classList.remove('dragging');
+    if(!snap)return;
+    // Commit the edge once, then animate the visual offset without relayout per frame.
+    const from=position.x;
+    place(orb,from,position.y,true);
+    const dx=from-position.x;
+    if(reduced.matches||Math.abs(dx)<1||!orb.animate)return;
+    glide=orb.animate([{translate:dx+'px 0'},{translate:'0px 0'}],{
+     duration:Math.min(560,320+Math.abs(dx)*.5),
+     easing:'cubic-bezier(.19,.76,.22,1)'
+    });
    }
    for(const event of ['pointerup','pointercancel','lostpointercapture'])orb.addEventListener(event,finish);
   }
@@ -74,7 +102,7 @@ window.BrushOrb = (() => {
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
    const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
-   const label=translate(offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
+   const label=translate(simulated?(running?'orbSimActive':'orbSimIdle'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
    if(orb.classList.contains('running')!==active){
@@ -89,8 +117,23 @@ window.BrushOrb = (() => {
    const accessible=label+' '+text;
    if(orb.getAttribute('aria-label')!==accessible)orb.setAttribute('aria-label',accessible);
   }
+  // Only the Pages workbench owns the clock. Both frames receive the same timestamps.
+  if(simulated&&window!==parent){
+   window.addEventListener('message',event=>{
+    if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='preview-brush')return;
+    const {started,stopped}=event.data;
+    if(!Number.isFinite(started)||(stopped!==null&&!Number.isFinite(stopped)))return;
+    const now=Date.now();
+    snapshot={running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
+              idle_ms:stopped===null?null:Math.max(0,now-stopped)};
+    received=performance.now();
+    floating.resetDock();
+    paint();
+   });
+   parent.postMessage({type:'preview-brush-ready'},location.origin);
+  }
   async function poll(){
-   if(document.hidden||pending||location.hostname.endsWith('.github.io'))return;
+   if(simulated||document.hidden||pending)return;
    const id=scope, ticket=version;
    pending=true;
    let synced=false;
@@ -119,7 +162,7 @@ window.BrushOrb = (() => {
   }
   function mount(){
    floating.bind(document.querySelector(".brush-orb"));
-   if(scope!==member()){
+   if(!simulated&&scope!==member()){
     scope=member();
     version++;
     pending=false;
@@ -129,11 +172,11 @@ window.BrushOrb = (() => {
    }
    paint();
   }
-  setInterval(poll,1000);
+  if(!simulated)setInterval(poll,1000);
   setInterval(()=>{if(!document.hidden&&snapshot&&(snapshot.running||snapshot.idle_ms!=null))paint();},250);
   document.addEventListener('visibilitychange',poll);
   window.addEventListener('online',poll);
   return mount;
  }
- return {markup,start};
+ return {markup,start,simulated};
 })();

@@ -1,8 +1,19 @@
 .brush-orb {
  position:fixed; z-index:18; right:max(22px,env(safe-area-inset-right)); bottom:36px;
  width:88px; aspect-ratio:1; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; border-radius:50%;
- transition:transform .65s cubic-bezier(.22,.8,.32,1),opacity .5s;
+ transform:translate3d(0,0,0);
+ transition:transform .56s cubic-bezier(.2,.85,.24,1.10),opacity .28s ease-out;
  filter:drop-shadow(0 6px 12px #29459535);
+}
+.toolbar .brush-demo-toggle {
+ display:inline-flex; align-items:center; justify-content:center; gap:9px;
+ min-height:44px; padding:10px 18px; border-radius:24px; white-space:nowrap;
+}
+.toolbar .brush-demo-toggle::before {
+ content:""; width:0; height:0; border:6px solid transparent; border-left:10px solid currentColor; border-right:0;
+}
+.toolbar .brush-demo-toggle[aria-pressed="true"]::before {
+ width:11px; height:11px; border:0; border-radius:2px; background:currentColor;
 }
 .brush-orb.dragging { cursor:grabbing; transition:none; }
 .brush-orb > * { pointer-events:none; }
@@ -37,7 +48,11 @@
 .running .orb-water svg+svg { animation:orb-flow 4.4s linear infinite reverse; }
 .running::before { animation:orb-halo 7s linear infinite; }
 .running::after { animation:orb-halo 5s linear infinite reverse; }
-.brush-orb.docked { transform:translateX(var(--dock-offset,calc(100% + max(22px,env(safe-area-inset-right)) - 12px))); opacity:.6; }
+.brush-orb.docked {
+ transform:translate3d(var(--dock-offset,calc(100% + max(22px,env(safe-area-inset-right)) - 12px)),0,0);
+ opacity:.6;
+ transition:transform .52s cubic-bezier(.36,0,.17,1),opacity .36s .12s ease-in-out;
+}
 @keyframes orb-flow { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @keyframes orb-halo { to { transform:rotate(360deg); } }
 @media(max-width:800px){
