@@ -1,3 +1,11 @@
+# 2026-12-26 · 暂停续刷与今日进度动画
+
+暂停不足 5 秒时重启会继续累计，暂停时间不计入。连续暂停满 5 秒后，累计有效时长满 30 秒才计入一次。首页 showCalendarLog 用 700 毫秒动画同步圆环和百分比，开启减少动态效果时直接显示结果。硬件同成员同设备续刷须保存新 session_id，duration_sec 只上报当前段。/api/brush/end 返回 pending=true、counted=false。server/store.py 在读取 state 和 calendar 时按停振时间结算，无需补发结束。旧库启动时自动增加 segment_start、remainder_ms 两列。Pages 模拟仍只写浏览器，刷新整个工作台会清除未结算计时。
+
+Chrome 本机 Pages 电脑首页和手机日历分两段累计 32 秒，暂停期未入账，随后仅新增一次，圆环采样 0% 至 50%，切换周月和刷新一致。临时库模拟上报 29 秒加 1 秒，手机尺寸核对硬件与模拟隔离。tools/verify-brush-events.py 覆盖 4999/5000 毫秒、重复启停和多段累计。模拟记录脚本及三帧样例真实 U-Net 隔离自检通过。未测真实牙刷或实体手机。
+
+# 早期记录
+
 # Pages 根入口图标 · HTML stage6_v1.27 不变
 
 PR #8 的 caed4a9 已部署，中英文 21 页与三项导航复测通过。根入口跳转时偶发请求域名 /favicon.ico 返回 404。tools/pages-entry.html 指向项目内 design_preview/assets/mark.svg。archive/stage6_v1.27-before-pages-icon/ 共 412 文件逐项 SHA-256 回读通过。本地 Pages 构建成功，Chrome 1440×900、390×844 加载构建入口，首页跳转、图标与并排预览通过。未改应用逻辑。

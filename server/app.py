@@ -153,7 +153,7 @@ async def brush_end(payload: dict):
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
             "started_at": session["started_at"], "ended_at": session["ended_at"],
             "duration_sec": session["duration_sec"], "mode": session["mode"],
-            "counted": session["duration_sec"] >= store.MIN_BRUSH_SECONDS}
+            "pending": True, "counted": False}
 
 
 @app.get("/api/brush/state")
