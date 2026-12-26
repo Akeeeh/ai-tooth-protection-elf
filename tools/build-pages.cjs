@@ -15,7 +15,7 @@ for (const name of ['design_preview', 'assets']) {
 const index = path.join(out, 'design_preview', 'index.html');
 const html = fs.readFileSync(index, 'utf8');
 if (!html.includes('<head>')) throw new Error('Missing preview head');
-fs.writeFileSync(index, html.replace('<head>', '<head><meta name="brush-preview" content="simulate">'));
+fs.writeFileSync(index, html.replace('<head>', '<head><meta name="brush-preview" content="simulate"><script src="preview-brush-log.js?v=1" defer></script>'));
 // Online visitors download the existing release rather than a local delivery path.
 const app = path.join(out, 'design_preview', 'app.js');
 const localApk = '../deliveries/stage6_v2.0/AI-Tooth-Elf-stage6_v2.0-release.apk';
