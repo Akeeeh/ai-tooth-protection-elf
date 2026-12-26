@@ -6,7 +6,7 @@ server/data/.gitignore. All public functions are thread-safe for FastAPI.
 import json
 import sqlite3
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent / "data" / "teeth_live.db"
@@ -61,6 +61,11 @@ def init_db():
                 created_at TEXT NOT NULL
             )
         """)
+        columns = {r["name"] for r in conn.execute("PRAGMA table_info(brush_sessions)")}
+        if "segment_start" not in columns:
+            conn.execute("ALTER TABLE brush_sessions ADD COLUMN segment_start TEXT")
+        if "remainder_ms" not in columns:
+            conn.execute("ALTER TABLE brush_sessions ADD COLUMN remainder_ms INTEGER DEFAULT 0")
         conn.execute("""
             CREATE INDEX IF NOT EXISTS idx_brush_scope
             ON brush_sessions (member_id, device_id, started_at DESC)
@@ -119,62 +124,107 @@ def list_records(member_id, dentition=None, limit=100):
 
 
 MIN_BRUSH_SECONDS = 30
+PAUSE = timedelta(milliseconds=2500)
+CYCLE_MS = 120000
+
+
+def _brush_now():
+    return datetime.now(timezone.utc)
+
+
+def _cutoff(now):
+    return (now - PAUSE).isoformat(timespec="microseconds")
+
+
+def _active_ms(row, now, duration_ms=None):
+    total = (row["duration_sec"] or 0) * 1000 + row["remainder_ms"]
+    if row["ended_at"]:
+        return total
+    if duration_ms is not None:
+        return total + duration_ms
+    start = datetime.fromisoformat((row["segment_start"] or row["started_at"]).replace("Z", "+00:00"))
+    return total + max(0, (now - start) // timedelta(milliseconds=1))
+
+
+def _deadline(row):
+    start = datetime.fromisoformat((row["segment_start"] or row["started_at"]).replace("Z", "+00:00"))
+    previous = (row["duration_sec"] or 0) * 1000 + row["remainder_ms"]
+    return start + timedelta(milliseconds=CYCLE_MS - previous)
+
+
+def _close_due(conn, member_id, device_id, now):
+    # Materialize the exact deadline even when no browser was polling.
+    rows = conn.execute("""SELECT * FROM brush_sessions WHERE member_id=? AND ended_at IS NULL
+                           AND (? IS NULL OR device_id=?)""", (member_id, device_id, device_id)).fetchall()
+    for row in rows:
+        deadline = _deadline(row)
+        if now >= deadline:
+            conn.execute("""UPDATE brush_sessions SET ended_at=?, duration_sec=?, remainder_ms=0
+                            WHERE session_id=? AND ended_at IS NULL""",
+                         (deadline.isoformat(timespec="microseconds"), CYCLE_MS // 1000, row["session_id"]))
 
 
 def brush_state(member_id, device_id):
     with _lock, _connect() as conn:
+        now = _brush_now()
+        _close_due(conn, member_id, device_id, now)
         row = conn.execute("""
-            SELECT session_id, started_at, ended_at, duration_sec,
+            SELECT *,
                 (SELECT session_id FROM brush_sessions
-                 WHERE member_id=? AND device_id=? AND ended_at IS NOT NULL AND duration_sec>=?
+                 WHERE member_id=? AND device_id=? AND ended_at<=? AND duration_sec>=?
                  ORDER BY rowid DESC LIMIT 1) AS last_counted_id
             FROM brush_sessions WHERE member_id=? AND device_id=?
             ORDER BY rowid DESC LIMIT 1
-        """, (member_id, device_id, MIN_BRUSH_SECONDS, member_id, device_id)).fetchone()
-    state = dict(member_id=member_id, device_id=device_id, session_id=None, running=False,
-                 elapsed_ms=0, idle_ms=None, last_counted_id=None)
+        """, (member_id, device_id, _cutoff(now), MIN_BRUSH_SECONDS, member_id, device_id)).fetchone()
+    state = dict(member_id=member_id, device_id=device_id, session_id=None, running=False, pending=False,
+                 elapsed_ms=0, stop_required=False, idle_ms=None, last_counted_id=None)
     if row:
-        now = datetime.now(timezone.utc)
         running = row["ended_at"] is None
-        def age_ms(stamp):
-            return max(0, int((now - datetime.fromisoformat(stamp.replace("Z", "+00:00"))).total_seconds() * 1000))
+        idle = None if running else now - datetime.fromisoformat(row["ended_at"].replace("Z", "+00:00"))
         state.update(session_id=row["session_id"], running=running, last_counted_id=row["last_counted_id"],
-                     elapsed_ms=age_ms(row["started_at"]) if running else row["duration_sec"] * 1000,
-                     idle_ms=None if running else age_ms(row["ended_at"]))
+                     stop_required=_active_ms(row, now) >= CYCLE_MS,
+                     elapsed_ms=_active_ms(row, now), pending=idle is not None and idle < PAUSE,
+                     idle_ms=None if running else max(0, idle // timedelta(milliseconds=1)))
     return state
 
 
 def start_brush(member_id, device_id, mode="日常清洁"):
     from uuid import uuid4
     session_id = uuid4().hex
-    now = datetime.now(timezone.utc).isoformat()
     with _lock, _connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
+        now = _brush_now()
+        _close_due(conn, member_id, device_id, now)
+        stamp = now.isoformat(timespec="microseconds")
         current = conn.execute("""
-            SELECT * FROM brush_sessions WHERE member_id=? AND device_id=? AND ended_at IS NULL
-            ORDER BY rowid DESC LIMIT 1
-        """, (member_id, device_id)).fetchone()
+            SELECT * FROM brush_sessions WHERE member_id=? AND device_id=?
+            AND (ended_at IS NULL OR (ended_at>? AND duration_sec<?))
+            ORDER BY ended_at IS NULL DESC, rowid DESC LIMIT 1
+        """, (member_id, device_id, _cutoff(now), CYCLE_MS // 1000)).fetchone()
+        if current and current["ended_at"] is None:
+            return dict(current, remaining_ms=CYCLE_MS - _active_ms(current, now))
         if current:
-            return dict(current)
-        conn.execute("""
-            INSERT INTO brush_sessions
-            (session_id, member_id, device_id, mode, started_at, created_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (session_id, member_id, device_id, mode, now, now))
+            # Rotate the segment ID so a delayed end cannot stop the resumed motor.
+            conn.execute("""UPDATE brush_sessions SET session_id=?, segment_start=?, ended_at=NULL
+                            WHERE session_id=?""", (session_id, stamp, current["session_id"]))
+        else:
+            conn.execute("""
+                INSERT INTO brush_sessions
+                (session_id, member_id, device_id, mode, started_at, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (session_id, member_id, device_id, mode, stamp, stamp))
         row = conn.execute("SELECT * FROM brush_sessions WHERE session_id=?", (session_id,)).fetchone()
-    return dict(row)
+    return dict(row, remaining_ms=CYCLE_MS - _active_ms(row, now))
 
 
-def end_brush(member_id, device_id, session_id=None, duration_sec=None):
-    now_dt = datetime.now(timezone.utc)
-    now = now_dt.isoformat(timespec="milliseconds")
+def end_brush(member_id, device_id, session_id=None, duration_ms=None):
     with _lock, _connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
         if session_id:
             row = conn.execute("""
                 SELECT * FROM brush_sessions
-                WHERE session_id=? AND member_id=? AND device_id=? AND ended_at IS NULL
-            """, (session_id, member_id, device_id)).fetchone()
+                WHERE session_id=? AND member_id=? AND device_id=? AND (ended_at IS NULL OR duration_sec=?)
+            """, (session_id, member_id, device_id, CYCLE_MS // 1000)).fetchone()
         else:
             row = conn.execute("""
                 SELECT * FROM brush_sessions
@@ -183,23 +233,29 @@ def end_brush(member_id, device_id, session_id=None, duration_sec=None):
             """, (member_id, device_id)).fetchone()
         if row is None:
             return None
-        started = datetime.fromisoformat(row["started_at"].replace("Z", "+00:00"))
-        seconds = int(duration_sec) if duration_sec is not None else max(0, int((now_dt - started).total_seconds()))
-        conn.execute("UPDATE brush_sessions SET ended_at=?, duration_sec=? WHERE session_id=?",
-                     (now, seconds, row["session_id"]))
+        now = _brush_now()
+        if row["ended_at"]:
+            return dict(row, pending=row["ended_at"] > _cutoff(now))
+        ended = min(now, _deadline(row))
+        total = CYCLE_MS if now >= _deadline(row) else min(CYCLE_MS, _active_ms(row, now, duration_ms))
+        seconds, remainder = divmod(total, 1000)
+        conn.execute("UPDATE brush_sessions SET ended_at=?, duration_sec=?, remainder_ms=? WHERE session_id=?",
+                     (ended.isoformat(timespec="microseconds"), seconds, remainder, row["session_id"]))
         updated = conn.execute("SELECT * FROM brush_sessions WHERE session_id=?",
                                (row["session_id"],)).fetchone()
-    return dict(updated)
+    return dict(updated, pending=now - ended < PAUSE)
 
 
 def calendar_days(member_id, device_id=None):
-    sql = "SELECT * FROM brush_sessions WHERE member_id=? AND ended_at IS NOT NULL AND duration_sec>=?"
-    params = [member_id, MIN_BRUSH_SECONDS]
+    sql = "SELECT * FROM brush_sessions WHERE member_id=? AND ended_at<=? AND duration_sec>=?"
+    now = _brush_now()
+    params = [member_id, _cutoff(now), MIN_BRUSH_SECONDS]
     if device_id:
         sql += " AND device_id=?"
         params.append(device_id)
     sql += " ORDER BY started_at"
     with _lock, _connect() as conn:
+        _close_due(conn, member_id, device_id, now)
         rows = conn.execute(sql, params).fetchall()
     days = {}
     for row in rows:

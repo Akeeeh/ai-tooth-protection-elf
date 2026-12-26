@@ -1,4 +1,4 @@
-/* Dates use local calendar days. Only completed hardware sessions count. */
+/* Dates use local calendar days. The caller selects either the preview or hardware log. */
 window.BrushCalendar = (() => {
  const shift = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate()+n);
  const monday = date => shift(date, -(date.getDay()+6)%7);
@@ -20,7 +20,7 @@ window.BrushCalendar = (() => {
  function render(member,state,t,icon) {
    const now=new Date(), today=shift(now,0), week=state.week;
   const cursor=state.cursor||today, start=week?monday(cursor):first(cursor);
-  const next=step(start,week,1), log=state.realLog||new Map();
+  const next=step(start,week,1), log=state.log||new Map();
    const data=stats(log,start,next), prev=stats(log,step(start,week,-1),start);
    const locale=state.language==='en'?'en-US':'zh-CN';
    const fmt=(d,options={month:'short',day:'numeric'})=>new Date(d).toLocaleDateString(locale,options);
@@ -29,7 +29,7 @@ window.BrushCalendar = (() => {
    const action=(id,body,name,attrs='')=>`<button type="button" data-calendar="${id}" aria-label="${name}" ${attrs}>${body}</button>`;
    const status=(v,i)=>v ? (i?'night':'morning') : v===null?'miss':'unknown';
    function cell(d) {
-     const slots=log.get(+d)||[undefined,undefined];
+     const slots=log.get(+d)?.slice(0,2)||[undefined,undefined];
      const detail=slots.map((v,i)=>t(i?'homeEvening':'homeMorning')+' '+(v||t(v===null?'calMiss':'calUnknown'))).join(' · ');
      const marks=slots.map((v,i)=>`<i class="${status(v,i)}">${icon(v===null?'close':i?'moon':'sun')}</i>`).join('');
      return `<div class="bc-day" role="img" title="${detail}" aria-label="${fmt(d)} · ${detail}" ${+d===+today?'aria-current="date"':''}>${marks}<b>${d.getDate()}</b></div>`;
@@ -47,8 +47,8 @@ window.BrushCalendar = (() => {
        <details><summary>${label} ▾</summary><div>${action('today',t('calToday'),t('calToday'))}
        ${Array.from({length:12},(_,i)=>{const date=step(today,false,-i),name=fmt(date,{year:'numeric',month:'long'});return action('pick',name,name,'data-month="'+i+'"')}).join('')}</div></details>
        ${action('next',icon('arrow'),t('calNext'),next>today?'disabled':'')}</div>
-     <div class="bc-total">${t('calTotal')} <strong>${state.realLog?data.total:'—'}</strong> ${t('calUnit')}</div>
-     <p aria-live="polite">${data.known?t('calGoal',{n:data.goal}):t(state.realLog?'calEmpty':'orbOffline')}</p>
+     <div class="bc-total">${t('calTotal')} <strong>${state.log?data.total:'—'}</strong> ${t('calUnit')}</div>
+     <p aria-live="polite">${data.known?t('calGoal',{n:data.goal}):t(state.log?'calEmpty':'orbOffline')}</p>
      <div class="bc-grid" style="--offset:${(start.getDay()+6)%7+1}">
        ${Array.from({length:7},(_,i)=>'<small>'+fmt(shift(monday(start),i),{weekday:'short'})+'</small>').join('')}
        ${cells.join('')}
@@ -57,8 +57,8 @@ window.BrushCalendar = (() => {
     </section>
     <aside><section class="card bc-times">${times('calEarly',data.earliest)}${times('calLate',data.latest)}</section>
      <section class="card bc-compare"><strong>${t(week?'calWeekCount':'calMonthCount')}</strong><p>${comparison}</p>
-      <div>${t('calAccum')} <b>${state.realLog?data.total:'—'}</b> ${t('calUnit')}</div></section>
-     <small>${t('calDemo')}</small></aside></div>`;
+      <div>${t('calAccum')} <b>${state.log?data.total:'—'}</b> ${t('calUnit')}</div></section>
+     <small>${state.simulated?t('calSimulated')+' · ':''}${t('calDemo')}</small></aside></div>`;
  }
  function update(state,button) {
    const id=button.dataset.calendar, today=shift(new Date(),0);

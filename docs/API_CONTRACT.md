@@ -16,9 +16,11 @@
 
 板卡或网关在电机实际起振时 POST `/api/brush/start`，停振时 POST `/api/brush/end`，均使用 JSON。网页不发送这两个请求。推图返回的 vibration_level 是建议档位，不能推断电机启停。设备须将事件发至与网页相同的服务，并正确指定成员。
 
+板卡参考 [brush_cycle.h](../server/device/brush_cycle.h)。每个电机使用独立清零的 BrushCycle。起振调用 brush_start，使用单调毫秒时钟。以板卡定时器周期调用 brush_tick，实体键停振传 manual_stop=1。回调先关闭本机电机，再排队发送本段 duration_ms。定时精度取决于调用周期，网络操作不能阻塞控制循环。到限停振无需等待服务响应。仓库未包含实际主控驱动。
+
 - 起振示例 `{"member_id":"lin","device_id":"v6-demo","mode":"日常清洁"}`。mode 可省略。保存响应的 session_id。同成员设备在未结束时重试返回原会话，切勿在会话结束后重发旧启动事件。
-- 停振示例 `{"member_id":"lin","device_id":"v6-demo","session_id":"起振响应的 ID","duration_sec":30}`。建议提供硬件实际振动的完整秒数，非负整数。省略时按服务接收间隔向下取整。兼容省略 ID 结束当前会话，建议总是带 ID 防止误关新会话。无匹配未结束会话返回 404。响应 counted 表示是否达到 30 秒。未达标保留原始事件用于显示结束状态，排除在所有正式统计外，历史数据同样过滤。
-- GET `/api/brush/state?member_id=lin&device_id=v6-demo` 返回 member_id、device_id、session_id（从未启动为 null）、running、elapsed_ms、idle_ms（未结束为 null）和 last_counted_id（最后一次有效会话或 null）。前端约每秒同步，断网时不推断停机，恢复后从服务校时。120 秒仅为水位目标，超过后继续计时直到停振。若漏发结束，不会自动结算。
+- 停振示例 `{"member_id":"lin","device_id":"v6-demo","session_id":"起振响应的 ID","duration_sec":30}`。建议提供硬件实际振动的完整秒数，非负整数。省略时按服务接收间隔向下取整。兼容省略 ID 结束当前会话，建议总是带 ID 防止误关新会话。无匹配未结束会话返回 404。可用非负整数 duration_ms 代替 duration_sec 精确上报毫秒，两者不能同时提供。duration_sec 只报本段，不含之前各段或暂停。等待期内停振响应 pending=true、counted=false，已结算的到限回执返回 pending=false、counted=true，duration_sec 为累计有效整秒。2.5 秒内同成员同设备重启则沿用首次开始时间、返回新的 session_id，请保存新 ID。暂停不计时。停满 2.5 秒后累计满 30 秒才进入日历和 last_counted_id，无需客户端再次上报。未达标保留原始事件用于显示结束状态，排除在所有正式统计外，历史数据同样过滤。
+- GET `/api/brush/state?member_id=lin&device_id=v6-demo` 返回 member_id、device_id、session_id（从未启动为 null）、running、pending（停振未满 2.5 秒）、elapsed_ms（累计振动毫秒）、idle_ms（未结束为 null）和 last_counted_id（最后一次有效会话或 null）。前端约每秒同步，断网时不推断停机，恢复后从服务校时。累计振动达到 120 秒即完成，不能续刷该轮。start 返回 remaining_ms，板卡从本段实际起振时算起，按剩余时间在本地停机，不能等待网页或网络通知。state 的 stop_required 为 true 表示该轮已到限，须按 session_id 核对。服务按截止时间封顶，2.5 秒后计入日历，即使未收到 end 也可同步。带匹配 ID 的到限停振回执可重发，不会重复结算。服务计时不证明电机已停止。
 - GET `/api/brush/calendar?member_id=lin&device_id=v6-demo` 按服务本地起始日统计。days 的 count、total_seconds、sessions 和早晚 slots 仅含有效会话。相同时段多次计入次数，时段标记只显示最早时间。网页默认设备 v6-demo，成员 lin、you 或 chen，网页切换成员不改变板卡端身份。GitHub Pages 不运行本机 API。
 
 ## 1. 关键文件定位（直接读，不要全库搜索）

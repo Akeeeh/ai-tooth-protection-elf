@@ -417,11 +417,11 @@ function careFocus(){
  return title+brushingFocus(focus)+`<div class="focus-body">${focusArches(teeth,focus)}<div class="focus-list">${labels}</div></div><p class="focus-note">${tr('homeFocusNote')}</p>`;
 }
 function todayCard(){
- const day=calendarState.realLog?.get(new Date().setHours(0,0,0,0));
+ const day=calendarState.log?.get(new Date().setHours(0,0,0,0));
  const count=day?.[2]||0,percent=Math.min(count,2)*50;
  return `   <button class="calendar-link" data-route="calendar" aria-label="${tr('calTitle')}"></button>
-   <div class="brush-ring" style="--done:${percent}%"><span>${calendarState.realLog?percent+'%':'—'}</span></div>
-   <div><h2>${tr('todayBrush')}</h2><div class="metric">${calendarState.realLog?count:'—'}<small> ${tr('brushTarget')}</small></div></div>
+   <div class="brush-ring" style="--done:${percent}%"><span>${calendarState.log?percent+'%':'—'}</span></div>
+   <div><h2>${tr('todayBrush')}</h2><div class="metric">${calendarState.log?count:'—'}<small> ${tr('brushTarget')}</small></div></div>
    <div class="brush-times">${['sun','moon'].map((name,i)=>`<span class="${day?.[i]?'done':''}">${icon(name)}${tr(i?'homeEvening':'homeMorning')}${day?.[i]?icon('check'):''}</span>`).join('')}</div>
 `;
 }
@@ -559,16 +559,56 @@ function memberSelect(id,value){return `<select id="${id}">${members.map(m=>`<op
 function report(){return window.Stage5View.report({records:visibleRecords(),members,memberId:state.reportMember,days:state.reportRange,language:state.reportLanguage})+(storageWarning?'<p class="notice warning report-hint">'+esc(storageWarning)+'</p>':'');}
 function sectionRoute(){if(['health','coverage','scan','result'].includes(state.route))return 'health';if(['archive','record','trends','report','settings','editProfile','profile','family','language','devices','device','assistant'].includes(state.route))return 'profile';return 'home';}
 function navItems(bottom=false){return primaryNav.map(([r,ico,name])=>`<button class="${bottom?'':'nav-item '}${sectionRoute()===r?'active':''}" data-route="${r}" ${sectionRoute()===r?'aria-current="page"':''}>${icon(ico)}<span>${name}</span></button>`).join('');}
-const calendarState={week:false,cursor:null,realLog:null};
+const calendarState={week:false,cursor:null,log:null,simulated:window.BrushOrb.simulated};
+function showCalendarLog(log){
+ calendarState.log=log;
+ if(state.route==='home'){
+  const card=$('.brush-today');
+  const previous=parseInt(card.querySelector('.brush-ring span')?.textContent,10);
+  card.innerHTML=todayCard();
+  const ring=card.querySelector('.brush-ring'),value=ring.querySelector('span');
+  const target=parseInt(value.textContent,10);
+  if(previous<target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const start=performance.now();
+   function animate(now){
+    if(!ring.isConnected)return;
+    const t=Math.min(1,Math.max(0,(now-start)/700));
+    const percent=target-(target-previous)*(1-t)**3;
+    ring.style.setProperty('--done',percent+'%');
+    value.textContent=Math.round(percent)+'%';
+    if(t<1)requestAnimationFrame(animate);
+   }
+   animate(start);
+  }
+ }
+ if(state.route==='calendar')$('.page-content').innerHTML=calendar();
+}
+if(calendarState.simulated){
+ // Share the parent's in-memory fallback when storage is disabled.
+ const preview=window.PreviewBrushLog;
+ if(window!==parent&&document.referrer&&new URL(document.referrer).origin===location.origin){
+  try{window.PreviewBrushLog=parent.PreviewBrushLog||preview;}catch{}
+ }
+ const refresh=()=>showCalendarLog(window.PreviewBrushLog.days(state.memberId));
+ calendarState.log=window.PreviewBrushLog.days(state.memberId);
+ window.addEventListener('message',e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.type==='preview-log'&&e.data.memberId===state.memberId)refresh();
+ });
+ window.addEventListener('storage',e=>{
+  if(e.key===null||e.key===preview.key(state.memberId))refresh();
+ });
+ let today=new Date().toDateString();
+ setInterval(()=>{
+  if(today!==new Date().toDateString()){today=new Date().toDateString();refresh();}
+ },10000);
+}
 const mountBrush=window.BrushOrb.start(liveReady,()=>state.memberId,days=>{
  const log=new Map();
  for(const {date,slots,count} of days){
   const [y,m,d]=date.split('-').map(Number);
   log.set(+new Date(y,m-1,d),[slots[0]||undefined,slots[1]||undefined,count]);
  }
- calendarState.realLog=log;
- if(state.route==='home')$('.brush-today').innerHTML=todayCard();
- if(state.route==='calendar')$('.page-content').innerHTML=calendar();
+ showCalendarLog(log);
 },tr,updateHome);
 function calendar(){
  calendarState.language=state.language;
@@ -595,7 +635,9 @@ function go(route){
  history.replaceState(null,'',`#${route}`);render(true,back?'back':'forward');
 }
 function toast(message){const t=$('.toast');if(!t)return;t.textContent=I.text(message);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(t.isConnected)t.hidden=true;},3200);}
-function changeMember(id){if(id===state.memberId){closeModal();return;}if(!members.some(m=>m.id===id))return;clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;calendarState.realLog=null;calendarState.cursor=null;render(false,'refresh');void refreshLiveData();toast(tr('memberChanged',{name:member().name}));}
+function changeMember(id){if(id===state.memberId){closeModal();return;}if(!members.some(m=>m.id===id))return;clearTimeout(scanTimer);state.scanBusy=false;state.session=null;state.draft=null;state.memberId=id;state.recordId=null;state.reportMember=id;assistantChat.activate(id);state.scanStep=0;calendarState.log=calendarState.simulated?window.PreviewBrushLog.days(id):null;
+ if(calendarState.simulated&&window!==parent)parent.postMessage({type:'preview-member'},location.origin);
+ calendarState.cursor=null;render(false,'refresh');void refreshLiveData();toast(tr('memberChanged',{name:member().name}));}
 function closeModal(restore=true){
  const layer=$('.modal-layer');if(!layer)return;
  $('.app-shell')?.removeAttribute('inert');if(restore&&lastFocus?.isConnected)lastFocus.focus();
@@ -716,24 +758,87 @@ function initBrushPreview(){
  const note=$('.bench-note span');
  note.dataset.i18nKey='orbSimShared';
  note.textContent=tr('orbSimShared');
- let started=null,stopped=null;
+ const grace=2500,cycle=120000;
+ let deadline=null;
+ let pausedMs=0,timer=null,recorded=false;
+ let started=null,stopped=null,owner,selectedFrame=frames[0];
+ function previewMember(){
+  const frame=selectedFrame.offsetWidth?selectedFrame:frames.find(f=>f.offsetWidth);
+  return frame?.contentDocument?.querySelector('.member-btn [data-avatar-id]')?.dataset.avatarId||'lin';
+ }
+ note.setAttribute('role','status');
  function label(){
   const running=started!==null&&stopped===null;
   toggle.setAttribute('aria-pressed',String(running));
-  toggle.dataset.i18nKey=running?'orbSimStop':'orbSimStart';
+  toggle.dataset.i18nKey=running?'orbSimStop':timer!==null?'orbSimResume':'orbSimStart';
   toggle.textContent=tr(toggle.dataset.i18nKey);
  }
  function send(frame){
-  if(started!==null)frame.contentWindow.postMessage({type:'preview-brush',started,stopped},location.origin);
+  if(started!==null)frame.contentWindow.postMessage({type:'preview-brush',started:started+pausedMs,stopped,recorded},location.origin);
  }
  window.addEventListener('message',event=>{
-  if(event.origin!==location.origin||event.data?.type!=='preview-brush-ready')return;
+  if(event.origin!==location.origin)return;
   const frame=frames.find(f=>f.contentWindow===event.source);
-  if(frame)send(frame);
+  if(!frame)return;
+  if(event.data?.type==='preview-member')selectedFrame=frame;
+  if(event.data?.type==='preview-brush-ready')send(frame);
  });
+ function save(member,start,end){
+  const result=window.PreviewBrushLog.record(member,start,end);
+  if(started===start){
+   recorded=result==='orbSimSaved'||result==='orbSimTemporary';
+   note.dataset.i18nKey=result;
+   note.textContent=tr(result);
+  }
+  if(result==='orbSimTemporary'){
+   frames.forEach(f=>f.contentWindow.postMessage({type:'preview-log',memberId:member},location.origin));
+  }
+  if(started===start&&recorded)frames.forEach(send);
+  label();
+ }
+ function finish(){
+  clearTimeout(timer);
+  timer=null;
+  save(owner,started,stopped-pausedMs);
+ }
+ function complete(){
+  clearTimeout(deadline);
+  deadline=null;
+  stopped=started+pausedMs+cycle;
+  note.dataset.i18nKey='orbSimComplete';
+  note.textContent=tr('orbSimComplete');
+  label();
+  frames.forEach(send);
+  // A new cycle can start while the completed one awaits its own sync.
+  setTimeout(save,Math.max(0,stopped+grace-Date.now()),owner,started,started+cycle);
+ }
  toggle.addEventListener('click',()=>{
-  if(started===null||stopped!==null){started=Date.now();stopped=null;}
-  else stopped=Date.now();
+  const now=Date.now();
+  if(deadline!==null&&now>=started+pausedMs+cycle){complete();return;}
+  // Background tabs may deliver the timeout after the next click.
+  if(timer!==null&&now-stopped>=grace)finish();
+  if(started===null||stopped!==null){
+   if(timer!==null){
+    clearTimeout(timer);
+    timer=null;
+    pausedMs+=now-stopped;
+   }else{
+    owner=previewMember();
+    started=now;
+    pausedMs=0;
+   }
+   stopped=null;
+   recorded=false;
+   deadline=setTimeout(complete,started+pausedMs+cycle-now);
+   note.dataset.i18nKey='orbSimShared';
+  }else{
+   clearTimeout(deadline);
+   deadline=null;
+   stopped=now;
+   timer=setTimeout(finish,grace);
+   note.dataset.i18nKey='orbSimPaused';
+  }
+  note.textContent=tr(note.dataset.i18nKey);
   label();
   frames.forEach(send);
  });

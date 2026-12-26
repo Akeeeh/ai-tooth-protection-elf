@@ -97,11 +97,13 @@ window.BrushOrb = (() => {
    const orb=document.querySelector('.brush-orb');
    if(!orb)return;
    const delta=performance.now()-received;
-   const running=!!snapshot?.running;
-   const elapsed=(snapshot?.elapsed_ms||0)+(running&&!offline?delta:0);
+   const ticking=!!snapshot?.running;
+   const elapsed=Math.min(target,(snapshot?.elapsed_ms||0)+(ticking&&!offline?delta:0));
+   const running=ticking&&elapsed<target;
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
-   const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
+   const recorded=simulated?snapshot?.recorded:counted!=null&&snapshot?.session_id===counted;
+   const docked=floating.canDock()&&snapshot?.idle_ms!=null&&(recorded||snapshot.idle_ms+delta>=dockAfter);
    const label=translate(simulated?(running?'orbSimActive':'orbSimIdle'):offline?'orbOffline':running?'orbRunning':snapshot?.session_id?'orbEnded':'orbIdle');
    const text=offline?'--:--':time;
    const active=running&&!offline;
@@ -124,7 +126,7 @@ window.BrushOrb = (() => {
     const {started,stopped}=event.data;
     if(!Number.isFinite(started)||(stopped!==null&&!Number.isFinite(stopped)))return;
     const now=Date.now();
-    snapshot={running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
+    snapshot={recorded:event.data.recorded===true,running:stopped===null,elapsed_ms:Math.max(0,(stopped??now)-started),
               idle_ms:stopped===null?null:Math.max(0,now-stopped)};
     received=performance.now();
     floating.resetDock();
@@ -132,6 +134,7 @@ window.BrushOrb = (() => {
    });
    parent.postMessage({type:'preview-brush-ready'},location.origin);
   }
+  let syncTimer;
   async function poll(){
    if(simulated||document.hidden||pending)return;
    const id=scope, ticket=version;
@@ -143,6 +146,8 @@ window.BrushOrb = (() => {
     if(ticket!==version||data.member_id!==id)return;
     synced=true;
     if(snapshot?.session_id!==data.session_id)floating.resetDock();
+    clearTimeout(syncTimer);
+    if(data.pending)syncTimer=setTimeout(poll,Math.max(1,2500-data.idle_ms));
     snapshot=data;
     received=performance.now();
     offline=false;
@@ -155,6 +160,7 @@ window.BrushOrb = (() => {
      onCalendar(calendar.days);
      counted=data.last_counted_id;
      day=today;
+     paint();
     }
    }catch{
     if(ticket===version&&!synced){offline=true;paint();}
