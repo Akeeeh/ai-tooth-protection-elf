@@ -14,7 +14,13 @@ window.BrushOrb = (() => {
   </div>`;
  // Keep the resting position separate from the slide-to-edge animation.
  function placement(){
-  let position, drag, revealUntil=0;
+  let position, drag, glide, revealUntil=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function cancelGlide(){
+   glide?.cancel();
+   glide=null;
+  }
+  reduced.addEventListener('change',cancelGlide);
   function place(orb,x,y,snap=false){
    const size=orb.offsetWidth;
    const top=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+8;
@@ -30,6 +36,7 @@ window.BrushOrb = (() => {
    orb.style.setProperty('--dock-offset',(dockX-left)+'px');
   }
   function restore(){
+   cancelGlide();
    const orb=document.querySelector('.brush-orb');
    if(orb&&position)place(orb,position.x,position.y,true);
   }
@@ -40,20 +47,23 @@ window.BrushOrb = (() => {
    restore();
    const moved=e=>Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6;
    orb.addEventListener('pointerdown',e=>{
-    if(drag){drag.moved=true;return;}
+    if(drag)return;
     if(!e.isPrimary||e.button!==0)return;
     const rect=orb.getBoundingClientRect();
     const tucked=orb.classList.contains('docked');
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:tucked?rect.width/2:e.clientX-rect.left,dy:e.clientY-rect.top};
     if(tucked)revealUntil=performance.now()+dockAfter;
     orb.setPointerCapture(e.pointerId);
-    orb.classList.add('dragging');
     orb.classList.remove('docked');
    });
    orb.addEventListener('pointermove',e=>{
     if(drag?.id!==e.pointerId)return;
     if(!drag.moved&&!moved(e))return;
-    drag.moved=true;
+    if(!drag.moved){
+     cancelGlide();
+     orb.classList.add('dragging');
+     drag.moved=true;
+    }
     place(orb,e.clientX-drag.dx,e.clientY-drag.dy);
    });
    function finish(e){
@@ -61,7 +71,16 @@ window.BrushOrb = (() => {
     const snap=drag.moved&&position;
     drag=null;
     orb.classList.remove('dragging');
-    if(snap)place(orb,position.x,position.y,true);
+    if(!snap)return;
+    // Commit the edge once, then animate the visual offset without relayout per frame.
+    const from=position.x;
+    place(orb,from,position.y,true);
+    const dx=from-position.x;
+    if(reduced.matches||Math.abs(dx)<1||!orb.animate)return;
+    glide=orb.animate([{translate:dx+'px 0'},{translate:'0px 0'}],{
+     duration:Math.min(560,320+Math.abs(dx)*.5),
+     easing:'cubic-bezier(.19,.76,.22,1)'
+    });
    }
    for(const event of ['pointerup','pointercancel','lostpointercapture'])orb.addEventListener(event,finish);
   }
