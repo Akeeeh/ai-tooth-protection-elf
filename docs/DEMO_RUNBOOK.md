@@ -2,7 +2,7 @@
 
 ## 当前刷牙联调
 
-在 01 仓库启动 Python 服务，直接打开 [应用首页](http://127.0.0.1:8000/design_preview/index.html?app=1#home)。按 [API 契约](API_CONTRACT.md) 让板卡在电机启停时上报事件，网页只读。设备默认 v6-demo，成员由上报方指定。只有推图时不会启动计时。暂停不足 5 秒时重启会继续累计，暂停时间不计入。连续暂停满 5 秒后，累计有效时长满 30 秒才计入一次。续刷时使用新的 session_id，每段独立上报时长。120 秒不强制停机。等待停振满 60 秒看收边，重新启动看展开。
+在 01 仓库启动 Python 服务，直接打开 [应用首页](http://127.0.0.1:8000/design_preview/index.html?app=1#home)。按 [API 契约](API_CONTRACT.md) 让板卡在电机启停时上报事件，网页只读。设备默认 v6-demo，成员由上报方指定。只有推图时不会启动计时。停振不足 2.5 秒可续刷，暂停不计时。满 2.5 秒后累计达到 30 秒计一次。累计 120 秒自动完成，2.5 秒后同步今日和日历，期间重启另开一轮。续刷时使用新的 session_id，每段独立上报时长。板卡使用 server/device/brush_cycle.h 本地计时，按最新 session_id 上报本段 duration_ms。start 提供 remaining_ms，state 提供 stop_required。服务按到限时间结算，未收到 end 时仍会完成计时。等待停振满 60 秒看收边，重新启动看展开。
 
 用项目 Python 在仓库根目录运行 `python -I -B tools/verify-brush-events.py`，临时库模拟事件，无需连接硬件。手动发送事件到正在使用的服务会写入该服务数据库。板卡、网络和电机要另外验收。
 

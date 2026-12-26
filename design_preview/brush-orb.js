@@ -97,8 +97,9 @@ window.BrushOrb = (() => {
    const orb=document.querySelector('.brush-orb');
    if(!orb)return;
    const delta=performance.now()-received;
-   const running=!!snapshot?.running;
-   const elapsed=(snapshot?.elapsed_ms||0)+(running&&!offline?delta:0);
+   const ticking=!!snapshot?.running;
+   const elapsed=Math.min(target,(snapshot?.elapsed_ms||0)+(ticking&&!offline?delta:0));
+   const running=ticking&&elapsed<target;
    const seconds=Math.floor(elapsed/1000);
    const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
    const docked=floating.canDock()&&snapshot?.idle_ms!=null && snapshot.idle_ms+delta>=dockAfter;
@@ -132,6 +133,7 @@ window.BrushOrb = (() => {
    });
    parent.postMessage({type:'preview-brush-ready'},location.origin);
   }
+  let syncTimer;
   async function poll(){
    if(simulated||document.hidden||pending)return;
    const id=scope, ticket=version;
@@ -143,6 +145,8 @@ window.BrushOrb = (() => {
     if(ticket!==version||data.member_id!==id)return;
     synced=true;
     if(snapshot?.session_id!==data.session_id)floating.resetDock();
+    clearTimeout(syncTimer);
+    if(data.pending)syncTimer=setTimeout(poll,Math.max(1,2500-data.idle_ms));
     snapshot=data;
     received=performance.now();
     offline=false;

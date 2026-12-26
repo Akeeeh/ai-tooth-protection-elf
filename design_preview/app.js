@@ -758,7 +758,8 @@ function initBrushPreview(){
  const note=$('.bench-note span');
  note.dataset.i18nKey='orbSimShared';
  note.textContent=tr('orbSimShared');
- const grace=5000;
+ const grace=2500,cycle=120000;
+ let deadline=null;
  let pausedMs=0,timer=null;
  let started=null,stopped=null,owner,selectedFrame=frames[0];
  function previewMember(){
@@ -782,19 +783,36 @@ function initBrushPreview(){
   if(event.data?.type==='preview-member')selectedFrame=frame;
   if(event.data?.type==='preview-brush-ready')send(frame);
  });
- function finish(){
-  clearTimeout(timer);
-  timer=null;
-  const result=window.PreviewBrushLog.record(owner,started,stopped-pausedMs);
-  note.dataset.i18nKey=result;
-  note.textContent=tr(result);
+ function save(member,start,end){
+  const result=window.PreviewBrushLog.record(member,start,end);
+  if(started===start){
+   note.dataset.i18nKey=result;
+   note.textContent=tr(result);
+  }
   if(result==='orbSimTemporary'){
-   frames.forEach(f=>f.contentWindow.postMessage({type:'preview-log',memberId:owner},location.origin));
+   frames.forEach(f=>f.contentWindow.postMessage({type:'preview-log',memberId:member},location.origin));
   }
   label();
  }
+ function finish(){
+  clearTimeout(timer);
+  timer=null;
+  save(owner,started,stopped-pausedMs);
+ }
+ function complete(){
+  clearTimeout(deadline);
+  deadline=null;
+  stopped=started+pausedMs+cycle;
+  note.dataset.i18nKey='orbSimComplete';
+  note.textContent=tr('orbSimComplete');
+  label();
+  frames.forEach(send);
+  // A new cycle can start while the completed one awaits its own sync.
+  setTimeout(save,Math.max(0,stopped+grace-Date.now()),owner,started,started+cycle);
+ }
  toggle.addEventListener('click',()=>{
   const now=Date.now();
+  if(deadline!==null&&now>=started+pausedMs+cycle){complete();return;}
   // Background tabs may deliver the timeout after the next click.
   if(timer!==null&&now-stopped>=grace)finish();
   if(started===null||stopped!==null){
@@ -808,8 +826,11 @@ function initBrushPreview(){
     pausedMs=0;
    }
    stopped=null;
+   deadline=setTimeout(complete,started+pausedMs+cycle-now);
    note.dataset.i18nKey='orbSimShared';
   }else{
+   clearTimeout(deadline);
+   deadline=null;
    stopped=now;
    timer=setTimeout(finish,grace);
    note.dataset.i18nKey='orbSimPaused';

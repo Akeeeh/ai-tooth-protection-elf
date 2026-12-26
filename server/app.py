@@ -134,7 +134,8 @@ async def brush_start(payload: dict):
         raise HTTPException(422, "Invalid member_id or device_id")
     session = store.start_brush(member_id, device_id, str(payload.get("mode") or "日常清洁"))
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
-            "started_at": session["started_at"], "mode": session["mode"]}
+            "started_at": session["started_at"], "mode": session["mode"],
+            "remaining_ms": session["remaining_ms"]}
 
 
 @app.post("/api/brush/end")
@@ -147,13 +148,18 @@ async def brush_end(payload: dict):
         raise HTTPException(422, "Invalid session_id")
     if duration_sec is not None and (type(duration_sec) is not int or not 0 <= duration_sec < 2**63):
         raise HTTPException(422, "duration_sec must be a nonnegative integer")
-    session = store.end_brush(member_id, device_id, payload.get("session_id"), duration_sec)
+    duration_ms = payload.get("duration_ms")
+    if duration_ms is not None and (duration_sec is not None or type(duration_ms) is not int or duration_ms < 0):
+        raise HTTPException(422, "Provide only one nonnegative duration")
+    if duration_sec is not None:
+        duration_ms = duration_sec * 1000
+    session = store.end_brush(member_id, device_id, payload.get("session_id"), duration_ms)
     if session is None:
         raise HTTPException(404, "No open brushing session")
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
             "started_at": session["started_at"], "ended_at": session["ended_at"],
             "duration_sec": session["duration_sec"], "mode": session["mode"],
-            "pending": True, "counted": False}
+            "pending": session["pending"], "counted": not session["pending"]}
 
 
 @app.get("/api/brush/state")

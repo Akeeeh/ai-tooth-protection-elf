@@ -1,3 +1,7 @@
+# 2026-12-26 · 两分钟自动完成
+
+停振不足 2.5 秒可续刷，暂停不计时。满 2.5 秒后累计达到 30 秒计一次。累计 120 秒自动完成，2.5 秒后同步今日和日历，期间重启另开一轮。板卡使用 server/device/brush_cycle.h 本地计时，按最新 session_id 上报本段 duration_ms。start 提供 remaining_ms，state 提供 stop_required。服务按到限时间结算，未收到 end 时仍会完成计时。Chrome 本地 Pages 并排预览实际等待两分钟，中途续刷，02:00 自动结束，等待期 0 次，随后首页和日历 1 次，刷新保留 120 秒。Python 隔离测试覆盖 2499/2500 ms、漏报、迟报和立即重启。模拟记录及三帧样例真实 U-Net 隔离自检通过。GCC 编译 tools/verify-brush-cycle.c，模拟回调验证到时停止、跨计数器回绕。项目缺少主控固件，尚未接入实体电机或真机验证。
+
 # 2026-12-26 · 暂停续刷与今日进度动画
 
 暂停不足 5 秒时重启会继续累计，暂停时间不计入。连续暂停满 5 秒后，累计有效时长满 30 秒才计入一次。首页 showCalendarLog 用 700 毫秒动画同步圆环和百分比，开启减少动态效果时直接显示结果。硬件同成员同设备续刷须保存新 session_id，duration_sec 只上报当前段。/api/brush/end 返回 pending=true、counted=false。server/store.py 在读取 state 和 calendar 时按停振时间结算，无需补发结束。旧库启动时自动增加 segment_start、remainder_ms 两列。Pages 模拟仍只写浏览器，刷新整个工作台会清除未结算计时。
