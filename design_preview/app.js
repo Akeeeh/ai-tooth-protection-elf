@@ -109,7 +109,11 @@ function loadLocal(){
  loadedLocal=true;
  try{fixtures.unshift(...window.Stage4Demo.load().filter(r=>!fixtures.some(x=>x.id===r.id && x.memberId===r.memberId && x.dentition===r.dentition)));}catch(e){storageWarning=e.message;}
 }
-const mockDevice=window.BrushOrb.simulated?{connected:true,battery_percent:86,charging:false}:null;
+function simulatedDevice(power,connected){
+ return {connected,battery_percent:connected?({good:86,charging:42,low:6})[power]:null,
+         charging:connected?power==='charging':null};
+}
+let mockDevice=window.BrushOrb.simulated?simulatedDevice('good',true):null;
 let frameStatus=mockDevice;
 function batteryText(){
  const value=frameStatus?.battery_percent;
@@ -755,6 +759,17 @@ window.addEventListener('storage',e=>{
   el.outerHTML=avatar(m);
  }
 });
+if(mockDevice && parent!==window){
+ window.addEventListener('message',event=>{
+  if(event.source!==parent || event.origin!==location.origin || event.data?.type!=='preview-device')return;
+  const {power,connected}=event.data;
+  if(!['good','charging','low'].includes(power) || typeof connected!=='boolean')return;
+  mockDevice=simulatedDevice(power,connected);
+  showStatus(null);
+  if(['device','devices','scan'].includes(state.route))render();
+ });
+ parent.postMessage({type:'preview-device-ready'},location.origin);
+}
 window.addEventListener('pagehide',()=>{assistantChat.dispose();clearTimeout(scanTimer);cleanReportSnapshots?.();cleanModel?.();cleanDental?.();});
 window.PreviewMotion?.bindSwipe(()=>state.route,go,primaryNav.map(([id])=>id));
 render();
@@ -765,7 +780,50 @@ function initBrushPreview(){
  toggle.type='button';
  toggle.className='btn primary brush-demo-toggle';
  toggle.id='brush-demo-toggle';
- $('.toolbar .control-label').before(toggle);
+ const controls=document.createElement('div');
+ controls.className='brush-demo-controls';
+ controls.dataset.i18nSkip='';
+ controls.append(toggle);
+ $('.toolbar .control-label').before(controls);
+ // Device display presets are independent of the brushing clock and calendar.
+ let power='good',connected=true;
+ function sendDevice(frame){
+  frame.contentWindow.postMessage({type:'preview-device',power,connected},location.origin);
+ }
+ function choices(id,title,options,select){
+  const group=document.createElement('div');
+  group.className='segmented demo-choices';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-labelledby',id);
+  const caption=document.createElement('span');
+  caption.id=id;
+  caption.className='visually-hidden';
+  caption.dataset.i18nKey=title;
+  caption.textContent=tr(title);
+  group.append(caption);
+  const buttons=options.map(([value,key],index)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.dataset.preset=value;
+   button.dataset.i18nKey=key;
+   button.textContent=tr(key);
+   button.setAttribute('aria-pressed',String(index===0));
+   button.addEventListener('click',()=>{
+    select(value);
+    for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+    frames.forEach(sendDevice);
+   });
+   group.append(button);
+   return button;
+  });
+  controls.append(group);
+  return buttons;
+ }
+ const powerButtons=choices('demo-power','demoPower',[['good','powerGood'],['charging','powerCharging'],['low','powerLow']],value=>{power=value;});
+ choices('demo-link','demoLink',[['online','brushOnline'],['offline','brushOffline']],value=>{
+  connected=value==='online';
+  for(const button of powerButtons)button.disabled=!connected;
+ });
  const note=$('.bench-note span');
  note.dataset.i18nKey='orbSimShared';
  note.textContent=tr('orbSimShared');
@@ -791,6 +849,7 @@ function initBrushPreview(){
   if(event.origin!==location.origin)return;
   const frame=frames.find(f=>f.contentWindow===event.source);
   if(!frame)return;
+  if(event.data?.type==='preview-device-ready')sendDevice(frame);
   if(event.data?.type==='preview-member')selectedFrame=frame;
   if(event.data?.type==='preview-brush-ready')send(frame);
  });
