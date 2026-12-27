@@ -96,7 +96,7 @@ if (typeof window === 'undefined') {
 
   window.LiveApi = {
     toHtmlRecord, fetchLatest, saveRecord,
-    status:() => request('status'),
+    status:(deviceId = 'v6-demo') => request('status?' + new URLSearchParams({device_id:deviceId})),
     listRecords:(memberId, dentition) => request('records?' + new URLSearchParams(
       dentition ? {member_id:memberId, dentition} : {member_id:memberId})),
     brushCalendar:memberId=>request('brush/calendar?'+new URLSearchParams({member_id:memberId,device_id:'v6-demo'})),

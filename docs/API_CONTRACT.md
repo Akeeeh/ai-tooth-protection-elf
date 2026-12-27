@@ -78,6 +78,8 @@
 
 ## 4. 链路 ③ 服务器 ↔ App/网页（查询与记录）
 
+- 手机网关每 3 秒向 `POST /api/device/status` 提交 JSON `{"device_id":"v6-demo","connected":true,"battery_percent":86,"charging":false}`。仅在牙刷可更新数据时发送在线心跳，断连立即报 connected=false。电量为 0–100 整数，充电为布尔值，未知可省略。使用单进程内存，不写检测记录。
+- `GET /api/status?device_id=v6-demo` 返回 connected、battery_percent、charging 及本设备帧信息。显式上报优先，服务端按接收时间满 10 秒失效，离线电量和充电均为 null。未接入心跳的旧设备以最近成功推图或刷牙启停为在线依据，不能据此确认蓝牙连接。查询本身不续期。
 - `GET /api/status` → `{"connected":true,"last_frame_id":"...","last_vibration_level":2,"last_observed_at":"..."}`
 - `GET /api/latest?member_id=&device_id=` → 按两个必填参数和成员当前牙列查询最新 DetectionRecord，禁止回退到其他成员或牙列。返回与 `DetectionRecord.toJson()` 对齐的记录（字段见下表）
 - `POST /api/records` → 请求体为下表的 DetectionRecord JSON，成功返回保存后的完整 DetectionRecord（同 GET）；记录按成员+牙列隔离

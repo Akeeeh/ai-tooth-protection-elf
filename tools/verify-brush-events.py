@@ -8,6 +8,39 @@ from tempfile import TemporaryDirectory
 from fastapi.testclient import TestClient
 
 
+def verify_device_status(client, app):
+    from unittest.mock import patch
+
+    def report(**fields):
+        data = dict(device_id="v6-demo", connected=True, battery_percent=9, charging=False)
+        return client.post("/api/device/status", json={**data, **fields})
+
+    def read(device="v6-demo"):
+        return client.get("/api/status", params={"device_id": device}).json()
+
+    with patch.object(app, "perf_counter", return_value=10) as clock:
+        assert not read()["connected"]
+        app.note_activity("legacy")
+        assert read("legacy")["connected"] and read("legacy")["battery_percent"] is None
+        for bad in (-1, 101, True, "9", 3.5):
+            assert report(battery_percent=bad).status_code == 422
+        assert report(charging=1).status_code == report(connected="true").status_code == 422
+        assert report().json()["battery_percent"] == 9
+        assert not read("other")["connected"]
+        clock.return_value = 19.999
+        assert read()["connected"]
+        clock.return_value = 20
+        assert not read()["connected"] and read()["battery_percent"] is None
+        assert not read("legacy")["connected"]
+        assert report(charging=True, battery_percent=0).json()["charging"]
+        assert not report(connected=False).json()["connected"]
+        app.note_activity("v6-demo")
+        assert not read()["connected"] and read()["charging"] is None
+        assert report(battery_percent=100).json()["connected"]
+    app.device_reports.clear()
+    print("PASS: device status, validation, expiry, disconnect and recovery")
+
+
 def verify():
     server = Path(__file__).resolve().parents[1] / "server"
     with TemporaryDirectory() as folder:
@@ -18,6 +51,7 @@ def verify():
         import app
         assert app.store is store
         with TestClient(app.app) as client:
+            verify_device_status(client, app)
             user = dict(member_id="lin", device_id="v6-demo")
 
             def event(name, status=200, **data):
