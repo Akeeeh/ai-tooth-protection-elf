@@ -26,7 +26,6 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 inference_lock = asyncio.Lock()
 last_frame = None
-connected_at = None
 PRIMARY_FDI = [f"{q}{i}" for q in (5, 6, 7, 8) for i in range(1, 6)]
 
 
@@ -48,7 +47,7 @@ def summarize(teeth):
 async def frame(image: UploadFile, frame_id: str = Form(...), device_id: str = Form(...),
                 timestamp: datetime = Form(...), zone: str | None = Form(None),
                 member_id: Literal["lin", "you", "chen"] = Form("lin")):
-    global last_frame, connected_at
+    global last_frame
     if zone and zone not in QUADS and zone not in FDI:
         raise HTTPException(422, "Expected Q1-Q4 or permanent FDI")
     data = await image.read(5 * 1024 * 1024 + 1)
@@ -80,7 +79,7 @@ async def frame(image: UploadFile, frame_id: str = Form(...), device_id: str = F
         time=now, detectionTime=now, mode="日常清洁", isDemo=demo, demo=demo, teeth=teeth,
         coverageRate=mean, severity=severity, observedStatus=status)
     store.save_record(record)
-    connected_at = connected_at or now
+    note_activity(device_id)
     last_frame = dict(result=result, image=data, mask=png, inference_ms=elapsed, timestamp=timestamp, device_id=device_id,
                       member_id=member_id, zone=zone)
     logging.getLogger("uvicorn.error").info(
@@ -133,6 +132,7 @@ async def brush_start(payload: dict):
     if member_id not in ("lin", "you", "chen") or not isinstance(device_id, str) or not device_id:
         raise HTTPException(422, "Invalid member_id or device_id")
     session = store.start_brush(member_id, device_id, str(payload.get("mode") or "日常清洁"))
+    note_activity(device_id)
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
             "started_at": session["started_at"], "mode": session["mode"],
             "remaining_ms": session["remaining_ms"]}
@@ -156,6 +156,7 @@ async def brush_end(payload: dict):
     session = store.end_brush(member_id, device_id, payload.get("session_id"), duration_ms)
     if session is None:
         raise HTTPException(404, "No open brushing session")
+    note_activity(device_id)
     return {"session_id": session["session_id"], "member_id": member_id, "device_id": device_id,
             "started_at": session["started_at"], "ended_at": session["ended_at"],
             "duration_sec": session["duration_sec"], "mode": session["mode"],
@@ -172,11 +173,49 @@ async def brush_calendar(member_id: str = "lin", device_id: str | None = None):
     return {"member_id": member_id, "days": store.calendar_days(member_id, device_id)}
 
 
+DEVICE_TTL = 10
+device_reports = {}
+
+
+def note_activity(device_id, *, report=None):
+    previous = device_reports.get(device_id)
+    # A queued image or stop event cannot override a phone disconnect.
+    if report is None and previous and previous["explicit"]:
+        return
+    now = perf_counter()
+    online = report is None or report["connected"]
+    since = None
+    if online:
+        if previous and now - previous["seen"] < DEVICE_TTL:
+            since = previous["since"]
+        since = since or datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    device_reports[device_id] = dict(seen=now, since=since, explicit=report is not None,
+                                     power=report or {})
+
+
+@app.post("/api/device/status")
+async def report_status(payload: dict):
+    device = payload.get("device_id")
+    percent = payload.get("battery_percent")
+    charging = payload.get("charging")
+    if (not isinstance(device, str) or not device.strip() or type(payload.get("connected")) is not bool
+            or percent is not None and (type(percent) is not int or not 0 <= percent <= 100)
+            or charging is not None and type(charging) is not bool):
+        raise HTTPException(422, "Invalid device status")
+    note_activity(device, report={key: payload.get(key) for key in ("connected", "battery_percent", "charging")})
+    return await status(device)
+
+
 @app.get("/api/status")
-async def status():
-    result = last_frame["result"] if last_frame else {}
-    return dict(inference_ms=last_frame["inference_ms"] if last_frame else None,
-                isDemo=result.get("isDemo"), connected=last_frame is not None, connected_at=connected_at,
+async def status(device_id: str = "v6-demo"):
+    info = device_reports.get(device_id)
+    online = bool(info and info["since"] and perf_counter() - info["seen"] < DEVICE_TTL)
+    power = info["power"] if online else {}
+    frame = last_frame if last_frame and last_frame["device_id"] == device_id else None
+    result = frame["result"] if frame else {}
+    return dict(device_id=device_id, connected=online, connected_at=info["since"] if online else None,
+                battery_percent=power.get("battery_percent"), charging=power.get("charging"),
+                inference_ms=frame["inference_ms"] if frame else None, isDemo=result.get("isDemo"),
                 last_frame_id=result.get("frame_id"), last_observed_at=result.get("observed_at"),
                 last_vibration_level=result.get("vibration_level"), tooth_source=TOOTH_SOURCE)
 

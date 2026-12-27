@@ -82,7 +82,7 @@ const fixtures = members.flatMap(m => m.values.length ? [0,1,3,9,25,55].map((day
  return {id:`${m.id}-${i}`,memberId:m.id,dentition:m.dentition==='乳牙'?'primary':'permanent',date:date.toISOString().slice(0,10),time:i===0?'07:28':'21:10',values:m.values.map(v=>Math.min(100,Math.round(v*(1+i*.08)))),inventory:m.inventory,demo:true};
 }) : []);
 let storageWarning='';
-const liveReady=window.BrushOrb.simulated?Promise.resolve(null):import(new URL('live-api.js?v=brush-orb',document.currentScript?.src || location.href).href)
+const liveReady=window.BrushOrb.simulated?Promise.resolve(null):import(new URL('live-api.js?v=power1',document.currentScript?.src || location.href).href)
  .then(()=>window.LiveApi).catch(()=>null);
 let liveRow=null, syncVersion=0, loadedLocal=false, syncScope='';
 async function refreshLiveData(){
@@ -109,26 +109,50 @@ function loadLocal(){
  loadedLocal=true;
  try{fixtures.unshift(...window.Stage4Demo.load().filter(r=>!fixtures.some(x=>x.id===r.id && x.memberId===r.memberId && x.dentition===r.dentition)));}catch(e){storageWarning=e.message;}
 }
-let frameStatus=null;
+const mockDevice=window.BrushOrb.simulated?{connected:true,battery_percent:86,charging:false}:null;
+let frameStatus=mockDevice;
+function batteryText(){
+ const value=frameStatus?.battery_percent;
+ return frameStatus?.connected && Number.isInteger(value) && value>=0 && value<=100?value+'%':'—';
+}
+function showStatus(status){
+ frameStatus=mockDevice || (navigator.onLine && status?.device_id==='v6-demo'?status:null);
+ state.connected=frameStatus?.connected===true;
+ updateHome();
+}
 async function refreshFrameBar(){
  let delay=1500;
  try{
   if(!document.hidden && state.route==='home'){
    const api=await liveReady;
-   frameStatus=await api?.status().catch(()=>null);
-   if(frameStatus)delay=350;
-   updateHome();
+   showStatus(await api?.status().catch(()=>null));
+   if(frameStatus && !mockDevice)delay=350;
   }
  }finally{setTimeout(refreshFrameBar,delay);}
 }
+window.addEventListener('offline',()=>showStatus(null));
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){showStatus(null);void syncLive();}
+});
 queueMicrotask(refreshFrameBar);
 queueMicrotask(()=>{void refreshLiveData();});
 function renderFrameBar(pill){
  const connected=frameStatus?.connected===true;
- const running=!!document.querySelector('.brush-orb.running');
- const text=window.BrushOrb.simulated?tr(running?'orbSimActive':'orbSimIdle'):running?tr('orbRunning'):I.language==='en'?(connected?'Connected':'Disconnected'):(connected?'已连接':'未连接');
+ const text=tr(connected?'brushOnline':'brushOffline');
  if(pill.textContent!==text)pill.textContent=text;
- pill.classList.toggle('dot',connected||running);
+ pill.classList.toggle('online',connected);
+ const power=pill.parentElement.querySelector('.brush-power');
+ const value=batteryText(), known=value!=='—';
+ const charging=connected && frameStatus.charging===true;
+ const low=known && frameStatus.charging===false && frameStatus.battery_percent<10;
+ const key=charging?'powerCharging':low?'powerLow':!known?'powerUnknown':frameStatus.charging===false?'powerGood':'powerLabel';
+ const powerLabel=tr(key);
+ const number=power.querySelector('b'), caption=power.querySelector('span');
+ if(number.textContent!==value)number.textContent=value;
+ if(caption.textContent!==powerLabel)caption.textContent=powerLabel;
+ power.classList.toggle('low',low);
+ power.classList.toggle('charging',charging);
+ power.style.setProperty('--charge',known?value:'0%');
  const meta=pill.parentElement;
  let bar=meta.parentElement.querySelector('[data-frame-status]');
  if(!bar){
@@ -139,7 +163,7 @@ function renderFrameBar(pill){
   meta.after(bar);
  }
  if(window.BrushOrb.simulated){
-  const hint=tr('orbSimHint');
+  const hint=tr('powerPreview')+' · '+tr('orbSimHint');
   if(bar.textContent!==hint)bar.textContent=hint;
   return;
  }
@@ -151,7 +175,7 @@ function renderFrameBar(pill){
 function updateHome(){
  const card=document.querySelector('.focus-card');
  if(!card || state.route!=='home')return;
- const pill=document.querySelector('.brush-meta .pill');
+ const pill=document.querySelector('.brush-meta .brush-link');
  if(pill)renderFrameBar(pill);
  const row=liveRow;
  if(!row || row.memberId!==state.memberId || row.dentition!==displayDentition())return;
@@ -166,11 +190,13 @@ async function syncLive(){
  syncScope=id+':'+dentition;
  const api=await liveReady;
  const status=await api?.status().catch(()=>null);
- const row=status?.connected===true ? await api.fetchLatest(id,dentition).catch(()=>null) : null;
+ if(version!==syncVersion)return;
+ const previous=state.connected, previousPower=batteryText();
+ showStatus(status);
+ const row=status?.last_frame_id!=null ? await api.fetchLatest(id,dentition).catch(()=>null) : null;
  if(version!==syncVersion || id!==state.memberId || dentition!==displayDentition())return;
- const connected=status?.connected===true;
- const changed=connected!==state.connected || row?.id!==liveRow?.id || !!row!==!!liveRow;
- state.connected=connected;
+ const changed=(state.route!=='home' && (previous!==state.connected || previousPower!==batteryText())) ||
+  row?.id!==liveRow?.id || !!row!==!!liveRow;
  if(liveRow && fixtures.includes(liveRow))fixtures.splice(fixtures.indexOf(liveRow),1);
  liveRow=row;
  loadLocal();
@@ -187,7 +213,7 @@ queueMicrotask(()=>{
  });
  observer.observe(document.body,{childList:true,subtree:true});
  void syncLive();
- setInterval(()=>{if(!document.hidden && state.route==='home')void syncLive();},5000);
+ setInterval(()=>{if(!document.hidden)void syncLive();},5000);
  window.addEventListener('online',syncLive);
  window.addEventListener('focus',syncLive);
 });
@@ -429,7 +455,10 @@ function home(){
  return `<div class="home-board">
   <section class="home-hero brush-main">
    <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1></div>
-   <div class="brush-meta"><span class="pill dot">${state.connected?'已连接':'未连接'}</span><span>${icon('battery')}86%</span><span>V6</span></div>
+   <div class="brush-meta" role="status" data-i18n-skip>
+    <div class="brush-power"><b>—</b><span>${tr('powerUnknown')}</span></div>
+    <span class="brush-link">${tr('brushOffline')}</span>
+   </div>
    ${model(true)}
   </section>
   <section class="card brush-today">
@@ -499,11 +528,11 @@ function health(record=latestRecord(),detail=false){
 }
 function archive(){return window.Stage5View.archive({records:visibleRecords(),members,memberId:state.memberId,days:state.archiveRange})+(storageWarning?'<p class="notice warning">'+esc(storageWarning)+'</p>':'');}
 function trends(){return window.Stage5View.trends({records:visibleRecords(),members,memberId:state.memberId,days:state.range});}
-function deviceDetail(){return heading('我的 AI 智能牙刷','设备状态与刷头管理',button('返回设备','route:devices','','back'))+`<section class="card device-card">${model()}<div class="device-info"><div class="row between"><h2 data-i18n-skip>${esc(deviceName())}</h2><span class="pill dot">${state.connected?'已连接':'未连接'}</span></div><p class="muted small">U 形刷头 / 深色手柄 · 家庭共用 · 型号 V6</p><div class="device-stats">${stat('86%','电量')}${stat('32 天','刷头已用')}${stat('58 天','剩余周期')}</div>${button(state.connected?'断开连接':'连接','connect','soft','bluetooth')}</div></section><div class="split space"><section class="card"><h2>设备设置</h2><button class="list-row" data-action="mode-picker"><span class="tile-icon">${icon('spark')}</span><span class="grow">刷牙模式<br><small class="muted">${state.brushMode}</small></span>${icon('arrow')}</button>${list('user','家庭成员','共用设备，记录按成员区分','family')}<button class="list-row" data-action="head-reset"><span class="tile-icon">${icon('device')}</span><span class="grow">刷头更换记录<br><small class="muted">查看刷头使用周期</small></span>${icon('arrow')}</button></section><div class="stack">${button('搜索新设备','pair','soft','plus')}</div></div>`;}
+function deviceDetail(){return heading('我的 AI 智能牙刷','设备状态与刷头管理',button('返回设备','route:devices','','back'))+`<section class="card device-card">${model()}<div class="device-info"><div class="row between"><h2 data-i18n-skip>${esc(deviceName())}</h2><span class="pill ${state.connected?'dot':''}">${state.connected?'已连接':'未连接'}</span></div><p class="muted small">U 形刷头 / 深色手柄 · 家庭共用 · 型号 V6</p><div class="device-stats">${stat(batteryText(),'电量')}${stat('32 天','刷头已用')}${stat('58 天','剩余周期')}</div>${button(state.connected?'断开连接':'连接','connect','soft','bluetooth')}</div></section><div class="split space"><section class="card"><h2>设备设置</h2><button class="list-row" data-action="mode-picker"><span class="tile-icon">${icon('spark')}</span><span class="grow">刷牙模式<br><small class="muted">${state.brushMode}</small></span>${icon('arrow')}</button>${list('user','家庭成员','共用设备，记录按成员区分','family')}<button class="list-row" data-action="head-reset"><span class="tile-icon">${icon('device')}</span><span class="grow">刷头更换记录<br><small class="muted">查看刷头使用周期</small></span>${icon('arrow')}</button></section><div class="stack">${button('搜索新设备','pair','soft','plus')}</div></div>`;}
 
 const scanSteps=[['设备状态','查看连接状态和电量。'],['采集顺序','先上牙，再下牙。'],['有效帧筛选','查看筛选步骤。'],['分析进度','等待进度完成。'],['加载检测结果','查看当前成员的牙位数据。'],['展示检测结果','在结果页点击保存，写入档案。']];
 function beginScan(){clearTimeout(scanTimer);state.session={memberId:state.memberId,age:member().age,mode:state.brushMode};state.draft=null;state.scanBusy=false;state.scanStep=0;if(state.route==='scan')render();else go('scan');}
-function scan(){const i=state.scanStep,step=scanSteps[i];return heading('检测流程',member().name+' · '+deviceName()+' · '+(state.session?.mode||state.brushMode))+`<div class="flow-layout stage4-scan"><section class="card flow-card" aria-busy="${state.scanBusy}"><span class="step-count">第 ${i+1} / 6 步</span><div class="scan-visual" data-step="${i}">${icon(i===3?'spark':'scan')}<span class="scan-line"></span></div><h2 class="flow-title" aria-live="polite">${step[0]}</h2><p class="muted">${step[1]}</p>${i===0?'<p class="notice">'+(state.connected?'已连接 · 86% 电量':'未连接，请先连接后继续')+'</p>':''}<div class="flow-steps">${scanSteps.map((s,n)=>'<div class="flow-step '+(n<=i?'active':'')+'"><b>'+(n+1)+'. '+s[0]+'</b>'+(n<i?'已完成':n===i?'当前步骤':'待开始')+'</div>').join('')}</div><div class="flow-actions">${i===0&&!state.connected?button('连接','scan-connect','primary'):state.scanBusy?'<button class="btn primary" disabled>正在分析…</button>':button(i===5?'查看检测结果':i===3?'开始分析':'继续','scan-next','primary')}${button('重新开始','scan-reset')}${button('取消检测','scan-cancel')}</div></section><div class="notice warning space">重新开始或切换成员会丢弃未保存草稿。</div></div>`;}
+function scan(){const i=state.scanStep,step=scanSteps[i];return heading('检测流程',member().name+' · '+deviceName()+' · '+(state.session?.mode||state.brushMode))+`<div class="flow-layout stage4-scan"><section class="card flow-card" aria-busy="${state.scanBusy}"><span class="step-count">第 ${i+1} / 6 步</span><div class="scan-visual" data-step="${i}">${icon(i===3?'spark':'scan')}<span class="scan-line"></span></div><h2 class="flow-title" aria-live="polite">${step[0]}</h2><p class="muted">${step[1]}</p>${i===0?'<p class="notice">'+(state.connected?tr('brushOnline')+' · '+batteryText():'未连接，请先连接后继续')+'</p>':''}<div class="flow-steps">${scanSteps.map((s,n)=>'<div class="flow-step '+(n<=i?'active':'')+'"><b>'+(n+1)+'. '+s[0]+'</b>'+(n<i?'已完成':n===i?'当前步骤':'待开始')+'</div>').join('')}</div><div class="flow-actions">${i===0&&!state.connected?button('连接','scan-connect','primary'):state.scanBusy?'<button class="btn primary" disabled>正在分析…</button>':button(i===5?'查看检测结果':i===3?'开始分析':'继续','scan-next','primary')}${button('重新开始','scan-reset')}${button('取消检测','scan-cancel')}</div></section><div class="notice warning space">重新开始或切换成员会丢弃未保存草稿。</div></div>`;}
 async function advanceScan(){
  if(state.scanBusy)return;
  if(!state.session){beginScan();return;}
