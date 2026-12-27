@@ -6,6 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
 
+import 'data/models.dart';
+import 'data/mock_repository.dart';
+import 'lan/stub.dart' if (dart.library.io) 'lan/pages.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   // Warm the asset-bundle cache before users take the Web demo offline.
@@ -34,5 +38,7 @@ void main() {
     yield LicenseEntryWithLineBreaks(['Noto Serif'],
         await rootBundle.loadString('assets/licenses/NotoSerif-OFL.txt'));
   });
-  runApp(const ProviderScope(child: ToothElfApp()));
+  runApp(ProviderScope(overrides: [
+    if (lanMode) repositoryProvider.overrideWithValue(lanRepository)
+  ], child: const ToothElfApp()));
 }

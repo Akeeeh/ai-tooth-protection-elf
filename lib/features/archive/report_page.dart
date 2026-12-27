@@ -110,18 +110,19 @@ class _ReportPageState extends ConsumerState<ReportPage> {
       });
     });
     final id = selectedMember ?? ref.watch(memberIdProvider),
-        member = familyMembers.firstWhere((m) => m.id == id);
+        member = ref.watch(householdProvider).firstWhere((m) => m.id == id);
     String t(String zh, String en) =>
         CareLocalizations.translate(zh, english ? 'en' : 'zh');
     return StackGap(children: [
-      const PageHeading('一份可以回看的护理摘要', '客观数据报告 · Demo / 演示数据 · 不生成护理建议或诊断'),
+      const PageHeading('一份可以回看的护理摘要',
+          lanMode ? '手选牙位的图像估算 · 不用于诊断' : '客观数据报告 · Demo / 演示数据 · 不生成护理建议或诊断'),
       GlassCard(
           child: StackGap(gap: 16, children: [
         CareSelect<String>(
             value: id,
             decoration: careInputDecoration(context, labelText: '报告成员'),
             items: [
-              for (final m in familyMembers)
+              for (final m in ref.watch(householdProvider))
                 DropdownMenuItem(value: m.id, child: CareText(m.name))
             ],
             onChanged: busy ? null : (v) => setState(() => selectedMember = v)),
@@ -165,7 +166,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                             fontSize: CareTokens.titleCompact,
                             color: context.care.deep,
                             fontWeight: FontWeight.w400)),
-                    const Pill('Demo / 演示数据'),
+                    const Pill(lanMode ? 'U-Net · 图像估算' : 'Demo / 演示数据'),
                     CareText(
                         '${t('成员', 'Member')}: ${member.name} · ${member.age} ${t('岁', 'years')}'),
                     CareText(
@@ -184,8 +185,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                           'No records; model views are not generated. Unknown does not mean zero.')),
                     if (latest != null && latest.dentition == null)
                       const Notice('最新记录牙列待核实，模型截图不可生成；不按当前年龄补号。'),
-                    const Notice(
-                        'PDF包含全部所选记录的逐牙位数值、演示分档、趋势、未观测区域和Demo边界；不生成护理建议或诊断。'),
+                    const Notice(lanMode
+                        ? 'PDF 包含各次估算、趋势和未观测区域，不代表临床诊断。'
+                        : 'PDF包含全部所选记录的逐牙位数值、演示分档、趋势、未观测区域和Demo边界；不生成护理建议或诊断。'),
                   ]))),
               if (requiresModel)
                 SectionCard('牙齿模型三视角',

@@ -3,13 +3,14 @@
 Database lives at server/data/teeth_live.db and is excluded from Git via
 server/data/.gitignore. All public functions are thread-safe for FastAPI.
 """
+import os
 import json
 import sqlite3
 import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent / "data" / "teeth_live.db"
+DB_PATH = Path(os.environ.get("TOOTH_LAN_DB") or Path(__file__).resolve().parent / "data" / "teeth_live.db")
 _lock = threading.Lock()
 
 RECORD_FIELDS = (
