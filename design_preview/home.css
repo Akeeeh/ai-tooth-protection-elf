@@ -106,28 +106,28 @@ html[lang=en] .focus-card .focus-today { font-size:var(--fs-section); }
 
 /* Compact battery indicator on the home card. */
 .brush-main .brush-meta { justify-content:space-between; gap:8px; flex-wrap:wrap; }
-.brush-power { display:flex; align-items:center; gap:10px; --ink:var(--green); --rail:var(--track); }
+.brush-power { --ink:var(--green); --rail:#a8d8c4; }
 .brush-power::before {
- content:""; width:32px; aspect-ratio:1; flex:none; border-radius:50%;
+ content:""; width:18px; aspect-ratio:1; flex:none; border-radius:50%;
  background:conic-gradient(var(--ink) var(--charge,0%),var(--rail) 0);
- mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3px));
+ mask:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));
 }
-.brush-power.low { --ink:#dc3848; --rail:#ffc1c6; color:#b32537; }
 .brush-power.charging::before {
  background:conic-gradient(from 30deg,var(--rail),var(--ink) 75%,var(--rail) 76%);
  animation:brush-charge 1.4s linear infinite;
 }
 @keyframes brush-charge { to { transform:rotate(1turn); } }
 @media (prefers-reduced-motion:reduce) { .brush-power.charging::before { animation:none; } }
-.brush-meta .brush-link {
- padding:7px 13px; gap:8px; border-radius:999px; white-space:nowrap;
+.brush-meta :is(.brush-power,.brush-link) {
+ display:flex; align-items:center; min-height:34px; padding:6px 13px; gap:8px; border-radius:999px; white-space:nowrap;
  background:#eef1f3; color:#55616a;
 }
 .brush-link::before { content:""; width:8px; height:8px; border-radius:50%; background:#919ba4; }
-.brush-link.online { background:#e3f7ee; color:#106144; }
+.brush-link.online,.brush-power:has(+ .brush-link.online) { background:#e3f7ee; color:#106144; }
+.brush-power:not(:has(+ .brush-link.online)) { --rail:#aeb8c1; }
+.brush-meta .brush-power.low { background:#ffe9ec; --ink:#dc3848; --rail:#ffb6bd; color:#b32537; }
 .brush-link.online::before { background:#12bf74; box-shadow:0 0 0 3px #16ca7920,0 0 9px #13c777aa; }
 @media(max-width:600px) {
- .brush-power { gap:7px; }
- .brush-power::before { width:28px; }
- .brush-meta .brush-link { padding:6px 10px; }
+ .brush-power::before { width:16px; }
+ .brush-meta :is(.brush-power,.brush-link) { min-height:30px; padding:5px 10px; gap:7px; }
 }
