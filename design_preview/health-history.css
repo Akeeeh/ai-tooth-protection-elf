@@ -7,7 +7,6 @@
 .health-entry:hover { border-color:var(--green); }
 .health-assistant-card .section-caption { margin:12px 0; }
 .health-history-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); }
-.health-history-caption strong { font-size:var(--fs-section); }
 .health-history-card .s5-chart { margin:8px 0 0; }
 .health-history-card .section-caption { margin-bottom:0; }
 .health-history-empty { padding:24px 0; color:var(--muted); }
@@ -17,7 +16,7 @@
 .health-history-layout > .card { min-width:0; }
 .health-history-stats { display:flex; flex-wrap:wrap; gap:24px; margin:24px 0; }
 .health-history-stats > div { flex:1 1 120px; }
-.health-history-stats strong { display:block; font-size:var(--fs-section); font-weight:var(--fw-bold); }
+.health-history-stats strong { display:block; }
 .health-history-stats small { display:block; margin-top:6px; color:var(--muted); font-size:var(--fs-caption); }
 .health-daily-values { border-top:1px solid var(--line); margin-top:20px; padding-top:16px; }
 .health-daily-values summary { cursor:pointer; min-height:44px; }
@@ -32,7 +31,6 @@
   .health-history-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
 }
 @media(max-width:599px) {
-  .health-history-card .s5-chart text, .health-month-card .s5-chart text { font-size:var(--fs-section); }
   .health-history-stats { gap:16px; margin:20px 0; }
   .health-history-stats > div { flex-basis:100px; }
   .health-recent-record { gap:8px; }

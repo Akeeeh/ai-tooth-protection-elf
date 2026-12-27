@@ -36,6 +36,7 @@ HTML stage6_v1.24 在五卡首页、刷牙日历与牙齿健康页上新增健�
 | 修改目标 | 优先查看的文件 / 目录 |
 | --- | --- |
 | HTML页面、导航和演示入口 | [app.js](../design_preview/app.js)、[index.html](../design_preview/index.html) |
+| 全站字号与线性图标 | [字体规范](TYPOGRAPHY.md)、最后加载的 design_preview/typography.css。运行 node tools/verify-typography.cjs，检查首页、日历、个人页、健康数据、牙模图标、中英文和打印。 |
 | HTML颜色、间距、字体和交互 | [Design System](../design_preview/DESIGN_SYSTEM.md)、[styles.css](../design_preview/styles.css)、[typography.css](../design_preview/typography.css)、[interaction-motion.js](../design_preview/interaction-motion.js) |
 | HTML检测数据 | [stage4-data.js](../design_preview/stage4-data.js) |
 | HTML档案趋势 / 助手 | [stage5-data.js](../design_preview/stage5-data.js)、[stage5-view.js](../design_preview/stage5-view.js) / [assistant-service.js](../design_preview/assistant-service.js)、[assistant-view.js](../design_preview/assistant-view.js) |

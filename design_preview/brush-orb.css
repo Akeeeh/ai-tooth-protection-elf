@@ -10,10 +10,10 @@
 }
 .toolbar .demo-choices { border-radius:24px; max-width:100%; }
 .toolbar .demo-choices button {
- border-radius:20px; padding:6px 10px; min-height:36px; font-size:var(--fs-note);
+ border-radius:20px; padding:6px 10px; min-height:36px; font-size:var(--fs-button);
 }
 .toolbar .demo-choices button[aria-pressed="true"] {
- background:var(--deep); color:white; box-shadow:0 3px 10px #15584316;
+ background:var(--deep); color:var(--text-on-dark); box-shadow:0 3px 10px #15584316;
 }
 .toolbar .demo-choices button:disabled { opacity:.5; cursor:default; }
 @media(max-width:760px){
@@ -26,10 +26,18 @@
  min-height:44px; padding:10px 18px; border-radius:24px; white-space:nowrap;
 }
 .toolbar .brush-demo-toggle::before {
- content:""; width:0; height:0; border:6px solid transparent; border-left:10px solid currentColor; border-right:0;
+ content:""; width:12px; height:14px; background:currentColor;
+ /* Inset the three edges by the shared stroke, including the sloped sides. */
+ --edge:var(--icon-stroke);
+ clip-path:polygon(evenodd, 0 0, 100% 50%, 0 100%, 0 0,
+   var(--edge) calc(1.74 * var(--edge)), calc(100% - 2 * var(--edge)) 50%,
+   var(--edge) calc(100% - 1.74 * var(--edge)), var(--edge) calc(1.74 * var(--edge)));
 }
 .toolbar .brush-demo-toggle[aria-pressed="true"]::before {
- width:11px; height:11px; border:0; border-radius:2px; background:currentColor;
+ clip-path:none; background:linear-gradient(to right,
+   transparent 15%, currentColor 15% calc(15% + var(--icon-stroke)),
+   transparent calc(15% + var(--icon-stroke)) calc(85% - var(--icon-stroke)),
+   currentColor calc(85% - var(--icon-stroke)) 85%, transparent 85%);
 }
 .brush-orb.dragging { cursor:grabbing; transition:none; }
 .brush-orb > * { pointer-events:none; }
@@ -51,10 +59,9 @@
  content:""; position:absolute; inset:0; border-radius:50%;
  box-shadow:inset 0 0 6px 3px #ffffffeb,inset 1px 3px 14px 4px #ffffff94;
 }
-.orb-tooth { width:39%; height:41%; fill:white; stroke:white; stroke-width:3.2; stroke-linejoin:round; filter:drop-shadow(0 2px 3px #34479752); }
-.brush-orb.running .orb-tooth { fill:none; }
+.orb-tooth { width:39%; height:41%; color:var(--text-main); }
 .brush-orb .orb-glass span {
- color:#17355d; font-size:var(--fs-note); font-weight:var(--fw-bold); line-height:var(--lh-control);
+ color:var(--text-main); font-size:var(--fs-note); font-weight:var(--fw-bold); line-height:var(--lh-control);
  font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #fff9;
 }
 .orb-water { position:absolute; inset:0; z-index:-1; transform:translateY(calc(100% - var(--water,0%))); transition:transform .45s linear; }
