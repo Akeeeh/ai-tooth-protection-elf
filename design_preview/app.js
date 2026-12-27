@@ -437,8 +437,8 @@ function home(){
   <section class="home-hero brush-main">
    <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1></div>
    <div class="brush-meta" role="status" data-i18n-skip>
-    <div class="brush-power"><span>${tr('powerUnknown')}</span></div>
     <span class="brush-link">${tr('brushOffline')}</span>
+    <div class="brush-power"><span>${tr('powerUnknown')}</span></div>
    </div>
    ${mockDevice?'<div class="section-caption" data-i18n-skip>'+tr('powerPreview')+' · '+tr('orbSimHint')+'</div>':''}
    ${model(true)}
