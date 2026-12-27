@@ -14,7 +14,7 @@
 
 中文、正文英文和普通数字依次使用 PingFang SC、Microsoft YaHei、Noto Sans SC、sans-serif。英文主标题和品牌名使用 Georgia、Noto Serif、serif。浅底正文 #333，说明 #56646e，深底白字。状态色保留。紧凑进度环和悬浮计时使用正文或说明字号加粗，完整统计值用数据档。
 
-界面图标由 `--icon-stroke` 和 `--icon-baseline` 控制。牙模工具栏与复位通过 CSS path 指定中心线，原始 SVG 保留。图表、牙位图、插画及品牌标识独立。按 `node tools/verify-typography.cjs` 检查 CSS。浏览器还应覆盖英文报告标题和打印、缩窄、语言切换及成员切换。
+界面图标由 `--icon-stroke` 和 `--icon-baseline` 控制。悬浮球牙齿和计时文字固定白色，运行时线框，非运行时实心，保留原渐变和计时逻辑。牙模工具栏与复位通过 CSS path 指定中心线，原始 SVG 保留。图表、牙位图、插画及品牌标识独立。按 `node tools/verify-typography.cjs` 检查 CSS。浏览器还应覆盖英文报告标题和打印、缩窄、语言切换及成员切换。
 
 # 原生字体迁移 · stage6_v2.0 / 0.6.0+20
 
