@@ -120,7 +120,7 @@ function showStatus(status){
  state.connected=frameStatus?.connected===true;
  updateHome();
 }
-async function refreshFrameBar(){
+async function refreshBrushStatus(){
  let delay=1500;
  try{
   if(!document.hidden && state.route==='home'){
@@ -128,15 +128,15 @@ async function refreshFrameBar(){
    showStatus(await api?.status().catch(()=>null));
    if(frameStatus && !mockDevice)delay=350;
   }
- }finally{setTimeout(refreshFrameBar,delay);}
+ }finally{setTimeout(refreshBrushStatus,delay);}
 }
 window.addEventListener('offline',()=>showStatus(null));
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden){showStatus(null);void syncLive();}
 });
-queueMicrotask(refreshFrameBar);
+queueMicrotask(refreshBrushStatus);
 queueMicrotask(()=>{void refreshLiveData();});
-function renderFrameBar(pill){
+function renderBrushStatus(pill){
  const connected=frameStatus?.connected===true;
  const text=tr(connected?'brushOnline':'brushOffline');
  if(pill.textContent!==text)pill.textContent=text;
@@ -147,36 +147,17 @@ function renderFrameBar(pill){
  const low=known && frameStatus.charging===false && frameStatus.battery_percent<10;
  const key=charging?'powerCharging':low?'powerLow':!known?'powerUnknown':frameStatus.charging===false?'powerGood':'powerLabel';
  const powerLabel=tr(key);
- const number=power.querySelector('b'), caption=power.querySelector('span');
- if(number.textContent!==value)number.textContent=value;
+ const caption=power.querySelector('span');
  if(caption.textContent!==powerLabel)caption.textContent=powerLabel;
  power.classList.toggle('low',low);
  power.classList.toggle('charging',charging);
  power.style.setProperty('--charge',known?value:'0%');
- const meta=pill.parentElement;
- let bar=meta.parentElement.querySelector('[data-frame-status]');
- if(!bar){
-  bar=document.createElement('div');
-  bar.dataset.frameStatus='';
-  bar.className='section-caption';
-  bar.setAttribute('role','status');
-  meta.after(bar);
- }
- if(window.BrushOrb.simulated){
-  const hint=tr('powerPreview')+' · '+tr('orbSimHint');
-  if(bar.textContent!==hint)bar.textContent=hint;
-  return;
- }
- const id=frameStatus?.last_frame_id, level=frameStatus?.last_vibration_level;
- const ready=connected && id!=null && Number.isInteger(level) && level>=0 && level<=4;
- const label=I.language==='en'?(ready?(frameStatus.isDemo?'Demo · ':'')+'Frame '+id+' · Vibration '+level:'Frame — · Vibration —'):ready?(frameStatus.isDemo?'演示 · ':'')+'帧号 '+id+' · 振动 '+level+' 档':'帧号 — · 振动 —';
- if(bar.textContent!==label)bar.textContent=label;
 }
 function updateHome(){
  const card=document.querySelector('.focus-card');
  if(!card || state.route!=='home')return;
  const pill=document.querySelector('.brush-meta .brush-link');
- if(pill)renderFrameBar(pill);
+ if(pill)renderBrushStatus(pill);
  const row=liveRow;
  if(!row || row.memberId!==state.memberId || row.dentition!==displayDentition())return;
  const title=card.querySelector('.focus-today strong');
@@ -456,9 +437,10 @@ function home(){
   <section class="home-hero brush-main">
    <div class="brush-line"><h1 tabindex="-1">我的 AI 智能牙刷</h1></div>
    <div class="brush-meta" role="status" data-i18n-skip>
-    <div class="brush-power"><b>—</b><span>${tr('powerUnknown')}</span></div>
+    <div class="brush-power"><span>${tr('powerUnknown')}</span></div>
     <span class="brush-link">${tr('brushOffline')}</span>
    </div>
+   ${mockDevice?'<div class="section-caption" data-i18n-skip>'+tr('powerPreview')+' · '+tr('orbSimHint')+'</div>':''}
    ${model(true)}
   </section>
   <section class="card brush-today">
