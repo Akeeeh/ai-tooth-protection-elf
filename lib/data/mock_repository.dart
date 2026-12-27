@@ -174,8 +174,11 @@ final repositoryProvider =
 final recordsProvider = FutureProvider<List<DetectionRecord>>(
     (ref) => ref.watch(repositoryProvider).load());
 final memberIdProvider = StateProvider<String>((ref) => 'lin');
-final memberProvider = Provider<FamilyMember>((ref) =>
-    familyMembers.firstWhere((m) => m.id == ref.watch(memberIdProvider)));
+final householdProvider =
+    StateProvider<List<FamilyMember>>((ref) => familyMembers);
+final memberProvider = Provider<FamilyMember>((ref) => ref
+    .watch(householdProvider)
+    .firstWhere((m) => m.id == ref.watch(memberIdProvider)));
 final memberRecordsProvider =
     Provider<AsyncValue<List<DetectionRecord>>>((ref) {
   final id = ref.watch(memberIdProvider);

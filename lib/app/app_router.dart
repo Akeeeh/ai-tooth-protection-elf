@@ -12,6 +12,9 @@ import '../features/flows/flow_pages.dart';
 import '../features/assistant/assistant_page.dart';
 import '../ui/app_shell.dart';
 
+import '../data/models.dart';
+import '../lan/stub.dart' if (dart.library.io) '../lan/pages.dart';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   var lastSection = 0;
   int section(String path) => path == '/home'
@@ -32,8 +35,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   }
 
   final router = GoRouter(
-    initialLocation: '/welcome',
+    initialLocation: lanMode ? '/pair' : '/welcome',
     routes: [
+      if (lanMode) GoRoute(path: '/pair', builder: (c, s) => lanPage('pair')),
       GoRoute(path: '/', redirect: (context, state) => '/welcome'),
       GoRoute(
           path: '/welcome',
@@ -49,8 +53,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           routes: [
             GoRoute(
                 path: '/home',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: HomePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('home'))
+                        : const CarePage(child: HomePage()))),
             GoRoute(
                 path: '/health',
                 pageBuilder: (context, state) =>
@@ -72,40 +79,64 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     state, const CarePage(child: ArchivePage(trends: true)))),
             GoRoute(
                 path: '/devices',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: DevicesPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('device'))
+                        : const CarePage(child: DevicesPage()))),
             GoRoute(
                 path: '/device',
                 pageBuilder: (context, state) => slide(
-                    state, const CarePage(child: DevicesPage(detail: true)))),
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('device'))
+                        : const CarePage(child: DevicesPage(detail: true)))),
             GoRoute(
                 path: '/profile',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ProfilePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('profile'))
+                        : const CarePage(child: ProfilePage()))),
             GoRoute(
                 path: '/family',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: FamilyPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('profile'))
+                        : const CarePage(child: FamilyPage()))),
             GoRoute(
                 path: '/language',
                 pageBuilder: (context, state) =>
                     slide(state, const CarePage(child: LanguagePage()))),
             GoRoute(
                 path: '/brushing',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: BrushingPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('brush'))
+                        : const CarePage(child: BrushingPage()))),
             GoRoute(
                 path: '/scan',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ScanPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('scan'))
+                        : const CarePage(child: ScanPage()))),
             GoRoute(
                 path: '/result',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ResultPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('scan'))
+                        : const CarePage(child: ResultPage()))),
             GoRoute(
                 path: '/assistant',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: AssistantPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('assistant'))
+                        : const CarePage(child: AssistantPage()))),
             GoRoute(
                 path: '/report',
                 pageBuilder: (context, state) =>
