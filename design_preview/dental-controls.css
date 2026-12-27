@@ -1,7 +1,7 @@
 /* stage3C_v1.3: one reset button inside the model viewport. */
 .dental-viewport { position: relative; }
 .dental-reset { position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;border:1px solid rgba(175,196,207,.26);background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 3px 10px rgba(44,94,64,.08);cursor:pointer;touch-action:manipulation; }
-.dental-reset svg { display:block;width:28px;height:28px;fill:currentColor;stroke:none; }
+.dental-reset svg { display:block;width:28px;height:28px; }
 .dental-reset:disabled { opacity:.5;cursor:wait; }
 .dental-reset:focus-visible { outline:2px solid var(--deep);outline-offset:3px; }
 .dental-reset:active { transform:scale(.95); }
