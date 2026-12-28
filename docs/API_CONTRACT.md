@@ -37,8 +37,8 @@
 | 待新建推图脚本 | `F:/WorkBuddy_workplace/AI护牙原型梳理/ai-tooth-protection-elf/server/push_frames.py` | P1 建 |
 | 待新建推理模块 | `F:/WorkBuddy_workplace/AI护牙原型梳理/ai-tooth-protection-elf/server/infer.py` | P2 建 |
 | 待新建网页适配层 | `F:/WorkBuddy_workplace/AI护牙原型梳理/ai-tooth-protection-elf/design_preview/live-api.js` | P3 建，含 `fetchLatest()` / `toHtmlRecord()` |
-| 模型侧权重 | `F:/GPTworkplace/smart_toothbrash/multi_tooth_training/outputs/plaque_v6_shift_v1/full/best.pt` | SHA256 `ff4799f4da42510a947ba95b848d6d88dfa6d038d978e5607071e09bb1684e8a` |
-| 模型侧推理脚本 | `F:/GPTworkplace/smart_toothbrash/multi_tooth_training/predict.py` | 复用预处理、阈值 `0.3`、`configs/e0.json`；不重训 |
+| 模型侧权重 | `server/weights/public_full_ft_best.pt` | SHA256 `491da7cc52acdcfafcecdb55c05eb0f50d905c2cfdb37833a7f9f4d544539111` |
+| 模型侧推理脚本 | `F:/GPTworkplace/smart_toothbrash/multi_tooth_training/predict.py` | 历史接口方案；现行服务使用 `server/infer.py`，阈值 `0.10`，具体见 [MODEL.md](MODEL.md) |
 | 样例图目录 | `F:/GPTworkplace/smart_toothbrash/multi_tooth_training/data/dental-plaque-v6/v6_a358c6ee1bef/images` | P1 推图取 3 张 |
 | Python 环境 | `D:/develop/AI_smart_toothbrush_env/venv/Scripts/python.exe` | FastAPI/uvicorn + PyTorch CPU |
 
@@ -120,5 +120,5 @@
 ## 6. 演示现场约束
 
 - 避免 Mixed Content：用 `node design_preview/serve.cjs` 开本地 HTTP 页面请求局域网 HTTP 服务器，或加内网穿透拿 HTTPS 地址；不要在线 HTTPS 原型直连 HTTP 局域网 IP。
-- 不要把数据、模型权重、个人信息提交到 Git。
-- 当前模型公开集 Dice 0.3342，自采数据未到位；牙位归属依赖 `zone`，演示时不得宣称临床准确率或自动逐牙识别。
+- 不要把自采原始数据、个人信息、数据库、APK 或签名材料提交到 Git；现有公开 U-Net 微调权重可保留。
+- 当前公开集预训练模型 test Dice 0.6700；自采蓝光微调模型 test Dice 0.4765（详见 [MODEL.md](MODEL.md)）。牙位归属依赖 `zone`，不得宣称临床准确率或自动逐牙识别。

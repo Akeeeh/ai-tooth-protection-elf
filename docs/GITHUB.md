@@ -1,3 +1,9 @@
+# 当前公开发布范围 · 2026-12-28
+
+源码、在线原型和 U-Net 微调权重继续公开；旧版 Android APK 不再面向公众分发。自采图像与标注、内部数据库、签名及凭据保持非公开。以下为历史交付记录，不代表当前下载权限。
+
+---
+
 # 五卡首页交付 · 2026-12-20
 
 [公开仓库](https://github.com/Akeeeh/ai-tooth-protection-elf) 的目标主分支为 main。HTML stage6_v1.9 已验收，本次从 `2000345` 提交五卡首页和交接文档，分支为 `feat/home-five-cards`。[PR #3](https://github.com/Akeeeh/ai-tooth-protection-elf/pull/3) 已创建，目标分支为 `main`。首页提交 [`6762fcc`](https://github.com/Akeeeh/ai-tooth-protection-elf/commit/6762fcce26945b672229133f8b1ec631f991e10c) 已推送并核对远端。本地快照、输出目录、截图和安装包均不随提交上传。
@@ -19,7 +25,7 @@
 # 当前下载入口 · project_v1.13
 
 - **[下载HTML原型完整包（ZIP）](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-source-and-evidence.zip)**：包含HTML、运行模型/资源、Flutter源码和测试证据；解压后本地启动Node。
-- **[下载Android APK](https://github.com/Akeeeh/ai-tooth-protection-elf/releases/download/stage7_v1.0/AI-Tooth-Elf-stage7_v1.0-debug.apk)**：Android开发验收包，App0.5.3+19。
+- 历史 Android 开发验收包（App0.5.3+19）：不再提供公开下载。
 
 两项均为现有Stage7私有Release附件，需登录有仓库权限的GitHub账号。HTML不是在线演示链接；README的本机地址只有在自己的电脑启动预览服务后才可用。当前未部署公开演示站，仓库及资源权限保持不变。
 

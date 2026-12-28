@@ -26,7 +26,7 @@ GitHub Pages 使用 Actions 模式，工作流为 [.github/workflows/pages.yml](
 
 `node tools/build-pages.cjs` 将 design_preview/ 和 assets/ 复制到全新 output/github-pages-site/，添加根入口及 .nojekyll。构建不会把 Flutter 源码、archive/、历史交付、SDK 或本地输出放入网站。输出目录已存在时停止，避免覆盖之前的证据；重建应使用新的工作副本。
 
-网站根地址跳转至 design_preview/index.html#home，默认使用双端工作台。构建产物中的 APK 链接改为已有 stage6_v2.0 Release 下载链接，本地原型源文件与冻结 APK 不改动。
+网站根地址跳转至 design_preview/index.html#home，默认使用双端工作台。公开工作台不提供 APK 下载入口，构建过程排除 APK/AAB 及其校验附件。Flutter 源码仍在仓库，在线网页演示不依赖 Android 安装包。
 
 上线失败时，先查看仓库 Actions 中的部署日志，再核对 Settings → Pages 是否使用 GitHub Actions。不要用更新 README 链接代替实际部署验证。
 
