@@ -25,9 +25,10 @@ class HealthPage extends ConsumerWidget {
     final m = ref.watch(memberProvider),
         rows = ref.watch(memberRecordsProvider);
     return rows.when(
-        loading: () => const Notice('正在读取本地演示记录…'),
+        loading: () => const Notice(lanMode ? '正在读取家庭记录…' : '正在读取本地演示记录…'),
         error: (e, s) => StackGap(children: [
-              const Notice('本地演示记录读取失败，未将错误当作无菌斑。'),
+              const Notice(
+                  lanMode ? '网络读取失败，请检查配对状态。' : '本地演示记录读取失败，未将错误当作无菌斑。'),
               CareButton('重试读取',
                   onPressed: () => ref.invalidate(recordsProvider))
             ]),
@@ -46,8 +47,9 @@ class HealthPage extends ConsumerWidget {
           final unknownDentition =
               historical != null && historical.dentition == null;
           return StackGap(children: [
-            PageHeading(recordId == null ? '每一颗牙，都值得关心' : '单次检测详情',
-                '${m.name} · ${summary == null ? '暂无演示记录' : dateLabel(summary.time)}'),
+            PageHeading(
+                recordId == null ? '每一颗牙，都值得关心' : '单次检测详情',
+                '${m.name} · ${summary == null ? lanMode ? '暂无检测记录' : '暂无演示记录' : dateLabel(summary.time)}'),
             AdaptiveGrid(columns: 2, children: [
               SectionCard('牙菌斑分布示意',
                   child: StackGap(children: [
@@ -85,11 +87,11 @@ class HealthPage extends ConsumerWidget {
                         ? '有效观测 ${summary!.known} 牙位 · 完整牙列范围待核实'
                         : '已检测 ${summary?.known ?? 0} / ${inventory.length} 牙位'),
                     CareText(unknownDentition
-                        ? '有演示菌斑 ${summary!.positive} 牙位；不推算完整未观测数'
-                        : '有演示菌斑 ${summary?.positive ?? 0} 牙位 · 未检测 ${inventory.length - (summary?.known ?? 0)} 牙位'),
+                        ? '${lanMode ? "模型阳性区域" : "有演示菌斑"} ${summary!.positive} 牙位；不推算完整未观测数'
+                        : '${lanMode ? "模型阳性区域" : "有演示菌斑"} ${summary?.positive ?? 0} 牙位 · 未检测 ${inventory.length - (summary?.known ?? 0)} 牙位'),
                     const Notice(
                         '菌斑覆盖参数属于模拟指标，不是龋齿、牙周炎等疾病诊断。未检测牙位与已检测 0% 分别记录，不能从模型颜色反推数值。'),
-                    CareButton('开始检测演示',
+                    CareButton(lanMode ? '上传图像检测' : '开始检测演示',
                         primary: true, onPressed: () => context.push('/scan')),
                     CareButton('查看健康档案',
                         onPressed: () => context.go('/archive'))
@@ -129,8 +131,11 @@ void showTooth(BuildContext context, int fdi, DetectionRecord? record,
               ? '未检测'
               : record!.teeth[fdi] == 0
                   ? '已检测 0%'
-                  : '有演示菌斑'),
-          Metric(percent(record?.teeth[fdi]), '该牙位演示覆盖参数'),
+                  : lanMode
+                      ? '模型阳性区域'
+                      : '有演示菌斑'),
+          Metric(
+              percent(record?.teeth[fdi]), lanMode ? '手选牙位图像估算' : '该牙位演示覆盖参数'),
           const Notice('数据来自当前成员、当前记录。未检测不代表 0% 或健康；本信息不是医学诊断。')
         ]));
 
@@ -139,7 +144,9 @@ class DentalModelWebView extends ConsumerStatefulWidget {
       {super.key,
       required this.record,
       required this.member,
+      this.focus = false,
       this.dentition = Dentition.permanent});
+  final bool focus;
   final DetectionRecord? record;
   final FamilyMember member;
   final Dentition dentition;
@@ -152,7 +159,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
   String region = 'all';
   double jaw = .25;
   String get snapshotId =>
-      '${widget.member.id}/${widget.dentition.name}/${widget.record?.id ?? 'unknown'}';
+      '${widget.focus ? 'focus/' : ''}${widget.member.id}/${widget.dentition.name}/${widget.record?.id ?? 'unknown'}';
 
   Future<void> _capture(ModelCapture data) async {
     if (data.snapshotId != snapshotId) return;
@@ -168,7 +175,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
       if (!mounted || data.snapshotId != snapshotId) return;
       showCareDialog(
           context,
-          '截图已保存 · Demo',
+          lanMode ? '截图已保存' : '截图已保存 · Demo',
           StackGap(children: [
             const CareText('已保存到应用本地存储，关联当前成员和记录。'),
             Image.memory(base64Decode(data.png.split(',').last))
@@ -194,7 +201,8 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
           capture == null
               ? const Notice('当前成员、当前记录还没有已保存截图。')
               : StackGap(children: [
-                  CareText('Demo · ${capture.capturedAt.toLocal()}'),
+                  CareText(
+                      '${lanMode ? "U-Net" : "Demo"} · ${capture.capturedAt.toLocal()}'),
                   Image.memory(base64Decode(capture.png.split(',').last))
                 ]));
     } catch (_) {
@@ -245,17 +253,24 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
   Widget build(BuildContext context) =>
       LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 500;
-        return StackGap(gap: CareTokens.gap, children: [
+        Widget regionRow(Widget field) => lanMode
+            ? Row(children: [
+                const Expanded(child: CareText('显示范围')),
+                SizedBox(width: 125, child: field)
+              ])
+            : field;
+        return StackGap(gap: lanMode ? 10 : CareTokens.gap, children: [
           ValueListenableBuilder<bool>(
               valueListenable: controller.ready,
               builder: (context, ready, _) =>
                   StackGap(gap: CareTokens.small, children: [
-                    CareSelect<String>(
+                    regionRow(CareSelect<String>(
                         key: ValueKey('dental-region-$region'),
                         value: region,
                         isExpanded: true,
-                        decoration:
-                            careInputDecoration(context, labelText: '显示范围'),
+                        decoration: lanMode
+                            ? const InputDecoration()
+                            : careInputDecoration(context, labelText: '显示范围'),
                         items: const [
                           DropdownMenuItem(value: 'all', child: CareText('全口')),
                           DropdownMenuItem(
@@ -273,12 +288,14 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                                 if (value == null) return;
                                 setState(() => region = value);
                                 controller.region(value);
-                              }),
+                              })),
                   ])),
           SizedBox(
-              height: wide
-                  ? CareTokens.dentalViewportExpanded
-                  : CareTokens.dentalViewportCompact,
+              height: lanMode && !wide
+                  ? 262
+                  : wide
+                      ? CareTokens.dentalViewportExpanded
+                      : CareTokens.dentalViewportCompact,
               child: ClipRRect(
                   borderRadius: BorderRadius.circular(CareTokens.large),
                   child: Stack(fit: StackFit.expand, children: [
@@ -317,23 +334,45 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                                       setState(() => jaw = value);
                                       controller.jaw(value);
                                     })),
-                      CareText('${(jaw * 100).round()}%')
+                      if (!lanMode) CareText('${(jaw * 100).round()}%')
                     ]),
                     DentalActionRow(actions: {
                       DentalAction.capture:
                           !ready ? null : () => controller.capture(),
-                      DentalAction.clear:
-                          !ready ? null : () => controller.clear(),
-                      DentalAction.restore:
-                          !ready ? null : () => controller.reload?.call(),
-                      DentalAction.fit:
-                          !ready ? null : () => controller.resize(),
+                      if (!widget.focus)
+                        DentalAction.clear:
+                            !ready ? null : () => controller.clear(),
+                      if (!widget.focus)
+                        DentalAction.restore:
+                            !ready ? null : () => controller.reload?.call(),
+                      if (!widget.focus)
+                        DentalAction.fit:
+                            !ready ? null : () => controller.resize(),
                     }, onView: _showSaved),
                   ])),
           if (widget.record?.teeth.keys
                   .any((fdi) => !widget.dentition.inventory.contains(fdi)) ??
               false)
             const Notice('记录包含当前牙列模型不支持的牙位；这些牙位没有按 0% 写入模型。'),
+          if (lanMode)
+            Wrap(spacing: 12, runSpacing: 6, children: [
+              for (final item in [
+                (0xffa02e70, '> 0%'),
+                (0xff9ec6af, '0%'),
+                if (widget.focus && (widget.record?.known ?? 0) > 0)
+                  (
+                    0xff399af0,
+                    CareLocalizations.languageOf(context) == 'en'
+                        ? 'Locate'
+                        : '定位'
+                  )
+              ])
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.circle, size: 10, color: Color(item.$1)),
+                  const SizedBox(width: 5),
+                  Text(item.$2, style: const TextStyle(fontSize: 12))
+                ])
+            ]),
           CareSelect<int>(
               key: ValueKey('tooth-picker-${widget.member.id}'),
               isExpanded: true,
@@ -401,7 +440,9 @@ class PrimaryDentition extends StatelessWidget {
                                             color: context.care.ink)))))
                     ])),
       Notice(highest == null
-          ? '护理小伙伴：还没有演示检测记录。'
+          ? lanMode
+              ? '暂无该成员的匹配记录。'
+              : '护理小伙伴：还没有演示检测记录。'
           : '护理小伙伴：最高演示参数为 ${percent(highest)}，一起看看需要关注的牙位吧。分档不代表临床严重程度。'),
     ]);
   }

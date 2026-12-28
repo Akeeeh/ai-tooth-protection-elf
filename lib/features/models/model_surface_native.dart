@@ -186,7 +186,7 @@ class _ModelSurfaceState extends State<ModelSurface> {
           }
         });
         await web.loadRequest(Uri.parse(
-            'http://127.0.0.1:${server.port}/assets/web/toothbrush/index.html'));
+            'http://127.0.0.1:${server.port}/assets/web/toothbrush/index.html${widget.snapshotId == 'home-brush' ? '?swipe=1' : ''}'));
       }
     } catch (e) {
       if (mounted && generation == _generation) {
@@ -241,6 +241,17 @@ class _ModelSurfaceState extends State<ModelSurface> {
     await _web?.runJavaScript(snapshotScript(widget.teeth, widget.snapshotId,
         dentition: widget.controller.dentition, memberId: widget.memberId));
     await widget.controller.restoreView();
+    if (widget.snapshotId.startsWith('focus/')) {
+      final script =
+          await rootBundle.loadString('assets/web/dental/native-focus.js');
+      final teeth = [
+        for (final e in widget.teeth.entries)
+          {'fdi': e.key, 'coverage': e.value}
+      ];
+      if (mounted)
+        await _web?.runJavaScript(
+            '$script\nwindow.__careShowPins(${jsonEncode(teeth)});');
+    }
   }
 
   @override
@@ -283,7 +294,13 @@ class _ModelSurfaceState extends State<ModelSurface> {
                     Factory<OneSequenceGestureRecognizer>(
                         () => EagerGestureRecognizer())
                   }
-                : const {}),
+                : widget.snapshotId == 'home-brush'
+                    ? {
+                        Factory<OneSequenceGestureRecognizer>(() =>
+                            HorizontalDragGestureRecognizer()
+                              ..onUpdate = (_) {})
+                      }
+                    : const {}),
       if (error != null)
         ColoredBox(
             color: Theme.of(context).scaffoldBackgroundColor,

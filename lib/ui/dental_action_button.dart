@@ -58,7 +58,7 @@ class DentalActionRow extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              for (final action in DentalAction.values) ...[
+              for (final action in actions.keys) ...[
                 DentalActionButton(action,
                     key: ValueKey('dental-${action.name}'),
                     onPressed: actions[action]),

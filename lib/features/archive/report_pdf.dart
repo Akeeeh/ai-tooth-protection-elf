@@ -26,8 +26,10 @@ Future<Uint8List> buildReportPdf(
       pw.Font.ttf(await rootBundle.load('assets/fonts/NotoSansSC-Regular.ttf'));
   final doc = pw.Document(
       title: t('口腔护理数据报告', 'Oral care data report'),
-      author: 'AI Tooth Elf · Demo',
-      subject: 'Objective demonstration data only');
+      author: lanMode ? 'AI Tooth Elf · U-Net' : 'AI Tooth Elf · Demo',
+      subject: lanMode
+          ? 'Image estimates only'
+          : 'Objective demonstration data only');
 
   String timestamp(DateTime d) =>
       '${dateLabel(d.toLocal())} ${d.toLocal().hour.toString().padLeft(2, '0')}:${d.toLocal().minute.toString().padLeft(2, '0')}';
@@ -61,7 +63,8 @@ Future<Uint8List> buildReportPdf(
   final content = <pw.Widget>[
     pw.Text(t('口腔护理数据报告', 'Oral care data report'),
         style: const pw.TextStyle(fontSize: 24, color: green)),
-    text(t('Demo / 演示数据', 'Demo / Sample data')),
+    text(t(lanMode ? 'U-Net 图像估算' : 'Demo / 演示数据',
+        lanMode ? 'U-Net image estimates' : 'Demo / Sample data')),
     heading('用户基本信息', 'Member information'),
     text(
         '${t('成员', 'Member')}: ${member.name} (${member.id}) · ${t('年龄', 'Age')}: ${member.age}'),

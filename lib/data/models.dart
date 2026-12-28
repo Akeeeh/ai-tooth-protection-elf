@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+const lanMode=bool.hasEnvironment('ELF_CERT');
 const permanentFdi = [
   18,
   17,

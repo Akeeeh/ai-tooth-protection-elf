@@ -16,11 +16,11 @@ class MemberSwitch extends ConsumerWidget {
           key: const ValueKey('member-switch'),
           value: ref.watch(memberIdProvider),
           selectedItemBuilder: (context) => [
-                for (final m in familyMembers)
+                for (final m in ref.watch(householdProvider))
                   _MemberLabel(member: m, compact: compact)
               ],
           items: [
-            for (final m in familyMembers)
+            for (final m in ref.watch(householdProvider))
               DropdownMenuItem(value: m.id, child: CareText(m.name))
           ],
           onChanged: (id) {

@@ -1,7 +1,7 @@
 name: ai_tooth_protection_elf
 description: AI 护牙精灵 Stage 6 native Mock assistant, bilingual care records and reports.
 publish_to: none
-version: 0.6.0+20
+version: 0.8.0+22
 
 environment:
   sdk: '>=3.5.0 <4.0.0'

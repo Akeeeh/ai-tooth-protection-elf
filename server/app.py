@@ -208,6 +208,10 @@ async def report_status(payload: dict):
 
 @app.get("/api/status")
 async def status(device_id: str = "v6-demo"):
+    return current_status(device_id)
+
+
+def current_status(device_id):
     info = device_reports.get(device_id)
     online = bool(info and info["since"] and perf_counter() - info["seen"] < DEVICE_TTL)
     power = info["power"] if online else {}

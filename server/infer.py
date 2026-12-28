@@ -16,7 +16,7 @@ from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUNDLED_CHECKPOINT = REPO_ROOT / "server/weights/public_full_ft_best.pt"
-ROOT = Path("F:/teeth_train")
+ROOT = next(REPO_ROOT.parent.parent.glob("02_*/fluorescence"), Path("F:/teeth_train/fluorescence")).parent
 CHECKPOINT = BUNDLED_CHECKPOINT if BUNDLED_CHECKPOINT.is_file() else ROOT / "outputs/public_full_ft/best.pt"
 CHECKPOINT_SHA256 = "491da7cc52acdcfafcecdb55c05eb0f50d905c2cfdb37833a7f9f4d544539111"
 INIT_SHA256 = "22637c2697995f5e4864aa843812cb5e71a745ca93676d66479c53948226f6e2"

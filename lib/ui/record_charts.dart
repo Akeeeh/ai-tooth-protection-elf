@@ -26,7 +26,7 @@ class CoverageChart extends StatelessWidget {
     return Semantics(
         label: context.tr('覆盖参数每日均值变化，0至100%。缺失日期留断点。'),
         child: SizedBox(
-            height: 230,
+            height: lanMode ? 180 : 230,
             child: Padding(
                 padding: const EdgeInsets.only(right: 14, top: 12),
                 child: LineChart(
@@ -78,9 +78,18 @@ class CoverageChart extends StatelessWidget {
                                         analysis.daily[i].coverage!)
                             ],
                             isCurved: false,
-                            color: context.care.green,
-                            barWidth: 2,
-                            dotData: const FlDotData(show: true))
+                            color: lanMode
+                                ? const Color(0xff9c3971)
+                                : context.care.green,
+                            barWidth: lanMode ? 1.2 : 2,
+                            dotData: lanMode
+                                ? FlDotData(
+                                    getDotPainter: (spot, percent, bar, i) =>
+                                        FlDotCirclePainter(
+                                            radius: analysis.days > 7 ? 2 : 1.6,
+                                            color: const Color(0xff9c3971),
+                                            strokeWidth: 0))
+                                : const FlDotData(show: true))
                       ],
                     ),
                     duration: MediaQuery.disableAnimationsOf(context)
@@ -129,7 +138,9 @@ class FrequencyChart extends StatelessWidget {
                       BarChartRodData(
                           toY: ranking[i].frequency * 100,
                           width: 14,
-                          color: context.care.green,
+                          color: lanMode
+                              ? const Color(0xff9c3971)
+                              : context.care.green,
                           borderRadius: BorderRadius.circular(4))
                     ])
                 ],

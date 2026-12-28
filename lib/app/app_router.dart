@@ -12,6 +12,9 @@ import '../features/flows/flow_pages.dart';
 import '../features/assistant/assistant_page.dart';
 import '../ui/app_shell.dart';
 
+import '../data/models.dart';
+import '../lan/stub.dart' if (dart.library.io) '../lan/pages.dart';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   var lastSection = 0;
   int section(String path) => path == '/home'
@@ -32,8 +35,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   }
 
   final router = GoRouter(
-    initialLocation: '/welcome',
+    initialLocation: lanMode ? '/pair' : '/welcome',
     routes: [
+      if (lanMode) GoRoute(path: '/pair', builder: (c, s) => lanPage('pair')),
       GoRoute(path: '/', redirect: (context, state) => '/welcome'),
       GoRoute(
           path: '/welcome',
@@ -45,71 +49,133 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ShellRoute(
           pageBuilder: (context, state, child) => CareSlidePage(
               key: state.pageKey,
-              child: AppShell(location: state.uri.path, child: child)),
+              child: lanMode
+                  ? lanShell(state.uri.path, child)
+                  : AppShell(location: state.uri.path, child: child)),
           routes: [
+            if (lanMode)
+              for (final id in [
+                'settings',
+                'editProfile',
+                'calendar',
+                'coverage',
+                'welcomeLan',
+                'loginLan'
+              ])
+                GoRoute(
+                    path: '/$id',
+                    pageBuilder: (context, state) =>
+                        slide(state, CarePage(child: lanPage(id)))),
             GoRoute(
                 path: '/home',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: HomePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('home'))
+                        : const CarePage(child: HomePage()))),
             GoRoute(
                 path: '/health',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: HealthPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('health'))
+                        : const CarePage(child: HealthPage()))),
             GoRoute(
                 path: '/archive',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ArchivePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('archive'))
+                        : const CarePage(child: ArchivePage()))),
             GoRoute(
                 path: '/record/:id',
                 pageBuilder: (context, state) => slide(
                     state,
                     CarePage(
-                        child:
-                            HealthPage(recordId: state.pathParameters['id'])))),
+                        child: lanMode
+                            ? lanPage("record/${state.pathParameters['id']}")
+                            : HealthPage(
+                                recordId: state.pathParameters['id'])))),
             GoRoute(
                 path: '/trends',
                 pageBuilder: (context, state) => slide(
-                    state, const CarePage(child: ArchivePage(trends: true)))),
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('trends'))
+                        : const CarePage(child: ArchivePage(trends: true)))),
             GoRoute(
                 path: '/devices',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: DevicesPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('devices'))
+                        : const CarePage(child: DevicesPage()))),
             GoRoute(
                 path: '/device',
                 pageBuilder: (context, state) => slide(
-                    state, const CarePage(child: DevicesPage(detail: true)))),
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('device'))
+                        : const CarePage(child: DevicesPage(detail: true)))),
             GoRoute(
                 path: '/profile',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ProfilePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('profile'))
+                        : const CarePage(child: ProfilePage()))),
             GoRoute(
                 path: '/family',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: FamilyPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('family'))
+                        : const CarePage(child: FamilyPage()))),
             GoRoute(
                 path: '/language',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: LanguagePage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('language'))
+                        : const CarePage(child: LanguagePage()))),
             GoRoute(
                 path: '/brushing',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: BrushingPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('brush'))
+                        : const CarePage(child: BrushingPage()))),
             GoRoute(
                 path: '/scan',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ScanPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('scan'))
+                        : const CarePage(child: ScanPage()))),
             GoRoute(
                 path: '/result',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ResultPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('result'))
+                        : const CarePage(child: ResultPage()))),
             GoRoute(
                 path: '/assistant',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: AssistantPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    lanMode
+                        ? CarePage(child: lanPage('assistant'))
+                        : const CarePage(child: AssistantPage()))),
             GoRoute(
                 path: '/report',
-                pageBuilder: (context, state) =>
-                    slide(state, const CarePage(child: ReportPage()))),
+                pageBuilder: (context, state) => slide(
+                    state,
+                    CarePage(
+                        child: ReportPage(
+                            initialRange:
+                                lanMode && [7, 30, 90].contains(state.extra)
+                                    ? state.extra as int
+                                    : 30)))),
           ]),
     ],
   );
