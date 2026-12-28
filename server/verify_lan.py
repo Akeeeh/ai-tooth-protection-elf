@@ -27,7 +27,15 @@ def verify():
         assert c.put("/member/lin",json=dict(name="Test",age=31)).status_code==200
         img=next(iter(push_frames.samples()))
         assert c.post("/member/you/scan?fdi=11",content=img).status_code==422
-        r=c.post("/member/lin/scan?fdi=11",content=img).json()
+        r=c.post("/member/lin/draft/scan?fdi=11",content=img).json()
+        assert not r["saved"] and not c.get("/family").json()["records"]
+        uid=r["record"]["id"]
+        assert c.post(f"/member/chen/draft/{uid}/save",json={}).status_code==410
+        for _ in range(2):
+            assert c.post(f"/member/lin/draft/{uid}/save",json={}).json()["saved"]
+        assert len(c.get("/family").json()["records"])==1
+        assert c.post("/member/chen/scan?fdi=11",content=img).json()["saved"]
+        print("PASS: draft isolation, explicit save, retry and legacy client", flush=True)
         assert r["mask"] and not r["record"]["isDemo"]
         assert sum(v is not None for v in r["record"]["teeth"].values())==1
         print("U-Net",r["record"]["coverageRate"],flush=True)

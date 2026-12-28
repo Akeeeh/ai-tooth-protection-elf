@@ -135,6 +135,12 @@ def brush(member:Member,action:Literal["start","pause"]):
     return detail(member)
 
 
+# The previous LAN client still uses the immediate-save endpoint.
+drafts = {m: deque(maxlen=4) for m in DEFAULTS}
+draft_lock = threading.Lock()
+
+
+@api.post("/member/{member}/draft/scan")
 @api.post("/member/{member}/scan")
 async def scan(member:Member, fdi:int, request:Request):
     from fastapi.concurrency import run_in_threadpool
@@ -143,10 +149,10 @@ async def scan(member:Member, fdi:int, request:Request):
     raw=await request.body()
     if len(raw)>5242880:
         raise HTTPException(413)
-    return await run_in_threadpool(scan_image,member,fdi,raw)
+    return await run_in_threadpool(scan_image,member,fdi,raw,"/draft/" in request.url.path)
 
 
-def scan_image(member,fdi,raw):
+def scan_image(member,fdi,raw,draft=False):
     if infer.predictor is None or not lock.acquire(blocking=False):
         raise HTTPException(503)
     try:
@@ -166,8 +172,25 @@ def scan_image(member,fdi,raw):
     record=dict(id=uid,recordId=uid,memberId=member,deviceId="phone-image",dentition="permanent",
         time=now,detectionTime=now,mode="手选牙位 · 图像估算",isDemo=False,demo=False,teeth=teeth,
         coverageRate=rate,severity="unknown",observedStatus="partial")
-    store.save_record(record)
-    return {"record":record,"mask":base64.b64encode(png).decode()}
+    if draft:
+        with draft_lock:
+            drafts[member].append((time.monotonic()+900, record))
+    else:
+        store.save_record(record)
+    return {"record":record,"mask":base64.b64encode(png).decode(),"saved":not draft}
+
+
+@api.post("/member/{member}/draft/{uid}/save")
+def save_draft(member:Member, uid:str):
+    with draft_lock:
+        for expires, record in drafts[member]:
+            if record["id"] == uid and expires > time.monotonic():
+                if profiles()[member]["age"] < 12:
+                    raise HTTPException(422)
+                # Only persist server inference. Retries reuse the original ID.
+                store.save_record(record)
+                return {"saved":True}
+    raise HTTPException(410, "Expired or unknown draft")
 
 
 class Question(BaseModel):

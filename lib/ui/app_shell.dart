@@ -7,6 +7,7 @@ import 'components.dart';
 import 'brand_mark.dart';
 import 'care_icon.dart';
 import 'member_switch.dart';
+import '../data/models.dart' show lanMode;
 import 'language_toggle.dart';
 
 const navItems = [
@@ -186,8 +187,8 @@ class CarePage extends StatelessWidget {
         final compact = WindowSizeClass.of(MediaQuery.sizeOf(context).width) ==
             WindowSizeClass.compact;
         return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-                compact ? 16 : 32, 0, compact ? 16 : 32, 32),
+            padding: EdgeInsets.fromLTRB(compact ? 16 : 32, lanMode ? 12 : 0,
+                compact ? 16 : 32, lanMode ? 100 : 32),
             child: Center(
                 child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1240),

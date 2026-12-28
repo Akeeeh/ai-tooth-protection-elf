@@ -5,7 +5,9 @@ import '../models/model_surface.dart';
 
 /// Local brush visualization only; the parent page owns all care data and UI.
 class ToothbrushHero3D extends StatefulWidget {
-  const ToothbrushHero3D({super.key, this.height = 320});
+  const ToothbrushHero3D(
+      {super.key, this.height = 320, this.swipeOnly = false});
+  final bool swipeOnly;
   final double height;
 
   @override
@@ -26,5 +28,8 @@ class _ToothbrushHero3DState extends State<ToothbrushHero3D> {
       borderRadius: BorderRadius.circular(CareTokens.large),
       child: SizedBox(
           height: widget.height,
-          child: ModelSurface(dental: false, controller: controller)));
+          child: ModelSurface(
+              dental: false,
+              snapshotId: widget.swipeOnly ? 'home-brush' : '',
+              controller: controller)));
 }

@@ -144,7 +144,9 @@ class DentalModelWebView extends ConsumerStatefulWidget {
       {super.key,
       required this.record,
       required this.member,
+      this.focus = false,
       this.dentition = Dentition.permanent});
+  final bool focus;
   final DetectionRecord? record;
   final FamilyMember member;
   final Dentition dentition;
@@ -157,7 +159,7 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
   String region = 'all';
   double jaw = .25;
   String get snapshotId =>
-      '${widget.member.id}/${widget.dentition.name}/${widget.record?.id ?? 'unknown'}';
+      '${widget.focus ? 'focus/' : ''}${widget.member.id}/${widget.dentition.name}/${widget.record?.id ?? 'unknown'}';
 
   Future<void> _capture(ModelCapture data) async {
     if (data.snapshotId != snapshotId) return;
@@ -251,17 +253,24 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
   Widget build(BuildContext context) =>
       LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 500;
-        return StackGap(gap: CareTokens.gap, children: [
+        Widget regionRow(Widget field) => lanMode
+            ? Row(children: [
+                const Expanded(child: CareText('显示范围')),
+                SizedBox(width: 125, child: field)
+              ])
+            : field;
+        return StackGap(gap: lanMode ? 10 : CareTokens.gap, children: [
           ValueListenableBuilder<bool>(
               valueListenable: controller.ready,
               builder: (context, ready, _) =>
                   StackGap(gap: CareTokens.small, children: [
-                    CareSelect<String>(
+                    regionRow(CareSelect<String>(
                         key: ValueKey('dental-region-$region'),
                         value: region,
                         isExpanded: true,
-                        decoration:
-                            careInputDecoration(context, labelText: '显示范围'),
+                        decoration: lanMode
+                            ? const InputDecoration()
+                            : careInputDecoration(context, labelText: '显示范围'),
                         items: const [
                           DropdownMenuItem(value: 'all', child: CareText('全口')),
                           DropdownMenuItem(
@@ -279,12 +288,14 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                                 if (value == null) return;
                                 setState(() => region = value);
                                 controller.region(value);
-                              }),
+                              })),
                   ])),
           SizedBox(
-              height: wide
-                  ? CareTokens.dentalViewportExpanded
-                  : CareTokens.dentalViewportCompact,
+              height: lanMode && !wide
+                  ? 262
+                  : wide
+                      ? CareTokens.dentalViewportExpanded
+                      : CareTokens.dentalViewportCompact,
               child: ClipRRect(
                   borderRadius: BorderRadius.circular(CareTokens.large),
                   child: Stack(fit: StackFit.expand, children: [
@@ -323,23 +334,45 @@ class _DentalModelWebViewState extends ConsumerState<DentalModelWebView> {
                                       setState(() => jaw = value);
                                       controller.jaw(value);
                                     })),
-                      CareText('${(jaw * 100).round()}%')
+                      if (!lanMode) CareText('${(jaw * 100).round()}%')
                     ]),
                     DentalActionRow(actions: {
                       DentalAction.capture:
                           !ready ? null : () => controller.capture(),
-                      DentalAction.clear:
-                          !ready ? null : () => controller.clear(),
-                      DentalAction.restore:
-                          !ready ? null : () => controller.reload?.call(),
-                      DentalAction.fit:
-                          !ready ? null : () => controller.resize(),
+                      if (!widget.focus)
+                        DentalAction.clear:
+                            !ready ? null : () => controller.clear(),
+                      if (!widget.focus)
+                        DentalAction.restore:
+                            !ready ? null : () => controller.reload?.call(),
+                      if (!widget.focus)
+                        DentalAction.fit:
+                            !ready ? null : () => controller.resize(),
                     }, onView: _showSaved),
                   ])),
           if (widget.record?.teeth.keys
                   .any((fdi) => !widget.dentition.inventory.contains(fdi)) ??
               false)
             const Notice('记录包含当前牙列模型不支持的牙位；这些牙位没有按 0% 写入模型。'),
+          if (lanMode)
+            Wrap(spacing: 12, runSpacing: 6, children: [
+              for (final item in [
+                (0xffa02e70, '> 0%'),
+                (0xff9ec6af, '0%'),
+                if (widget.focus && (widget.record?.known ?? 0) > 0)
+                  (
+                    0xff399af0,
+                    CareLocalizations.languageOf(context) == 'en'
+                        ? 'Locate'
+                        : '定位'
+                  )
+              ])
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.circle, size: 10, color: Color(item.$1)),
+                  const SizedBox(width: 5),
+                  Text(item.$2, style: const TextStyle(fontSize: 12))
+                ])
+            ]),
           CareSelect<int>(
               key: ValueKey('tooth-picker-${widget.member.id}'),
               isExpanded: true,

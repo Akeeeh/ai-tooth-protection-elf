@@ -1,3 +1,5 @@
+**2026-12-28 · Flutter 家庭版 0.8.0+22** 主工程迁移 20 个网页入口，增加独立模拟模式、牙位聚焦、检测待确认保存和成员对话依据。保留真实 U-Net、Qwen 与家庭库。ARM64 包已签名校验。首屏对照和桌面测试有记录，未完成像素、真机及实物验收。详见 [迁移与验证](NATIVE_PARITY.md)。
+
 # stage6_v2.0 · 2026-12-15 原生迁移补充
 
 本轮原始牙齿HTML、牙刷GLB及模型SVG字节保留；自有assets/web/dental/care-bridge.js只增透传模型原有name.en供原生英文牙名。新增assets/fonts/NotoSerif-Regular.ttf和assets/licenses/NotoSerif-OFL.txt用于离线英文标题，来源/哈希见assets/licenses/THIRD_PARTY.md。正式包18项资源哈希与双字体登记通过，详见[APK资源记录](verification/stage6_v2.0/apk-integrity.json)；实际Flutter Web模型检查不代表手机系统WebView验收。
